@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__Aedon_Compact_Layout</fullName>
+    <fields>aed0n7__Account_Type__c</fields>
+    <label>Aedon Compact Layout</label>
+</CompactLayout>

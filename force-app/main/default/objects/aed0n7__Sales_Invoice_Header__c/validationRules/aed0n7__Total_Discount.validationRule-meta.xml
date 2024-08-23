@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Total_Discount</fullName>
+    <active>true</active>
+    <description>Total Discount field does not allow negative numbers.</description>
+    <errorConditionFormula>aed0n7__Total_Discount__c &lt; 0</errorConditionFormula>
+    <errorMessage>Total Discount cannot be less than zero.</errorMessage>
+</ValidationRule>

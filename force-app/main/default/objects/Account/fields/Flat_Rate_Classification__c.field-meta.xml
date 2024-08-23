@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flat_Rate_Classification__c</fullName>
+    <externalId>false</externalId>
+    <label>Flat Rate Classification</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Transport or storage, including couriers, freight, removals and taxis</fullName>
+                <default>false</default>
+                <label>Transport or storage, including couriers, freight, removals and taxis</label>
+            </value>
+            <value>
+                <fullName>Hairdressing or other beauty treatment services</fullName>
+                <default>false</default>
+                <label>Hairdressing or other beauty treatment services</label>
+            </value>
+            <value>
+                <fullName>Any other activity not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Any other activity not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Accountancy or book-keeping</fullName>
+                <default>false</default>
+                <label>Accountancy or book-keeping</label>
+            </value>
+            <value>
+                <fullName>Advertising</fullName>
+                <default>false</default>
+                <label>Advertising</label>
+            </value>
+            <value>
+                <fullName>Agricultural services</fullName>
+                <default>false</default>
+                <label>Agricultural services</label>
+            </value>
+            <value>
+                <fullName>Architect, civil and structural engineer or surveyor</fullName>
+                <default>false</default>
+                <label>Architect, civil and structural engineer or surveyor</label>
+            </value>
+            <value>
+                <fullName>Boarding or care of animals</fullName>
+                <default>false</default>
+                <label>Boarding or care of animals</label>
+            </value>
+            <value>
+                <fullName>Business services not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Business services not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Catering services including restaurants and takeaways before 15 July 2020</fullName>
+                <default>false</default>
+                <label>Catering services including restaurants and takeaways before 15 July 2020</label>
+            </value>
+            <value>
+                <fullName>Catering services including restaurants and takeaways from 15 July 2020 to 30 September 2021</fullName>
+                <default>false</default>
+                <label>Catering services including restaurants and takeaways from 15 July 2020 to 30 September 2021</label>
+            </value>
+            <value>
+                <fullName>Catering services including restaurants and takeaways from 1 October 2021 to 31 March 2022</fullName>
+                <default>false</default>
+                <label>Catering services including restaurants and takeaways from 1 October 2021 to 31 March 2022</label>
+            </value>
+            <value>
+                <fullName>Catering services including restaurants and takeaways from 1 April 2022</fullName>
+                <default>false</default>
+                <label>Catering services including restaurants and takeaways from 1 April 2022</label>
+            </value>
+            <value>
+                <fullName>Computer and IT consultancy or data processing</fullName>
+                <default>false</default>
+                <label>Computer and IT consultancy or data processing</label>
+            </value>
+            <value>
+                <fullName>Computer repair services</fullName>
+                <default>false</default>
+                <label>Computer repair services</label>
+            </value>
+            <value>
+                <fullName>Entertainment or journalism</fullName>
+                <default>false</default>
+                <label>Entertainment or journalism</label>
+            </value>
+            <value>
+                <fullName>Estate agency or property management services</fullName>
+                <default>false</default>
+                <label>Estate agency or property management services</label>
+            </value>
+            <value>
+                <fullName>Farming or agriculture not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Farming or agriculture not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Film, radio, television or video production</fullName>
+                <default>false</default>
+                <label>Film, radio, television or video production</label>
+            </value>
+            <value>
+                <fullName>Financial services</fullName>
+                <default>false</default>
+                <label>Financial services</label>
+            </value>
+            <value>
+                <fullName>Forestry or fishing</fullName>
+                <default>false</default>
+                <label>Forestry or fishing</label>
+            </value>
+            <value>
+                <fullName>General building or construction services*</fullName>
+                <default>false</default>
+                <label>General building or construction services*</label>
+            </value>
+            <value>
+                <fullName>Hiring or renting goods</fullName>
+                <default>false</default>
+                <label>Hiring or renting goods</label>
+            </value>
+            <value>
+                <fullName>Hotel or accommodation before 15 July 2020</fullName>
+                <default>false</default>
+                <label>Hotel or accommodation before 15 July 2020</label>
+            </value>
+            <value>
+                <fullName>Hotel or accommodation from 15 July 2020 to 30 September 2021</fullName>
+                <default>false</default>
+                <label>Hotel or accommodation from 15 July 2020 to 30 September 2021</label>
+            </value>
+            <value>
+                <fullName>Hotel or accommodation from 1 October 2021 to 31 March 2022</fullName>
+                <default>false</default>
+                <label>Hotel or accommodation from 1 October 2021 to 31 March 2022</label>
+            </value>
+            <value>
+                <fullName>Hotel or accommodation from 1 April 2022</fullName>
+                <default>false</default>
+                <label>Hotel or accommodation from 1 April 2022</label>
+            </value>
+            <value>
+                <fullName>Investigation or security</fullName>
+                <default>false</default>
+                <label>Investigation or security</label>
+            </value>
+            <value>
+                <fullName>Labour-only building or construction services*</fullName>
+                <default>false</default>
+                <label>Labour-only building or construction services*</label>
+            </value>
+            <value>
+                <fullName>Laundry or dry-cleaning services</fullName>
+                <default>false</default>
+                <label>Laundry or dry-cleaning services</label>
+            </value>
+            <value>
+                <fullName>Lawyer or legal services</fullName>
+                <default>false</default>
+                <label>Lawyer or legal services</label>
+            </value>
+            <value>
+                <fullName>Library, archive, museum or other cultural activity</fullName>
+                <default>false</default>
+                <label>Library, archive, museum or other cultural activity</label>
+            </value>
+            <value>
+                <fullName>Management consultancy</fullName>
+                <default>false</default>
+                <label>Management consultancy</label>
+            </value>
+            <value>
+                <fullName>Manufacturing fabricated metal products</fullName>
+                <default>false</default>
+                <label>Manufacturing fabricated metal products</label>
+            </value>
+            <value>
+                <fullName>Manufacturing food</fullName>
+                <default>false</default>
+                <label>Manufacturing food</label>
+            </value>
+            <value>
+                <fullName>Manufacturing not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Manufacturing not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Manufacturing yarn, textiles or clothing</fullName>
+                <default>false</default>
+                <label>Manufacturing yarn, textiles or clothing</label>
+            </value>
+            <value>
+                <fullName>Membership organisation</fullName>
+                <default>false</default>
+                <label>Membership organisation</label>
+            </value>
+            <value>
+                <fullName>Mining or quarrying</fullName>
+                <default>false</default>
+                <label>Mining or quarrying</label>
+            </value>
+            <value>
+                <fullName>Packaging</fullName>
+                <default>false</default>
+                <label>Packaging</label>
+            </value>
+            <value>
+                <fullName>Photography</fullName>
+                <default>false</default>
+                <label>Photography</label>
+            </value>
+            <value>
+                <fullName>Post offices</fullName>
+                <default>false</default>
+                <label>Post offices</label>
+            </value>
+            <value>
+                <fullName>Printing</fullName>
+                <default>false</default>
+                <label>Printing</label>
+            </value>
+            <value>
+                <fullName>Publishing</fullName>
+                <default>false</default>
+                <label>Publishing</label>
+            </value>
+            <value>
+                <fullName>Pubs before 15 July 2020</fullName>
+                <default>false</default>
+                <label>Pubs before 15 July 2020</label>
+            </value>
+            <value>
+                <fullName>Pubs from 15 July 2020 to 30 September 2021</fullName>
+                <default>false</default>
+                <label>Pubs from 15 July 2020 to 30 September 2021</label>
+            </value>
+            <value>
+                <fullName>Pubs from 1 October 2021 to 31 March 2022</fullName>
+                <default>false</default>
+                <label>Pubs from 1 October 2021 to 31 March 2022</label>
+            </value>
+            <value>
+                <fullName>Pubs from 1 April 2022</fullName>
+                <default>false</default>
+                <label>Pubs from 1 April 2022</label>
+            </value>
+            <value>
+                <fullName>Real estate activity not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Real estate activity not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Repairing personal or household goods</fullName>
+                <default>false</default>
+                <label>Repairing personal or household goods</label>
+            </value>
+            <value>
+                <fullName>Repairing vehicles</fullName>
+                <default>false</default>
+                <label>Repairing vehicles</label>
+            </value>
+            <value>
+                <fullName>Retailing food, confectionery, tobacco, newspapers or children’s clothing</fullName>
+                <default>false</default>
+                <label>Retailing food, confectionery, tobacco, newspapers or children’s clothing</label>
+            </value>
+            <value>
+                <fullName>Retailing pharmaceuticals, medical goods, cosmetics or toiletries</fullName>
+                <default>false</default>
+                <label>Retailing pharmaceuticals, medical goods, cosmetics or toiletries</label>
+            </value>
+            <value>
+                <fullName>Retailing not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Retailing not listed elsewhere</label>
+            </value>
+            <value>
+                <fullName>Retailing vehicles or fuel</fullName>
+                <default>false</default>
+                <label>Retailing vehicles or fuel</label>
+            </value>
+            <value>
+                <fullName>Secretarial services</fullName>
+                <default>false</default>
+                <label>Secretarial services</label>
+            </value>
+            <value>
+                <fullName>Social work</fullName>
+                <default>false</default>
+                <label>Social work</label>
+            </value>
+            <value>
+                <fullName>Sport or recreation</fullName>
+                <default>false</default>
+                <label>Sport or recreation</label>
+            </value>
+            <value>
+                <fullName>Travel agency</fullName>
+                <default>false</default>
+                <label>Travel agency</label>
+            </value>
+            <value>
+                <fullName>Veterinary medicine</fullName>
+                <default>false</default>
+                <label>Veterinary medicine</label>
+            </value>
+            <value>
+                <fullName>Wholesaling agricultural products</fullName>
+                <default>false</default>
+                <label>Wholesaling agricultural products</label>
+            </value>
+            <value>
+                <fullName>Wholesaling food</fullName>
+                <default>false</default>
+                <label>Wholesaling food</label>
+            </value>
+            <value>
+                <fullName>Wholesaling not listed elsewhere</fullName>
+                <default>false</default>
+                <label>Wholesaling not listed elsewhere</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

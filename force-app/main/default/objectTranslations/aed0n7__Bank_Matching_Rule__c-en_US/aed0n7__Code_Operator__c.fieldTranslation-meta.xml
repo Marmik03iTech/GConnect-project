@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Code Operator --></label>
+    <name>aed0n7__Code_Operator__c</name>
+    <picklistValues>
+        <masterLabel>Contains</masterLabel>
+        <translation><!-- Contains --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Equal</masterLabel>
+        <translation><!-- Equal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Greater than</masterLabel>
+        <translation><!-- Greater than --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Less than</masterLabel>
+        <translation><!-- Less than --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

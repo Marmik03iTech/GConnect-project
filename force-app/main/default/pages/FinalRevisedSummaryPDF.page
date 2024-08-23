@@ -1,0 +1,116 @@
+<apex:page recordSetVar="rec" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="FinalRevisedSummaryController">
+    <style>
+        body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        }
+        
+        .center-box {
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        width: 600px;
+        margin-top: 15%;
+        text-align: center;
+        }
+        
+        .center-box h2 {
+        margin-top: 0;
+        font-size: 24px;
+        color: #333;
+        }
+        
+        .center-box select, .center-box input, .center-box button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        }
+        
+        .center-box button {
+        background-color: #0070d2;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(145deg, #0070d2, #005bb5);
+        transition: background 0.3s ease;
+        font-size: 16px;
+        font-weight: bold;
+        }
+        
+        .center-box button:hover {
+        background: linear-gradient(145deg, #005bb5, #0070d2);
+        }
+        
+        .center-box button:active {
+        background: linear-gradient(145deg, #004a9b, #005bb5);
+        }
+        
+        .center-box .data-list {
+        margin-top: 20px;
+        text-align: left;
+        }
+        
+        .center-box .data-list p {
+        margin: 5px 0;
+        padding: 5px;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+        }
+    </style>
+    <apex:form >
+        <apex:pageMessages />
+        <div class="center-box">
+            <h2>Select Main Contractor account</h2>
+            <br/>
+            
+            <apex:selectList id="mainContractorAccountPicklist" value="{!selectedMainContractorEmail}" size="1">
+                <apex:selectOptions value="{!mainContractorAccounts}"/>
+            </apex:selectList>
+            <apex:commandButton style="height: 30px;font-size: 14px" value="Fetch Data" action="{!sendEmail}" reRender="datalist,iframeContainer, successMessagePanel,errorMessagePanel,toastPanel"/>
+            <apex:outputPanel id="successMessagePanel">
+                <apex:outputText value="{!successMessage}" rendered="{!NOT(ISNULL(successMessage))}" style="color: green;font-size: 18px"/>
+            </apex:outputPanel>
+            <apex:outputPanel id="errorMessagePanel">
+                <apex:outputText value="{!errorMessage}" rendered="{!NOT(ISNULL(errorMessage))}" style="color: red;font-size: 18px"/>
+            </apex:outputPanel>
+            <apex:outputPanel id="toastPanel">
+                <apex:outputText value="{!toastScript}" escape="false" rendered="{!NOT(ISNULL(toastScript))}"/>
+            </apex:outputPanel>
+            
+        </div>
+    </apex:form>
+    <script>
+    function ShowErrorToast() {
+        sforce.one.showToast({
+            "title": "Error!",
+            "message": "{!errorMessage}",
+            "type": "error"
+        });
+        // Redirect after 1 second
+        setTimeout(function() {
+        }, 1000);
+    }
+    
+    function ShowSuccessToast() {
+        sforce.one.showToast({
+            "title": "Success!",
+            "message": "{!successMessage}",
+            "type": "success"
+        });
+        
+        // Redirect after 1 second
+        setTimeout(function() {
+            window.location.href = '/lightning/o/aedCn7__Client_Sales_Invoice_Header__c/home';
+        }, 1000);
+    }
+    </script>
+</apex:page>

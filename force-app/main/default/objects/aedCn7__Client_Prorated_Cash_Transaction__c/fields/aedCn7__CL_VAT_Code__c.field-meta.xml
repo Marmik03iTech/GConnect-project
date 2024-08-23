@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_VAT_Code__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>VAT Code</label>
+    <referenceTo>aed0n7__VAT__c</referenceTo>
+    <relationshipLabel>Client Prorated Cash Transactions</relationshipLabel>
+    <relationshipName>Client_Prorated_Cash_Transactions</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

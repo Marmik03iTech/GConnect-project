@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>SendFirstEmail</name>
+        <label>SendFirstEmail</label>
+        <locationX>156</locationX>
+        <locationY>729</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>FirstEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>FirstEmailContent</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SendFirstSMS</name>
+        <label>SendFirstSMS</label>
+        <locationX>142</locationX>
+        <locationY>521</locationY>
+        <actionName>SendReminderController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>ifEmailFound</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <elementReference>FirstSMSContent</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>phone</name>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SendReminderController</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SendSecondEmail</name>
+        <label>SendSecondEmail</label>
+        <locationX>568</locationX>
+        <locationY>778</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>SecondEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>SecondEmailContent</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SendSecondSMS</name>
+        <label>SendSecondSMS</label>
+        <locationX>565</locationX>
+        <locationY>544</locationY>
+        <actionName>SendReminderController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>SecondEmail</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <elementReference>SecondSMSContent</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>phone</name>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SendReminderController</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SendThirdSMS</name>
+        <label>SendThirdSMS</label>
+        <locationX>890</locationX>
+        <locationY>542</locationY>
+        <actionName>SendReminderController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <elementReference>ThirdSMSContent</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>phone</name>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SendReminderController</nameSegment>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>First_If_Onboarding</name>
+        <label>First If Onboarding</label>
+        <locationX>281</locationX>
+        <locationY>385</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>First_isOnboarding</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendFirstSMS</targetReference>
+            </connector>
+            <label>First isOnboarding</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ifEmailFound</name>
+        <label>ifEmailFound</label>
+        <locationX>45</locationX>
+        <locationY>648</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>isEmailFound</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendFirstEmail</targetReference>
+            </connector>
+            <label>isEmailFound</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Second_If_Onboarding</name>
+        <label>Second If Onboarding</label>
+        <locationX>557</locationX>
+        <locationY>382</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Second_isOnboarding</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendSecondSMS</targetReference>
+            </connector>
+            <label>Second isOnboarding</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SecondEmail</name>
+        <label>SecondEmail</label>
+        <locationX>467</locationX>
+        <locationY>666</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>isEmailFound2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendSecondEmail</targetReference>
+            </connector>
+            <label>isEmailFound2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Third_If_Onboarding</name>
+        <label>Third If Onboarding</label>
+        <locationX>877</locationX>
+        <locationY>382</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Third_isOnboarding</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendThirdSMS</targetReference>
+            </connector>
+            <label>Third isOnboarding</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>SC send SMS and Email {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SC send SMS and Email</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>442</locationX>
+        <locationY>50</locationY>
+        <object>Account</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>First_Reminder</name>
+            <connector>
+                <targetReference>First_If_Onboarding</targetReference>
+            </connector>
+            <label>First Reminder</label>
+            <maxBatchSize>25</maxBatchSize>
+            <offsetNumber>2</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Second_Reminder</name>
+            <connector>
+                <targetReference>Second_If_Onboarding</targetReference>
+            </connector>
+            <label>Second Reminder</label>
+            <maxBatchSize>25</maxBatchSize>
+            <offsetNumber>4</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Third_Reminder</name>
+            <connector>
+                <targetReference>Third_If_Onboarding</targetReference>
+            </connector>
+            <label>Third Reminder</label>
+            <maxBatchSize>25</maxBatchSize>
+            <offsetNumber>6</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>FirstEmailContent</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear {!$Record.Name},
+
+We noticed you haven&apos;t completed your onboarding and payment setup yet. We&apos;re eager to have you fully onboard and ready to go!
+
+Here&apos;s a quick recap of what to do:
+
+Onboarding: A few easy steps to get you acquainted with our processes.
+Payment Details: Securely add your payment information to ensure timely compensation for your services.
+Get started here: {!$Record.SubContractor_URL__c}
+
+If you need any assistance, we&apos;re here to help.
+
+Best regards,
+
+The {!$Record.Main_Contractor__r.Name} Onboarding Team</text>
+    </textTemplates>
+    <textTemplates>
+        <name>FirstEmailSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Reminder: Complete Your {!$Record.Main_Contractor__r.Name} Onboarding &amp; Payment Setup</text>
+    </textTemplates>
+    <textTemplates>
+        <name>FirstSMSContent</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Reminder: Complete your payment setup and onboarding with {!$Record.Main_Contractor__r.Name} here: {!$Record.SubContractor_URL__c}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SecondEmailContent</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear {!$Record.Name},
+
+Just a friendly reminder that your onboarding and payment details setup is still pending. Completing these steps is crucial for starting your deliveries and receiving payments.
+
+Let&apos;s get you set up:
+
+Complete Onboarding: Familiarize yourself with our system in just a few steps.
+Payment Setup: Enter your payment info to facilitate smooth transactions.
+Don’t miss out. Complete your setup now: {!$Record.SubContractor_URL__c}
+
+Need help? Reach out to our support team.
+
+Warm regards,
+
+The {!$Record.Main_Contractor__r.Name} Onboarding Team</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SecondEmailSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Action Required: Complete Onboarding with {!$Record.Main_Contractor__r.Name}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SecondSMSContent</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Reminder: Finish setting up your payments and onboarding with {!$Record.Main_Contractor__r.Name}: {!$Record.SubContractor_URL__c} Don’t delay!</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ThirdSMSContent</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Onboarding with {!$Record.Main_Contractor__r.Name} overdue. Please set up payments: {!$Record.SubContractor_URL__c} Act now!</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Planned_Pay_Date_condition</fullName>
+    <active>true</active>
+    <errorConditionFormula>aed0n7__Planned_Pay_Date__c  &lt;  aed0n7__Invoice_Date__c</errorConditionFormula>
+    <errorDisplayField>aed0n7__Planned_Pay_Date__c</errorDisplayField>
+    <errorMessage>Planned pay date should not be less than Invoice date</errorMessage>
+</ValidationRule>

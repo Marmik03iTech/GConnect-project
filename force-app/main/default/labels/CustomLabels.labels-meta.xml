@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>GC_Onboarding_SMS</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>GC Onboarding SMS</shortDescription>
+        <value>Welcome to {{DSPName}}! 
+Set up your payments and finish onboarding now: {{URL}}</value>
+    </labels>
+    <labels>
+        <fullName>ORG_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Org URL for File Download</shortDescription>
+        <value>https://generateconnect--fullsb.sandbox.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>SubContractorURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SubContractorURL</shortDescription>
+        <value>https://generateconnect--fullsb.sandbox.my.site.com/s/</value>
+    </labels>
+    <labels>
+        <fullName>noReplyOrgWideEmail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>noReplyOrgWideEmail</shortDescription>
+        <value>Generate Connect</value>
+    </labels>
+    <labels>
+        <fullName>productNameForEmailSend</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>productNameForEmailSend</shortDescription>
+        <value>GConnect Accountancy</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sales Bulk Payment Header --></label>
+    <name>aed0n7__Sales_Bulk_Payment_Header__c</name>
+    <relationshipLabel><!-- Sales Bulk Payment Transactions --></relationshipLabel>
+</CustomFieldTranslation>

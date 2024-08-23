@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Demo_Company_Name</fullName>
+    <active>false</active>
+    <description>Should not allow to change the demo company names.
+Demo Companies are Konsulting4Skools and Initech Services.</description>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+  Name &lt;&gt; &apos;Konsulting4Skools&apos;, Name &lt;&gt; &apos;Initech Services&apos;
+)</errorConditionFormula>
+    <errorMessage>Demo Company Name cannot be changed</errorMessage>
+</ValidationRule>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <externalId>false</externalId>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>Posted</fullName>
+                <default>false</default>
+                <label>Posted</label>
+            </value>
+            <value>
+                <fullName>Client Sales Invoice created</fullName>
+                <default>false</default>
+                <label>Client Sales Invoice created</label>
+            </value>
+            <value>
+                <fullName>Client Fee Invoice created</fullName>
+                <default>false</default>
+                <label>Client Fee Invoice created</label>
+            </value>
+            <value>
+                <fullName>Remittance created</fullName>
+                <default>false</default>
+                <label>Remittance created</label>
+            </value>
+            <value>
+                <fullName>Bank File created</fullName>
+                <default>false</default>
+                <label>Bank File created</label>
+            </value>
+            <value>
+                <fullName>Client Purchase Invoice created</fullName>
+                <default>false</default>
+                <label>Client Purchase Invoice created</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Currency_Exchange_Rate_Rule</fullName>
+    <active>true</active>
+    <description>The rule is on the From Currency and To Currency. If both fields are having same value then exchange rate should be equal to 1.</description>
+    <errorConditionFormula>AND(IF( (aed0n7__From_Currency__r.Name = aed0n7__To_Currency__r.Name ) , true, false), NOT(aed0n7__Exchange_Rate__c = 1.00000))</errorConditionFormula>
+    <errorMessage>Please check the value of Exchange Rate.</errorMessage>
+</ValidationRule>

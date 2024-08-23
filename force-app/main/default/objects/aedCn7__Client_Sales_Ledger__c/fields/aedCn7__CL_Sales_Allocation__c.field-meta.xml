@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_Sales_Allocation__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Sales Allocation</label>
+    <referenceTo>aed0n7__Sales_Allocation__c</referenceTo>
+    <relationshipLabel>Client Sales Ledgers</relationshipLabel>
+    <relationshipName>Client_Sales_Ledgers</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Closed_Lost_Reason__c</fullName>
+    <externalId>false</externalId>
+    <label>Opportunity Closed Lost Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Too Expensive</fullName>
+                <default>false</default>
+                <label>Too Expensive</label>
+            </value>
+            <value>
+                <fullName>Administation is too complex</fullName>
+                <default>false</default>
+                <label>Administation is too complex</label>
+            </value>
+            <value>
+                <fullName>Incompatible with Existing Systems</fullName>
+                <default>false</default>
+                <label>Incompatible with Existing Systems</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

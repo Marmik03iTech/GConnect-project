@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__All</fullName>
+    <columns>NAME</columns>
+    <columns>aedCn7__CL_Company__c</columns>
+    <columns>aedCn7__CL_Account__c</columns>
+    <columns>aedCn7__CL_VAT_Financial_Year__c</columns>
+    <columns>aedCn7__CL_VAT_Filing_Frequency__c</columns>
+    <columns>aedCn7__CL_VAT_Period__c</columns>
+    <columns>aedCn7__CL_From_Date__c</columns>
+    <columns>aedCn7__CL_To_Date__c</columns>
+    <columns>aedCn7__CL_VAT_Return_Deadline__c</columns>
+    <columns>aedCn7__CL_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

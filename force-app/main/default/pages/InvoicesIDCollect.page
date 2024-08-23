@@ -1,0 +1,15 @@
+<apex:page recordSetVar="records" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="InvoicesIDCollectController" action="{!sendActualEmail}">
+    <apex:outputPanel rendered="{!emailSentSuccess}">
+        <script>
+            window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Success!",
+                    "message":  "Actual invoice sent Succesfully.",
+                    "type": "Success"
+                });
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+</apex:page>

@@ -1,0 +1,104 @@
+<apex:page renderAs="pdf" recordSetVar="rec" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="FinalRevisedSummaryPDFController">
+    <apex:variable var="index" value="{!0}" />
+    <apex:repeat value="{!aggregatedResults}" var="result">
+        <div style="font-family: Arial, sans-serif; {!IF(index > 0, 'page-break-before: always;', '')}">
+            <apex:variable var="index" value="{!index + 1}" />
+            <table style="border-collapse: collapse;border: none;width:60%">
+                <tr>
+                    <td style="padding:4px;">{!result.DspName}</td>
+                </tr>
+                <tr>
+                    <td style="padding:4px;"> Payment Date</td>
+                    <td style="padding:4px;">{!result.payDate}</td>
+                </tr>
+                <tr>
+                    <td style="padding:4px;">Week</td>
+                    <td style="padding:4px;">{!result.week}</td>
+                </tr>
+                <tr>
+                    <td style="padding:4px;">Week Commencing</td>
+                    <td style="padding:4px;">{!result.weekDescription}</td>
+                </tr>
+            </table>
+            <br/>
+            <br/>
+            <div style="width: 100%;text-align:Right;">
+                Income and VAT Calculations
+            </div>
+            <br/>
+            <br/>
+            <table style="border-collapse: collapse;border: none;width: 100%;table-layout: fixed;">
+                <thead>
+                    <tr>
+                        <th style="width:35%;padding:4px;"></th>
+                        <th style="width:20%;padding:4px;text-align:Right;">Pay</th>
+                        <th style="width:20%;padding:4px;text-align:Right;">VAT</th>
+                        <th style="width:25%;padding:4px;text-align:Right;">Total To Pay</th>
+                    </tr>
+                </thead>
+            </table>
+            <div style="background-color: #FFBF00;width: 100%;padding-left:4px;padding:4px">
+                <apex:outputText value="{!result.endUserName}" style="font-weight:600;" />
+            </div>
+            <table style="border-collapse: collapse;border: none;width: 100%;table-layout: fixed;">
+                <tbody>
+                    <apex:repeat value="{!result.analysisList}" var="analysis">
+                        <tr>
+                            <td style="width:35%;padding:4px">{!analysis.analysisName}</td>
+                            <td style="width:20%;text-align:Right;padding:4px 0px;">
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!analysis.totalNetAmount}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="width:20%;text-align:Right;padding:4px 0px;">
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!analysis.vat}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="width:25%;text-align:Right;padding:4px 0px;">
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!analysis.totalAmount}" />
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+            <br/>
+            <br/>
+            <table style="border-collapse: collapse;border: none;width: 100%;table-layout: fixed;">
+                <tbody>
+                    <tr>
+                        <td style="font-weight:600;width:35%;padding:4px;">Payment Total</td>
+                        <td style="width:20%;text-align:Right;padding:4px 0px;">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!result.totalNetAmount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="width:20%;text-align:Right;padding:4px 0px;">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!result.totalVat}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="width:25%;text-align:Right;padding:4px 0px;">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!result.totalAmount}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr style="height:20px;"></tr>
+                    <tr>
+                        <td style="font-weight:600;width:35%;padding:4px;">Summary Total (Total to pay)</td>
+                        <td style="background-color: #FFFF00;width:20%;text-align:Right;padding:4px 0px;">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!result.totalAmount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="width:20%;text-align:Right;padding:4px 0px;"></td>
+                        <td style="width:25%;text-align:Right;padding:4px 0px;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </apex:repeat>
+</apex:page>

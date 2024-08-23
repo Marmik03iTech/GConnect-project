@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Prevents Manual Journals from direct posting (applied to Accounts Receivable, Accounts Payable, Exchange Gains &amp; Losses, Deferred Revenue, Deferred Expense and VAT) --></help>
+    <label><!-- Locked --></label>
+    <name>aed0n7__Locked__c</name>
+</CustomFieldTranslation>

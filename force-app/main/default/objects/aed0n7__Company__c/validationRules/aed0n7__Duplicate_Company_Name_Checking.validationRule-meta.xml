@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Duplicate_Company_Name_Checking</fullName>
+    <active>true</active>
+    <description>Checks the duplicate company name.</description>
+    <errorConditionFormula>AND(UPPER(VLOOKUP($ObjectType.aed0n7__Company__c.Fields.Name, $ObjectType.aed0n7__Company__c.Fields.Name, Name)) = UPPER(Name), OR(ISNEW(), ISCHANGED(Name)))</errorConditionFormula>
+    <errorMessage>Company name already exists.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Late VAT Claims included --></label>
+    <name>aedCn7__CL_Late_VAT_Claims_included__c</name>
+</CustomFieldTranslation>

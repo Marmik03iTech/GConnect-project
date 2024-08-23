@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Tax_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Tax Code</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>S1 Standard Rate Sales</fullName>
+                <default>false</default>
+                <label>S1 Standard Rate Sales</label>
+            </value>
+            <value>
+                <fullName>X No-VAT</fullName>
+                <default>false</default>
+                <label>X No-VAT</label>
+            </value>
+            <value>
+                <fullName>P1 Standard Rate Purchases</fullName>
+                <default>false</default>
+                <label>P1 Standard Rate Purchases</label>
+            </value>
+            <value>
+                <fullName>P2 Exempt Expenses</fullName>
+                <default>false</default>
+                <label>P2 Exempt Expenses</label>
+            </value>
+            <value>
+                <fullName>5% (VAT on Expenses)</fullName>
+                <default>false</default>
+                <label>5% (VAT on Expenses)</label>
+            </value>
+            <value>
+                <fullName>Zero Rated Expenses</fullName>
+                <default>false</default>
+                <label>Zero Rated Expenses</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

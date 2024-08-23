@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Gross_Amount__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Gross Amount</label>
+    <summarizedField>aed0n7__Purchase_Invoice_Transaction__c.aed0n7__Amount__c</summarizedField>
+    <summaryForeignKey>aed0n7__Purchase_Invoice_Transaction__c.aed0n7__Purchase_Invoice_Header__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

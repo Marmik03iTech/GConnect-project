@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Payment_Pattern__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Payment Pattern</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Single</fullName>
+                <default>false</default>
+                <label>Single</label>
+            </value>
+            <value>
+                <fullName>Equal</fullName>
+                <default>false</default>
+                <label>Equal</label>
+            </value>
+            <value>
+                <fullName>Different First</fullName>
+                <default>false</default>
+                <label>Different First</label>
+            </value>
+            <value>
+                <fullName>Different Last</fullName>
+                <default>false</default>
+                <label>Different Last</label>
+            </value>
+            <value>
+                <fullName>Different First &amp; Last</fullName>
+                <default>false</default>
+                <label>Different First &amp; Last</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

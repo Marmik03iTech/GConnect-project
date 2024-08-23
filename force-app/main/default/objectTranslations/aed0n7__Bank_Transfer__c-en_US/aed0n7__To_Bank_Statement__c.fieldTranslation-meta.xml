@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- To Bank Statement --></label>
+    <name>aed0n7__To_Bank_Statement__c</name>
+    <relationshipLabel><!-- Bank Transfer (To Bank Statement) --></relationshipLabel>
+</CustomFieldTranslation>

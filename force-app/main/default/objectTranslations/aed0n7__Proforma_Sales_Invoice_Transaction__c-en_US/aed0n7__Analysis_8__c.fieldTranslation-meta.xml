@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Analysis 8 --></label>
+    <name>aed0n7__Analysis_8__c</name>
+    <relationshipLabel><!-- Proforma Sales Invoice Transactions --></relationshipLabel>
+</CustomFieldTranslation>

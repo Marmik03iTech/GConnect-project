@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Pay Sheet</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Pay Sheet</value>
+    </caseValues>
+    <layouts>
+        <layout>Pay Sheet Layout</layout>
+        <sections>
+            <label><!-- Client Details --></label>
+            <section>Client Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deduction Details --></label>
+            <section>Deduction Details</section>
+        </sections>
+        <sections>
+            <label><!-- Income Details --></label>
+            <section>Income Details</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Details --></label>
+            <section>Invoice Details</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Parameters --></label>
+            <section>Invoice Parameters</section>
+        </sections>
+        <sections>
+            <label><!-- Overview --></label>
+            <section>Overview</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Bank_File --></label>
+        <name>Bank_File</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CI --></label>
+        <name>CI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- FI --></label>
+        <name>FI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Generate_Remittances --></label>
+        <name>Generate_Remittances</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- KI --></label>
+        <name>KI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Pay_back_FRS_Income --></label>
+        <name>Pay_back_FRS_Income</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Pay_back_VAT_Liability --></label>
+        <name>Pay_back_VAT_Liability</name>
+    </webLinks>
+</CustomObjectTranslation>

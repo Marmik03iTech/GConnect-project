@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Nominal_Ledger_Code__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Nominal Ledger Code</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>aed0n7__Chart_Of_Accounts__c.aed0n7__Company__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.aed0n7__Company__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>aed0n7__Chart_Of_Accounts__c.aed0n7__Category__c</field>
+            <operation>equals</operation>
+            <value>Bank</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>aed0n7__Chart_Of_Accounts__c</referenceTo>
+    <relationshipLabel>Bank Account</relationshipLabel>
+    <relationshipName>Business_Banks</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

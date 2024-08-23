@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Aedon_Service__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Aedon Service</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Free Forever</fullName>
+                <default>false</default>
+                <label>Free Forever</label>
+            </value>
+            <value>
+                <fullName>Economy Class</fullName>
+                <default>false</default>
+                <label>Economy Class</label>
+            </value>
+            <value>
+                <fullName>Business Class</fullName>
+                <default>false</default>
+                <label>Business Class</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

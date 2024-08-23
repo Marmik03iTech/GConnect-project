@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Nominal_Code__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Nominal Code</label>
+    <referenceTo>aed0n7__Chart_Of_Accounts__c</referenceTo>
+    <relationshipLabel>Balance Sheet Report Detai</relationshipLabel>
+    <relationshipName>Balance_Sheet_Report_Detai</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

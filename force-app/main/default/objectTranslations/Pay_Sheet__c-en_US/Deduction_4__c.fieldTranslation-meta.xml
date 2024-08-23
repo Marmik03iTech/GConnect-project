@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Deduction 4 --></label>
+    <name>Deduction_4__c</name>
+    <relationshipLabel><!-- Pay Sheet (Deduction 4) --></relationshipLabel>
+</CustomFieldTranslation>

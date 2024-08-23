@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Client Sales Payment Header --></label>
+    <name>aedCn7__Client_Sales_Payment_Header__c</name>
+    <relationshipLabel><!-- Client Sales Payment Transactions --></relationshipLabel>
+</CustomFieldTranslation>

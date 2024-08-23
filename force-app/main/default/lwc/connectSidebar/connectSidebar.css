@@ -1,0 +1,51 @@
+.menu{
+    /* background-color: black; */
+    position: fixed;
+}
+.slds-is-active {
+    /* background-color: #E79A20; */
+    background-color: #D5493D;
+    border-radius: 8px;
+    box-shadow: unset !important;
+}
+.slds-modal__header lightning-icon {
+    cursor: pointer;
+}
+.connectlogoimg{
+    width: 150px;
+}
+.nav_menu {
+    position: relative;
+}
+.nav_menu svg{
+    position: absolute;
+    left: 15px;
+    transform: translateY(-50%);
+    z-index: 1;
+    top: 50%;
+}
+
+div[role='list'] {
+    list-style: none;
+}
+
+/* ConnectSidebar.css */
+
+@media (min-width: 1360px) {
+    .slds-col--padded.slds-large-size--4-of-12 {
+        width: 25%;
+        box-shadow: 0 0px 7px rgba(0, 0, 0, 0.19), 0 0px 0px rgba(0, 0, 0, 0.23);
+    }
+
+    .slds-col--padded.slds-large-size--8-of-12 {
+        width: 75%;
+    }
+}
+
+.options {
+    display: none;
+}
+
+.options.show {
+    display: block;
+}

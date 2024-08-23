@@ -1,0 +1,138 @@
+/* --------------------------------------  header_section Start  -------------------------------- */
+.header_section{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    box-shadow: 0 3px 6px -5px rgba(0,0,0,0.5);
+}
+.search_part {
+    display: flex;
+    align-items: center;
+}
+.searchinput{
+    width: 400px;
+    margin-right: 25px;
+}
+.notification_icon {
+    margin-right: 25px;
+}
+
+/* --------------------------------------  header_section End  -------------------------------- */
+
+/* --------------------------------------  contractor_details Start  -------------------------------- */
+
+.contractor_details {
+    padding: 20px;
+}
+.count_box {
+    background-color: #FAF7F5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-right: 20px;
+
+}
+.contractor_count {
+    margin-bottom: 20px;
+}
+.contractor_count .title {
+    font-size: 15px;
+    color: #0C101F;
+
+}
+.contractor_count .count {
+    font-size: 36px;
+    color: #D5493D;
+    font-weight: 600;
+    text-align: end;
+
+}
+.onboarding_box {
+    margin-right: 0 !important;
+}
+
+
+.dropdown_part {
+    margin-bottom: 25px;
+}
+.status_box {
+    margin-right: 20px;
+}
+.depot_box {
+    margin-right: 20px;
+}
+
+
+
+.filter_search_part .slds-grid {
+    height: 40px;
+}
+.filter_search_part .slds-col {
+    height: 100%;
+}
+.filter_search_part .slds-form-element__control {
+    height: 100%;
+    margin-right: 20px;
+}
+.filter_search_part input{
+    height: 100%;
+    border: 0;
+    background-color: #FAF7F5;
+}
+.filter_btn {
+    border: 0;
+    background-color: #D5493D;
+    color: #ffffff;
+    border-radius: 4px;
+    height: 100%;
+    width: 100%;
+}
+
+
+.filter_search_part {
+    margin-bottom: 25px;
+}
+
+.tab_part {
+    font-size: 14px;
+}
+.pagination ul {
+    justify-content: space-between;
+    width: 75%;
+    margin-bottom: 28px;
+    border-radius: 10px !important;
+    background: #FDF6F5;
+    border: 0;
+
+}
+.pagination ul li {
+    width: 100%;
+    text-align: center;
+}
+.pagination ul li a {
+    font-size: 15px;
+}
+.slds-is-active {
+    background-color:#D5493D;
+    text-decoration: unset !important;
+}
+.slds-is-active a{
+    color: #ffffff !important;
+    font-weight: normal !important;
+    text-decoration: unset !important;
+    font-size: 15px;
+}
+a:hover:not(.slds-button,.slds-dropdown__item>a){
+    text-decoration: unset !important;
+}
+
+.pagination ul li:first-child{
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+.pagination ul li:last-child{
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+ 
+
+/* --------------------------------------  contractor_details End  -------------------------------- */

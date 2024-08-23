@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Paid_To__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Paid To</label>
+    <referenceTo>aed0n7__Bank_Account__c</referenceTo>
+    <relationshipLabel>Expense Recognition Schedules (Paid To)</relationshipLabel>
+    <relationshipName>Expense_Recognition_Schedules1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

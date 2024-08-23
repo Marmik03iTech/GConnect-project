@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Layers__c</fullName>
+    <defaultValue>&quot;Actual&quot;</defaultValue>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Layers</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Budget</fullName>
+                <default>false</default>
+                <label>Budget</label>
+            </value>
+            <value>
+                <fullName>Forecast</fullName>
+                <default>false</default>
+                <label>Forecast</label>
+            </value>
+            <value>
+                <fullName>Goal</fullName>
+                <default>false</default>
+                <label>Goal</label>
+            </value>
+            <value>
+                <fullName>Plan</fullName>
+                <default>false</default>
+                <label>Plan</label>
+            </value>
+            <value>
+                <fullName>Target</fullName>
+                <default>false</default>
+                <label>Target</label>
+            </value>
+            <value>
+                <fullName>Revised Budget</fullName>
+                <default>false</default>
+                <label>Revised Budget</label>
+            </value>
+            <value>
+                <fullName>Revised Forecast</fullName>
+                <default>false</default>
+                <label>Revised Forecast</label>
+            </value>
+            <value>
+                <fullName>Revised Goal</fullName>
+                <default>false</default>
+                <label>Revised Goal</label>
+            </value>
+            <value>
+                <fullName>Revised Plan</fullName>
+                <default>false</default>
+                <label>Revised Plan</label>
+            </value>
+            <value>
+                <fullName>Revised Target</fullName>
+                <default>false</default>
+                <label>Revised Target</label>
+            </value>
+            <value>
+                <fullName>Actual</fullName>
+                <default>true</default>
+                <label>Actual</label>
+            </value>
+            <value>
+                <fullName>Deleted</fullName>
+                <default>false</default>
+                <label>Deleted</label>
+            </value>
+            <value>
+                <fullName>Correction</fullName>
+                <default>false</default>
+                <label>Correction</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

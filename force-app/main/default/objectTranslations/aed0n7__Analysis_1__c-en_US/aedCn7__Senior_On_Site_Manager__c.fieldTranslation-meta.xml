@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Senior On-Site Manager --></label>
+    <name>aedCn7__Senior_On_Site_Manager__c</name>
+    <relationshipLabel><!-- Analysis1 (Senior On-Site Manager) --></relationshipLabel>
+</CustomFieldTranslation>

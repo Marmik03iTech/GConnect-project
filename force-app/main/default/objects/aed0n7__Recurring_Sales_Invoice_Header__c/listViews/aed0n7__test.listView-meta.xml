@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__test</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Bank_Feed__c</columns>
+    <columns>aed0n7__Bank_Statement__c</columns>
+    <columns>aed0n7__Company__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Currency_Exchange_Rate__c</columns>
+    <columns>aed0n7__Customer_Notes__c</columns>
+    <columns>aed0n7__Date__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>aed0n7__Account__c</field>
+        <operation>contains</operation>
+        <value>test</value>
+    </filters>
+    <label>test</label>
+</ListView>

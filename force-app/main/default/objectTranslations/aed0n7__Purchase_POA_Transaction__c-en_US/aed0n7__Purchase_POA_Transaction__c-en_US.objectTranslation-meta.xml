@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <validationRules>
+        <errorMessage><!-- Allocated Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Allocated_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Allocated Credit cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Allocated_Credit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Currency Exchange Rate cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Currency_Exchange_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Description should not exceed 255 characters --></errorMessage>
+        <name>aed0n7__Description_Cannot_be_more_than_255</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Discount(%) cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Discount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Discount Value cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Discount_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx Net Transaction Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_Net_Transaction_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx Tax Payable cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_Tax_Payable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx VAT Amount at 0% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_VAT_Amount_at_0</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx VAT Amount at 20% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_VAT_Amount_at_20</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Fx VAT Amount at 5% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Fx_VAT_Amount_at_5</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Net amount should not exceed 16 characters --></errorMessage>
+        <name>aed0n7__Net_Amount_cannot_be_more_than_16</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Net Transaction Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Net_Transaction_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Outstanding Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Outstanding_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Paid Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Paid_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quantity cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Quantity</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quantity should not exceed 16 characters --></errorMessage>
+        <name>aed0n7__Quantity_Cannot_be_more_than_16</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Refund Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Refund_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Tax Payable cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Tax_Payable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Tax Rate cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Tax_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Unit Price cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Unit_Price</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- VAT Amount at 0% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__VAT_Amount_at_0</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- VAT Amount at 20% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__VAT_Amount_at_20</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- VAT Amount at 5% cannot be less than zero. --></errorMessage>
+        <name>aed0n7__VAT_Amount_at_5</name>
+    </validationRules>
+</CustomObjectTranslation>

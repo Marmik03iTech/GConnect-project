@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__On_Hold_Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>On Hold Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>true</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Credit Dispute</fullName>
+                <default>false</default>
+                <label>Credit Dispute</label>
+            </value>
+            <value>
+                <fullName>Delivery Dispute</fullName>
+                <default>false</default>
+                <label>Delivery Dispute</label>
+            </value>
+            <value>
+                <fullName>Quality Dispute</fullName>
+                <default>false</default>
+                <label>Quality Dispute</label>
+            </value>
+            <value>
+                <fullName>Referred to Lawyers</fullName>
+                <default>false</default>
+                <label>Referred to Lawyers</label>
+            </value>
+            <value>
+                <fullName>Referred to Debt Collectors</fullName>
+                <default>false</default>
+                <label>Referred to Debt Collectors</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

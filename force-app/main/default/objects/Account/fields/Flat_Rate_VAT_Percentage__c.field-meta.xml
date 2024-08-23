@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flat_Rate_VAT_Percentage__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+    Flat_Rate_Classification__c ,
+    &quot;Accountancy or book-keeping&quot;, 0.145,
+    &quot;Advertising&quot;, 0.11,
+    &quot;Agricultural services&quot;, 0.11,
+    &quot;Any other activity not listed elsewhere&quot;, 0.12,
+    &quot;Architect, civil and structural engineer or surveyor&quot;, 0.145,
+    &quot;Boarding or care of animals&quot;, 0.12,
+    &quot;Business services not listed elsewhere&quot;, 0.12,
+    &quot;Catering services including restaurants and takeaways before 15 July 2020&quot;, 0.125,
+    &quot;Catering services including restaurants and takeaways from 15 July 2020 to 30 September 2021&quot;, 0.045,
+    &quot;Catering services including restaurants and takeaways from 1 October 2021 to 31 March 2022&quot;, 0.085,
+    &quot;Catering services including restaurants and takeaways from 1 April 2022&quot;, 0.125,
+    &quot;Computer and IT consultancy or data processing&quot;, 0.145,
+    &quot;Computer repair services&quot;, 0.105,
+    &quot;Entertainment or journalism&quot;, 0.125,
+    &quot;Estate agency or property management services&quot;, 0.12,
+    &quot;Farming or agriculture not listed elsewhere&quot;, 0.065,
+    &quot;Film, radio, television or video production&quot;, 0.13,
+    &quot;Financial services&quot;, 0.135,
+    &quot;Forestry or fishing&quot;, 0.105,
+    &quot;General building or construction services*&quot;, 0.095,
+    &quot;Hairdressing or other beauty treatment services&quot;, 0.13,
+    &quot;Hiring or renting goods&quot;, 0.095,
+    &quot;Hotel or accommodation before 15 July 2020&quot;, 0.105,
+    &quot;Hotel or accommodation from 15 July 2020 to 30 September 2021&quot;, 0,
+    &quot;Hotel or accommodation from 1 October 2021 to 31 March 2022&quot;, 0.055,
+    &quot;Hotel or accommodation from 1 April 2022&quot;, 0.105,
+    &quot;Investigation or security&quot;, 0.12,
+    &quot;Labour-only building or construction services*&quot;, 0.145,
+    &quot;Laundry or dry-cleaning services&quot;, 0.12,
+    &quot;Lawyer or legal services&quot;, 0.145,
+    &quot;Library, archive, museum or other cultural activity&quot;, 0.095,
+    &quot;Management consultancy&quot;, 0.14,
+    &quot;Manufacturing fabricated metal products&quot;, 0.105,
+    &quot;Manufacturing food&quot;, 0.09,
+    &quot;Manufacturing not listed elsewhere&quot;, 0.095,
+    &quot;Manufacturing yarn, textiles or clothing&quot;, 0.09,
+    &quot;Membership organisation&quot;, 0.08,
+    &quot;Mining or quarrying&quot;, 0.1,
+    &quot;Packaging&quot;, 0.09,
+    &quot;Photography&quot;, 0.11,
+    &quot;Post offices&quot;, 0.05,
+    &quot;Printing&quot;, 0.085,
+    &quot;Publishing&quot;, 0.11,
+    &quot;Pubs before 15 July 2020&quot;, 0.065,
+    &quot;Pubs from 15 July 2020 to 30 September 2021&quot;, 0.01,
+    &quot;Pubs from 1 October 2021 to 31 March 2022&quot;, 0.04,
+    &quot;Pubs from 1 April 2022&quot;, 0.065,
+    &quot;Real estate activity not listed elsewhere&quot;, 0.14,
+    &quot;Repairing personal or household goods&quot;, 0.1,
+    &quot;Repairing vehicles&quot;, 0.085,
+    &quot;Retailing food, confectionery, tobacco, newspapers or children’s clothing&quot;, 0.04,
+    &quot;Retailing pharmaceuticals, medical goods, cosmetics or toiletries&quot;, 0.08,
+    &quot;Retailing not listed elsewhere&quot;, 0.075,
+    &quot;Retailing vehicles or fuel&quot;, 0.065,
+    &quot;Secretarial services&quot;, 0.13,
+    &quot;Social work&quot;, 0.11,
+    &quot;Sport or recreation&quot;, 0.085,
+    &quot;Transport or storage, including couriers, freight, removals and taxis&quot;, 0.1,
+    &quot;Travel agency&quot;, 0.105,
+    &quot;Veterinary medicine&quot;, 0.11,
+    &quot;Wholesaling agricultural products&quot;, 0.08,
+    &quot;Wholesaling food&quot;, 0.075,
+    &quot;Wholesaling not listed elsewhere&quot;, 0.085,
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Flat Rate VAT Percentage</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

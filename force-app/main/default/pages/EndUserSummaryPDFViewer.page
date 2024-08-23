@@ -1,0 +1,105 @@
+<apex:page renderAs="pdf" showHeader="false" applyHtmlTag="false"  controller="EndUserSummaryPDFController" standardStylesheets="false">
+    <head>
+        <style type="text/css" media="print">
+            @page {
+            size: A4; 
+            margin-left: 0.1in;
+            margin-right: 0.1in;
+            }
+            
+            table tr {
+            border-collapse: collapse;
+            font-family: sans-serif;
+            font-size: 11px;
+            text-align: center;
+            padding: 50px 
+            }
+        </style>
+    </head>
+    
+    
+    <apex:form >
+        <apex:pageMessages />
+        <div class="center-box">
+            <apex:outputPanel rendered="{!NOT(ISNULL(CSIList)) && (CSIList.size > 0)}">
+                
+                <table style=" border-collapse: collapse;border: 1px solid #61CBF3">
+                    <tr style="border: 1px solid #61CBF3;font-family: sans-serif;font-size: 13px;text-align: center;padding: 2px ">
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;border-left: 1px solid #61CBF3;font-weight: bolder">Invoice Name</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">Invoice Date</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">G Number</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">Client Name</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">Depot Code</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">Driver Role</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">End User</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder">Time Period</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder;text-align: right">Total Net Amount</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;font-weight: bolder;text-align: right">Total VAT</th>
+                        <th style="border-top: 1px solid #61CBF3; background: #A6A6A6;color: white;border-right: 1px solid #61CBF3;font-weight: bolder;text-align: right">Total Gross</th>
+                        
+                    </tr>
+                    <apex:variable var="count" value="{!0}"/>
+                    <apex:repeat value="{!CSIList}" var="invoice">
+                        <tr style="{!IF(MOD(count,2)==0, 'background-color: #CAEDFB;','background-color: white;')}">
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse;border-left: 1px solid #61CBF3;">{!invoice.Name}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">
+                                <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                    <apex:param value="{!invoice.aedCn7__CL_Invoice_Date__c}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.G_Number__c}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.aedCn7__Client_Account_Lookup__r.Name}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.aedCn7__CL_Analysis_1__r.Name}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.Pay_Sheet__r.Driver_Role__c}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.Pay_Sheet__r.End_User__r.Name}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse">{!invoice.Pay_Sheet__r.Time_Period__r.Name}</td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse;text-align: right"> 
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!(IF(invoice.aedCn7__CL_Total_Net_Amount__c == null, 0, invoice.aedCn7__CL_Total_Net_Amount__c))}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse;text-align: right"> 
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!(IF(invoice.Pay_Sheet__r.Total_VAT__c == null, 0, invoice.Pay_Sheet__r.Total_VAT__c))}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="border-top: 1px solid #61CBF3; border-collapse: collapse;border-right: 1px solid #61CBF3;text-align: right;padding: 10px;"> 
+                                £<apex:outputText value="{0,number,#,##0.00}">
+                                <apex:param value="{!(IF(invoice.aedCn7__CL_Total_Net_Amount__c == null, 0, invoice.aedCn7__CL_Total_Net_Amount__c)) + 
+                                                   (IF(invoice.Pay_Sheet__r.Total_VAT__c == null, 0, invoice.Pay_Sheet__r.Total_VAT__c))}" />
+                                </apex:outputText>
+                            </td>
+                            <apex:variable var="count" value="{!count+1}"/>
+                            
+                        </tr>
+                    </apex:repeat>
+                    <tr style="height: 30px;">
+                        <td style="border-top: 1px solid #61CBF3 !important" colspan="11"></td>
+                    </tr>
+                    <tr style="font-family: sans-serif;font-size: 12px;text-align: center;padding: 2px ">
+                        <td style="text-align: right" colspan="8">Total</td>
+                        <td style="text-align: right">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!(IF(totalNetAmount == null, 0, totalNetAmount))}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="text-align: right">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!(IF(totalVAT == null, 0, totalVAT))}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="text-align: right;padding: 10px;background: #F5E1DC;color: #FF0000">
+                            £<apex:outputText value="{0,number,#,##0.00}">
+                            <apex:param value="{!(IF(totalGross == null, 0, totalGross))}" />
+                            </apex:outputText>
+                        </td>
+                        
+                    </tr>
+                </table>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!ISNULL(CSIList) || (CSIList.size == 0)}">
+                No data found.
+            </apex:outputPanel>
+        </div>
+    </apex:form>
+</apex:page>

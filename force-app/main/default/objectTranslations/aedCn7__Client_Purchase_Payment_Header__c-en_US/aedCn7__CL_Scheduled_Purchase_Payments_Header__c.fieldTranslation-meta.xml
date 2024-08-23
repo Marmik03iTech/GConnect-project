@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Scheduled Purchase Payments Header --></label>
+    <name>aedCn7__CL_Scheduled_Purchase_Payments_Header__c</name>
+    <relationshipLabel><!-- Client Purchase Payments --></relationshipLabel>
+</CustomFieldTranslation>

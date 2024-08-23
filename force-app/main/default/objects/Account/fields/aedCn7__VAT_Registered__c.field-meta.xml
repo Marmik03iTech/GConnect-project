@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__VAT_Registered__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <inlineHelpText>Choose VAT Registration.</inlineHelpText>
+    <label>VAT Registered</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Non - VAT Registered</fullName>
+                <default>true</default>
+                <label>Non - VAT Registered</label>
+            </value>
+            <value>
+                <fullName>VAT Registered</fullName>
+                <default>false</default>
+                <label>VAT Registered</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

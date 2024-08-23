@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__SP_Failure_Header__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>SP Failure Header</label>
+    <referenceTo>aed0n7__SP_Failure_Header__c</referenceTo>
+    <relationshipLabel>SP Failure Transactions</relationshipLabel>
+    <relationshipName>SP_Failure_Transactions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

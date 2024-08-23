@@ -1,0 +1,28 @@
+<apex:page standardController="Pay_Sheet__c" extensions="clientPaysheetController" action="{!postClientSI}" recordSetVar="paysheetList">
+	<apex:outputPanel rendered="{!!isErrorReturn}">
+        <script>
+        	window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Success!",
+                    "message":  "Client Sales Invoice(s) created.",
+                    "type": "Success"
+                });
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!isErrorReturn}">
+        <script>
+            window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Error!",
+                    "message": '{!errorMessageReturn}',
+                    "type": "Error"
+                });
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+</apex:page>

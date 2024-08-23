@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Category defines where the Nominal Code can be used. Sales can be used for all Sales Transactions and Bank Receipts; Purchases can be used for all Purchases Transactions and Bank Payments; VAT is reserved for Input and Output VAT (Do not use); Bank is for used for those Nominal Codes which will accept Receipts and Payments; General can be used anywhere. --></help>
+    <label><!-- Category --></label>
+    <name>aed0n7__Category__c</name>
+    <picklistValues>
+        <masterLabel>Bank</masterLabel>
+        <translation><!-- Bank --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client</masterLabel>
+        <translation><!-- Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fixed End</masterLabel>
+        <translation><!-- Fixed End --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General</masterLabel>
+        <translation><!-- General --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Purchases</masterLabel>
+        <translation><!-- Purchases --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales</masterLabel>
+        <translation><!-- Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VAT</masterLabel>
+        <translation><!-- VAT --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Client Purchase Invoice --></label>
+    <name>aedCn7__Client_Purchase_Invoice__c</name>
+    <relationshipLabel><!-- Client Purchase Ledger --></relationshipLabel>
+</CustomFieldTranslation>

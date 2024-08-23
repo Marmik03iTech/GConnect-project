@@ -1,0 +1,1136 @@
+<!--
+  @description       : 
+  @author            : Dhruv Javiya
+  @group             : 
+  @last modified on  : 04-12-2024
+  @last modified by  : Dhruv Javiya
+-->
+<template>
+    <!-- Add the viewport meta tag here -->
+<div class="overrideStyle"></div>
+<template if:true={spinner}>
+    <div class="slds-align--absolute-center">
+        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+    </div>
+</template>
+<template if:true={signUpPage}>
+    <div class="sign_up_sec">
+        <div class="signUp">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div>
+                        <h2 class="title primaryContent">Welcome!</h2>
+                        <div class="subtitle secondaryContent">Please enter your email address</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Email" name="signUpEmail" onchange={onchangeConfirmSave}></lightning-input> 
+                    <div style="color: red;">
+                        {errorMessage}
+                    </div>       
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <lightning-input class="checkboxInline" type="checkbox" name="GDPRStatement" checked={GDPRStatement} onchange={onchangeConfirmSave} id="checkbox-unique-id-81"></lightning-input>
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-81">
+                            <span class="slds-form-element__label secondaryContent" onclick={opelGDPRModal} style="color: #2574A9 !important;text-decoration: underline;cursor: pointer;">GDPR Statement</span>
+                            </label>
+                        </div>
+                        </div>
+                    </div>   
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <lightning-input class="checkboxInline termsandPrivacyValid" type="checkbox" name="signOffersNews" onchange={onchangeConfirmSave} id="checkbox-unique-id-82" 
+                              checked={signOffersNews}></lightning-input>
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-82">
+                            <span class="slds-form-element__label secondaryContent">Sign me up to receive updates, offers and news </span>
+                            </label>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmbtn2">
+                        <button onclick={callSignUp} class="confirmButton2">Confirm My Email</button>
+                    </div>
+                    
+                </div>
+            </div>  
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div>
+         
+    </div>
+
+    <template if:true={opelGDPRModalSection}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open gdpr_modal">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                       alternative-text="close"
+                       variant="inverse"
+                       size="small" onclick={closeGDPRModal}></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                 </button>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">GDPR Statement</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <c-gdpr-statement-content></c-gdpr-statement-content>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    
+</template>
+<template if:true={confirmBasicDetailsPage}>
+   
+    <div class="confirm_details_sec">
+        <div class="confirmDetails">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div>
+                        <h2 class="title primaryContent">Confirm your details</h2>
+                        <div class="subtitle Confirm your detail secondaryContent">Please enter your details to get started</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="First Name" message-when-value-missing="Please add First Name" required="true" max-length="255" type="text" class="confirmFirstName" name="firstName" value={firstName} onchange={onchangeBasicDetails} disabled={editMode} ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Last Name" message-when-value-missing="Please add Last Name" required="true" max-length="255" type="text" class="confirmLastName"  name="lastName" value={lastName} onchange={onchangeBasicDetails} disabled={editMode}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Email" message-when-value-missing="Please add Youe Email" required="true" type="email" class="confirmEmail" name="email" value={email} onchange={onchangeBasicDetails} disabled={editMode}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Phone" message-when-value-missing="Please add Your Phone" required="true" max-length="11" type="text" class="confirmPhone" name="phone" value={phone} onchange={onchangeBasicDetails} disabled={editMode}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-combobox label="Preferred Language" message-when-value-missing="Please add Preferred Language" required="true" class="confirmPreferredLanguage"  name="preferredLanguage" value={preferredLanguage}  options={prefferLanguageList}
+                     onchange={onchangeBasicDetails} disabled={editMode} > </lightning-combobox>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="End User" type="text" name="EndUser" value={endUser} onchange={onchangeBasicDetails} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Depot" type="text" name="selectedDepot" value={selectedDepot} onchange={onchangeBasicDetails} disabled></lightning-input>
+                </div>
+                <div class="editbtn slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div style="display: flex;justify-content: center;">
+                        <button  class="editButton" onclick={enableEditMode}>Edit</button>
+                    </div> 
+                </div>
+                <div class="confirmbtn slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div style="display: flex;justify-content: center;">
+                        <button onclick={callConfirmBasicDetails} class="confirmButton">Confirm</button>
+                    </div> 
+                </div>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div>
+    </div>
+    
+</template>
+<template if:true={confirmAddressDetailsPage}>
+    <div class="confirm_details_sec2 address_screen_section">
+        <div class="confirmDetails2 address_screen_part">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="National Insurance Number" message-when-value-missing="Please add National Insurance Number" required="true" class="insuranceNumber" max-length="9" type="text" name="nationalInsNumber" value={nationalInsNumber} onchange={onchangeAddressDetails} ></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Date of Birth"  message-when-value-missing="Please add Date of Birth" required="true" class="dateOfBirth" placeholder="DD/MM/YYYY" date-style="short" type="date" name="dateOfBirth" value={dateOfBirth} onchange={onchangeAddressDetails} max={maxDate}></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <!-- <lightning-input label="Nationality" max-length="255" type="text" name="nationality" value={nationality} onchange={onchangeAddressDetails} ></lightning-input> -->
+                    <lightning-combobox label="Nationality" message-when-value-missing="Please add Nationality" required="true" class="nationality"   name="nationality" value={nationality}  options={nationalityList}
+                     onchange={onchangeAddressDetails}> </lightning-combobox>
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium" >
+                    Please provide 3 years of address history
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Address Line 1" max-length="255" type="text" name="addressLine1" value={addressLine1} onchange={onchangeAddressDetails}
+                     required="true" class="address1Valid" message-when-value-missing="Please add Address 2"></lightning-input>
+                     <template if:true={showCurrentAddress}>
+                        <ul class="addressdropdown">
+                            <template for:each={currentAddressOptions} for:item="address">
+                                <li class="slds-dropdown__item" key={address.value} data-value={address.value} onclick={handleCurrentAddressSelection}>
+                                    {address.label}
+                                  </li>
+                            </template>
+                        </ul>
+                    </template>
+                    
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Address Line 2" message-when-value-missing="Please add Address 2"  class="address2Valid" max-length="255" type="text" name="addressLine2" value={addressLine2} onchange={onchangeAddressDetails} ></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Town" max-length="255" type="text" name="town" value={town} onchange={onchangeAddressDetails} 
+                    required="true" class="townValid" message-when-value-missing="Please add Town"></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Country" max-length="255" type="text" name="country" value={country} onchange={onchangeAddressDetails} 
+                    required="true" class="countryValid" message-when-value-missing="Please add Country"></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="PostCode" max-length="255" type="text" name="postCode" value={postCode} onchange={onchangeAddressDetails} 
+                    required="true" class="postCodeValid" message-when-value-missing="Please add postCode"></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Date You Moved In" message-when-value-missing="Please add Date You Moved In" required="true" placeholder="DD/MM/YYYY" date-style="short" class="dateSCMoved" type="date" name="dateSCMoved" value={dateSCMoved} onchange={onchangeAddressDetails} max={maxDate}></lightning-input>
+                </div>
+                <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                </div>
+                <!-- <template if:true={previosAddressVisible}> -->
+                    <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <lightning-input disabled={previosAddressVisible} label="Previous Address Line 1" message-when-value-missing="Please add Previous Address 1" class="previousAddressLine1"  required="true" max-length="255" type="text" name="previousAddressLine1" value={previousAddressLine1} onchange={onchangeAddressDetails} ></lightning-input>
+                        <template if:true={showPreviousAddress}>
+                            <ul class="addressdropdown">
+                                <template for:each={previousAddressOptions} for:item="address">
+                                    <li class="slds-dropdown__item" key={address.value} data-value={address.value} onclick={handlePreviousAddressSelection}>
+                                        {address.label}
+                                      </li>
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <lightning-input disabled={previosAddressVisible} label="Previous Address Line 2" message-when-value-missing="Please add Previous Address 2" class="previousAddressLine2"   max-length="255" type="text" name="previousAddressLine2" value={previousAddressLine2} onchange={onchangeAddressDetails}></lightning-input>
+                    </div>
+                    <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <lightning-input disabled={previosAddressVisible} label="Previous Town" message-when-value-missing="Please add Previous Town" required="true" class="previousTown" max-length="255" type="text" name="previousTown" value={previousTown} onchange={onchangeAddressDetails} ></lightning-input>
+                    </div>
+                    <div class="mobile_right_padding slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <lightning-input disabled={previosAddressVisible} label="Previous Country" message-when-value-missing="Please add Previous Country" required="true" class="previousCountry" max-length="255" type="text" name="previousCountry" value={previousCountry} onchange={onchangeAddressDetails}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <lightning-input disabled={previosAddressVisible} label="Previous PostCode" message-when-value-missing="Please add Previous PostCode" required="true" class="previousPostCode" max-length="255" type="text" name="previousPostCode" value={previousPostCode} onchange={onchangeAddressDetails} ></lightning-input>
+                    </div>
+                <!-- </template> -->
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmbtn2">
+                        <button onclick={callConfirmAddressDetails} class="confirmButton2">Confirm</button>
+                    </div> 
+                </div>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div> 
+    </div>
+   
+</template>
+<template if:true={confirmEmergencyContactpage}>
+    <div class="confirm_details_sec2">
+        <div class="confirmDetails2">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Emergency contact name" type="text" message-when-value-missing="Please Add Emergency contact name" required="true" class="EmergencyContactName" name="EmergencyContactName" value={EmergencyContactName} onchange={onchangeEmergencyContactDetails}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Emergency contact relationship" type="text" message-when-value-missing="Please Add Emergency contact relationship" required="true" class="EmergencyContactRelation" name="EmergencyContactRelation" value={EmergencyContactRelation} onchange={onchangeEmergencyContactDetails}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Emergency contact telephone number" type="text" message-when-value-missing="Please Add Emergency contact telephone number" pattern="[0-9+]+" message-when-pattern-mismatch="Please enter Digits only" required="true" class="EmergencyContactNumber" name="EmergencyContactNumber" value={EmergencyContactNumber} onchange={onchangeEmergencyContactDetails}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmbtn2">
+                        <button onclick={callConfirmEmergencyContactDetails} class="confirmButton2">Confirm</button>
+                    </div> 
+                </div>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div>
+    </div>
+     
+</template>
+<template if:true={confirmGovtGatewayDetailspage}>
+    <div class="confirm_details_sec2">
+        <div class="confirmDetails2">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-combobox label="Do you Have Tax Reference(UTR) Number?"  name="uniqueTaxRefNumber" value={uniqueTaxRefNumber}  options={questions}
+                     onchange={onchangeGovtGatewayDetails}  > </lightning-combobox>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="UTR Number Entry" max-length="10" pattern="[0-9]{10}" type="text" message-when-value-missing="Please add UTR Number" message-when-pattern-mismatch="Please enter exactly 10 Numerical Digits" required="true" class="URTNumberEntry" name="URTNumberEntry" value={URTNumberEntry} onchange={onchangeGovtGatewayDetails}
+                    disabled={isUTREntryDisabled}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-combobox label="Do you Have a VAT Number?"  name="VATNumber" value={VATNumber}  options={questions}
+                     onchange={onchangeGovtGatewayDetails}  > </lightning-combobox>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="VAT Number Entry" max-length="9" type="text" message-when-value-missing="Please add VAT Number" pattern="[0-9]{9}" message-when-pattern-mismatch="Please enter exactly 9 Numerical Digits" required="true" class="VATNumberEntry" name="VATNumberEntry" value={VATNumberEntry} onchange={onchangeGovtGatewayDetails}  
+                    disabled={isVATEntryDisabled}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-combobox label="Do you Know your Govt Gateway Details?"  name="KnowGovtGatewayDetails" value={KnowGovtGatewayDetails}  options={questions}
+                     onchange={onchangeGovtGatewayDetails}> </lightning-combobox>
+                </div>
+                <!-- <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Govt Gateway Details" max-length="255" type="text" name="GovtGatewayEntry" value={GovtGatewayEntry} onchange={onchangeGovtGatewayDetails}
+                    disabled={isGovDetDisabled}></lightning-input>
+                </div> -->
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input disabled={isGovDetDisabled} label="Govt Gateway UserName" max-length="255" type="text" message-when-value-missing="Please add Govt Gateway UserName" required="true" class="govtGatewayUsername" name="govtGatewayUsername" value={govtGatewayUsername} onchange={onchangeGovtGatewayDetails} ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input disabled={isGovDetDisabled} label="Govt Gateway Password" max-length="255" type="text" message-when-value-missing="Please add Govt Gateway Password" required="true" class="govtGatewayPassword" name="govtGatewayPassword" value={govtGatewayPassword} onchange={onchangeGovtGatewayDetails}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmbtn2">
+                        <button onclick={callConfirmGovtGatewayDetails} class="confirmButton2">Confirm</button>
+                    </div> 
+                </div>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div>
+    </div>
+     
+</template>
+<template if:true={confirmVideoDetailsPage}>
+    <div class="confirm_details_sec2">
+        <div class="video_data">
+            <div class="video">
+
+                    <c-load-video videoid={videoId} bccolor={buttonBackGroundColor} fontcolor={buttonFontColor} height='360' width='100%'  onvideoend={handleVideoEnd}></c-load-video>
+
+                    
+            </div>
+            <div class="confirmbtn2">
+                <!-- disabled={isButtonDisabled} -->
+                <button disabled={isButtonDisabled}  onclick={callConfirmVideo} class="confirmButton2">Confirm</button>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div>
+        </div>
+        
+    </div>
+    
+</template>
+<template if:true={confirmServicePlanDetailsPage}>
+    <div class="container">
+        <div class="BussinessPlan_heading">
+            <h2 class="title primaryContent">Register to get paid today</h2>
+            <div class="subtitle secondaryContent">Empowering main contractors with streamlined subcontractor management and financial clarity.</div>
+        </div>
+        
+       
+    </div>
+    
+        <div class="price_part">
+            <!-- <div class="non_price_grid slds-grid slds-wrap">
+                <template for:each={productList} for:item="products" for:index="index">
+                    <div key={products.Id} class="non_price_col slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="price_data">
+                        <h2 class="price_data_title primaryContent">{products.Name}</h2>
+                        <h3 class="price_data_subtitle secondaryContent">{products.Title__c}</h3>
+                        <div class="price_data_para">
+                            <div class="price_data_icon">
+                                <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg>
+                                <div class="price_data_icon_right secondaryContent"> <lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab_btn">
+                            <div class="price_tag">
+                                £{products.Amount__c} <span>p/w</span>
+                            </div>
+                            <div class="confirmbtn2"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id={products.Id}>Confirm</button></div>
+                        </div>
+                    </div>
+                    </div>
+            </template>
+                
+            </div> -->
+            <div class="non_price_grid">
+                <template for:each={productList} for:item="products" for:index="index">
+                    <div key={products.Id} class="non_price_col">
+                    <div class={products.priceDataPopular}>
+                        <template if:true={products.Is_Most_Popular__c}>
+                            <div class="most_popular">Most Popular</div>
+                        </template>
+                        <h2 class="price_data_title primaryContent">{products.Name}</h2>
+                        <h3 class="price_data_subtitle secondaryContent">{products.Title__c}</h3>
+                        <div class="price_data_para">
+                            <div class="price_data_icon">
+                                <!-- <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg> -->
+                                <div class="price_data_icon_right secondaryContent"> <lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab_btn">
+                            <div class="price_tag">
+                                £{products.Amount__c} <span>p/w</span>
+                            </div>
+                            <div class="confirmbtn2"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id={products.Id}>Confirm</button></div>
+                        </div>
+                    </div>
+                    </div>
+            </template>
+                <!-- <div class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="popular_plan_part">
+                        <div class="popular_plan">
+                            Most Popular
+                        </div>
+                        <div class="price_data non_price_col">
+                            <h2 class="price_data_title primaryContent">Plus</h2>
+                            <h3 class="price_data_subtitle secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.</h3>
+                            <div class="price_data_para">
+                                <div class="price_data_icon">
+                                    <svg width="20"
+                                        height="20" viewBox="0 0 22 18" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                            fill="#DB4237" />
+                                    </svg>
+                                    <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                                </div>
+                                <div class="price_data_icon">
+                                    <svg width="20"
+                                        height="20" viewBox="0 0 22 18" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                            fill="#DB4237" />
+                                    </svg>
+                                    <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                                </div>
+                                <div class="price_data_icon">
+                                    <svg width="20"
+                                        height="20" viewBox="0 0 22 18" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                            fill="#DB4237" />
+                                    </svg>
+                                    <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                                </div>
+                                <div class="price_data_icon">
+                                    <svg width="20"
+                                        height="20" viewBox="0 0 22 18" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                            fill="#DB4237" />
+                                    </svg>
+                                    <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="tab_btn">
+                                <div class="price_tag">
+                                    £12.50 <span>p/w</span>
+                                </div>
+                                <div class="confirmbtn2"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id="Plus">Confirm</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="non_price_col slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="price_data">
+                        <h2 class="price_data_title primaryContent">Essential</h2>
+                        <h3 class="price_data_subtitle secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.</h3>
+                        <div class="price_data_para">
+                            <div class="price_data_icon">
+                                <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg>
+                                <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                            </div>
+                            <div class="price_data_icon">
+                                <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg>
+                                <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                            </div>
+                            <div class="price_data_icon">
+                                <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg>
+                                <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                            </div>
+                            <div class="price_data_icon">
+                                <svg width="20"
+                                    height="20" viewBox="0 0 22 18" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                        fill="#DB4237" />
+                                </svg>
+                                <div class="price_data_icon_right secondaryContent">Lorem ipsum dolor sit amet, consectetur adipiscing elit</div>
+                            </div>
+                            
+                        </div>
+                        
+                        <div class="tab_btn">
+                            <div class="price_tag">
+                                £12.50 <span>p/w</span>
+                            </div>
+                            <div class="confirmbtn2"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id="Essential">Confirm</button></div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <!-- <div class="confirmbtn2 slds-m-top_large slds-m-bottom_large"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id='IdontKnow'>I Don't Know</button></div> -->
+        <div class="price_data_desktop">
+            <div class="container">
+                <!--div class="time_working_sec">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div class="time_working_left">
+                                <h2 class="primaryContent">Focus your time on working</h2>
+                                <div class="time_working_para secondaryContent">Generate Connect will help you save time and effort by taking care if your invoicing, payments and accountancy</div>
+                               
+                            </div>
+                        </div>
+                        <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div class="time_working_right">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div -->
+    
+                <!-- <div class="VAT_sec">
+                    <div class="slds-grid slds-wrap">
+                        <div class="VAT_left slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div>
+                                
+                            </div>
+                        </div>
+                        <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div class="VAT_right">
+                                <h2 class="primaryContent">Enhance your income with the Flat-Rate VAT scheme</h2>
+                                <div class="VAT_para secondaryContent">Generate Connect will help you save time and effort by taking care if your invoicing, payments and accountancy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    <div class="price_data_mobile">
+        <div class="container">
+            <div class="BussinessPlan_bottom">
+                <div class="BussinessPlan_bottom_title">Show me plan for my business</div>
+                <!-- <div class="slds-tabs_default slds-tabs_medium pagination">
+                    <ul class="slds-tabs_default__nav" role="tablist">
+                        
+                        <li class={tab1Class} title="Payments" role="presentation">
+                            <a class="slds-tabs_default__link" role="tab" tabindex="0" aria-controls="tab-default-1" id="tab-default-1__item" onclick={handleTabClick} aria-selected={tab1Selected}>Payments</a>
+                        </li>
+                        <li class={tab2Class} title="Plus" role="presentation">
+                            <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-controls="tab-default-2" id="tab-default-2__item" onclick={handleTabClick} aria-selected={tab2Selected}>Plus</a>
+                        </li>
+                        <li class={tab3Class} title="Essential" role="presentation">
+                            <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-controls="tab-default-3" id="tab-default-3__item" onclick={handleTabClick} aria-selected={tab3Selected}>Essential</a>
+                        </li>
+                        <template for:each={productList} for:item="products" for:index="index">
+                            <li key={products.Id} class={products.className} title={products.Name} role="presentation">
+                                <a class="slds-tabs_default__link" role="tab" tabindex='0' aria-controls={products.ariaControls} id={products.tabItemId} onclick={handleTabClick} aria-selected={products.ariaSelected}>{products.Name}</a>
+                            </li>
+                        </template>
+
+                    </ul>
+                    <div id="tab-default-1" class={tab1ContentClass} role="tabpanel" aria-labelledby="tab-default-1__item" if:true={tab1Selected}>
+                        <div style="border-radius: 8px;border: 3px solid #252A37;">
+                            <div class="most_pop">Most Popular</div>
+                            <div style="padding: 35px 0px;">
+                                <div style="color: #494E63;text-align: center;font-size: 18px;margin-bottom: 10px;font-weight: 600;">Payments</div>
+                                <div style="color: #494E63;text-align: center;padding: 0px 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.</div>
+                                <div style="color: #494E63;text-align: center;font-size: 50px;margin: 20px;font-weight: 600;">£15 p/w</div>
+                               
+                                <div class="confirmbtn2">
+                                    <button onclick={callConfirmServicePlan} class="confirmButton2" data-id="Invoice & Payments">Confirm</button>
+                                   </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab-default-2" class={tab2ContentClass} role="tabpanel" aria-labelledby="tab-default-2__item" if:true={tab2Selected}>
+                        <div style="border-radius: 8px;border: 3px solid #252A37;">
+                            <div class="most_pop">Most Popular</div>
+                            <div style="padding: 35px 0px;">
+                                <div style="color: #494E63;text-align: center;font-size: 18px;margin-bottom: 10px;font-weight: 600;">Plus</div>
+                                <div style="color: #494E63;text-align: center;padding: 0px 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+                                <div style="color: #494E63;text-align: center;font-size: 50px;margin: 20px;font-weight: 600;">£20 p/w</div>
+                               
+                                <div class="confirmbtn2">
+                                    <button onclick={callConfirmServicePlan} class="confirmButton2" data-id="Plus">Confirm</button>
+                                   </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab-default-3" class={tab3ContentClass} role="tabpanel" aria-labelledby="tab-default-3__item" if:true={tab3Selected}>
+                        <div style="border-radius: 8px;border: 3px solid #252A37;">
+                            <div class="most_pop">Most Popular</div>
+                            <div style="padding: 35px 0px;">
+                                <div style="color: #494E63;text-align: center;font-size: 18px;margin-bottom: 10px;font-weight: 600;">Essential</div>
+                                <div style="color: #494E63;text-align: center;padding: 0px 20px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+                                <div style="color: #494E63;text-align: center;font-size: 50px;margin: 20px;font-weight: 600;">£25 p/w</div>
+                               
+                                <div class="confirmbtn2">
+                                    <button onclick={callConfirmServicePlan} class="confirmButton2" data-id="Essential">Confirm</button>
+                                   </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="slds-tabs_default slds-tabs_medium pagination">
+                    <ul class="slds-tabs_default__nav" role="tablist">
+                        <template for:each={productList} for:item="products">
+                            <li key={products.id} class={products.tabClass} title={products.Name} role="presentation">
+                                <a class="slds-tabs_default__link" role="tab" tabindex={products.tabIndex} aria-controls={products.ariaControls} id={products.tabId} onclick={handleTabClick1} aria-selected={products.isSelected}>{products.Name}</a>
+                            </li>
+                        </template>
+                    </ul>
+                    <template for:each={productList} for:item="products">
+                        <div key={products.id} id={products.contentId} class={products.contentClass} role="tabpanel" aria-labelledby={products.tabId} if:true={products.isSelected}>
+                            <div style="border-radius: 8px; border: 3px solid #252A37;">
+                                <!-- <div class="most_pop">Most Popular</div> -->
+                                <template if:true={products.Is_Most_Popular__c}>
+                                    <div class="most_popular most_popular_mobile">Most Popular</div>
+                                </template>
+                                <div style="padding: 35px 0px;">
+                                    <div style="color: #494E63; text-align: center; font-size: 18px; margin-bottom: 10px; font-weight: 600;">{products.Title__c}</div>
+                                    <div style="color: #494E63; text-align: center; padding: 0px 20px;"><lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                                    <div style="color: #494E63; text-align: center; font-size: 50px; margin: 20px; font-weight: 600;">£{products.Amount__c} p/w</div>
+                                    <div class="confirmbtn2">
+                                        <button onclick={callConfirmServicePlan} class="confirmButton2" data-id={products.Id}>Confirm</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+            <!-- <div class="confirmbtn2 slds-m-top_large slds-m-bottom_large"><button onclick={callConfirmServicePlan} class="confirmButton2" data-id='IdontKnow'>I Don't Know</button></div> -->
+        </div>
+       
+    </div>
+    <div class="power_by_logo slds-m-bottom_large"><img src={powerByLogo}></div>
+    
+</template>
+<template if:true={confirmAddOnServicePlan}>
+    <div class="container">
+        <div class="BussinessPlan_heading" style="padding-bottom:0px ;">
+            <div class="subtitle primaryContent" style="max-width: 700px;font-weight:bold;font-size:14px;">As you begin working for yourself, it's important to register with HMRC and inform them of your self-employment status within three months. Generate Connect can help you with this process and also obtain your Unique Taxpayer Reference (UTR) number.</div>
+        </div>
+    </div>
+    <!-- <div class="container">
+        <div class="price_data_desktop"> -->
+            <div class="price_part">
+                <div class="non_price_grid" style="height: 600p;">
+                    <!--<template for:each={vatRegisteredProducts} for:item="products" for:index="index">
+                            <template if:true={products.VAT_Registration_Product__c}>
+                                <div key={products.Id} class="non_price_col non_price_col_AddOn">
+                                    <div class={products.priceDataPopular} style="position: relative;">
+                                        <template if:true={products.Is_Most_Popular__c}>
+                                            <div class="most_popular">Most Popular</div>
+                                        </template>
+                                        <div style="position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);">
+                                            <h2 class="price_data_title primaryContent">{products.Name}</h2>
+                                            <div class="price_data_icon_right secondaryContent" style="font-size: 20px;margin-top: 10px;"> <lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                                        </div>
+                                        
+                                       
+                                        
+                                        <div class="tab_btn">
+                                          
+                                            <div class="confirmbtn2"><button onclick={callConfirmServicePlanAddOn} class="confirmButton2" data-id={products.Id}>Confirm</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>--> 
+                        <template for:each={vatRegisteredProducts} for:item="products" for:index="index">
+                            <div key={products.Id} class="non_price_col">
+                            <div class={products.priceDataPopular}>
+                                <template if:true={products.Is_Most_Popular__c}>
+                                    <div class="most_popular">Most Popular</div>
+                                </template>
+                                <h2 class="price_data_title primaryContent">{products.Name}</h2>
+                                <h3 class="price_data_subtitle secondaryContent">{products.Title__c}</h3>
+                                <div class="price_data_para">
+                                    <div class="price_data_icon">
+                                       
+                                        <div class="price_data_icon_right secondaryContent"> <lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tab_btn">
+                                    <div class="price_tag">
+                                        £{products.Amount__c} <span>p/w</span>
+                                    </div>
+                                    <div class="confirmbtn2"><button onclick={callConfirmServicePlanAddOn} class="confirmButton2" data-id={products.Id}>Confirm</button></div>
+                                </div>
+                            </div>
+                            </div>
+						</template>
+                </div>
+            </div>
+        <div class="confirmbtn2 slds-m-top_large slds-m-bottom_large"><button style="max-width: 350px;" onclick={callConfirmServicePlanAddOn} class="confirmButton2" data-id='withoutVAT'>I Will Register and Supply My Own UTR Number</button></div>
+         <!-- </div>
+    </div> -->
+    <div class="power_by_logo slds-m-bottom_large"><img src={powerByLogo}></div>
+    <div class="price_data_mobile slds-m-top_large" >
+        <div class="container">
+            <div class="slds-tabs_default slds-tabs_medium pagination " style="background-color: #F5E1DC;padding: 20px;">
+                <ul class="slds-tabs_default__nav" role="tablist">
+                    <template for:each={vatRegisteredProducts} for:item="products">
+                        <template if:true={products.VAT_Registration_Product__c}>
+
+                            <li key={products.id} class={products.tabClass} title={products.Name} role="presentation">
+                                <a class="slds-tabs_default__link" role="tab" tabindex={products.tabIndex} aria-controls={products.ariaControls} id={products.tabId} onclick={handleTabClick1} aria-selected={products.isSelected}>{products.Name}</a>
+                            </li>
+                        </template>
+                    </template>
+                </ul>
+                <template for:each={vatRegisteredProducts} for:item="products">
+                    <template if:true={products.VAT_Registration_Product__c}>
+                        <div key={products.id}  class={products.contentClass} role="tabpanel" aria-labelledby={products.tabId} if:true={products.isSelected}>
+                            <div style="border-radius: 25px; border: 3px solid #252A37;">
+                                <!-- <div class="most_pop">Most Popular</div> -->
+                                <template if:true={products.Is_Most_Popular__c}>
+                                    <div class="most_popular most_popular_mobile">Most Popular</div>
+                                </template>
+                                <div style="padding: 35px 0px;">
+                                    <!-- <div style="color: #494E63; text-align: center; font-size: 18px; margin-bottom: 10px; font-weight: 600;">{products.Title__c}</div> -->
+                                    <div style="color: #494E63; text-align: center; font-size: 22px; margin-bottom: 10px; font-weight: 600;">{products.Name}</div>
+                                    <div style="color: #494E63; text-align: center; padding: 0px 20px;"><lightning-formatted-rich-text value={products.Description__c}></lightning-formatted-rich-text></div>
+                                    <!-- <div style="color: #494E63; text-align: center; font-size: 50px; margin: 20px; font-weight: 600;">£{products.Amount__c} p/w</div> -->
+                                    <div class="confirmbtn2">
+                                        <button onclick={callConfirmServicePlanAddOn} class="confirmButton2" data-id={products.Id}>Confirm</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>
+            <div class="confirmbtn2 slds-m-top_large slds-m-bottom_large"><button onclick={callConfirmServicePlanAddOn} class="confirmButton2" data-id='withoutVAT'>Continue Without VAT</button></div>
+        </div>
+       
+    </div>
+    
+</template>
+<template if:true={confirmServiceTermsDetailsPage}>
+    
+    <div class="service_terms">
+        <div class="container">
+           
+            <div class="terms_center">
+                <div >
+                    <h2 class="title primaryContent">Service Terms</h2>
+                    
+                </div>
+                <div class="terms_data">
+                    <!-- <div>
+                        <iframe src={pdfUrl} width="100%" height="500px"></iframe>
+                    </div> -->
+                    <div class="slds-grid slds-wrap service_terms_data">
+                    
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                            <c-service-term-no-v-a-t></c-service-term-no-v-a-t>
+                        </div>
+                    </div>
+                        
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                    <div class="confirmbtnservice">
+                        <button onclick={callConfirmServiceTerms} class="confirmButton2" style=" margin-top:10px">I Accept</button>
+                    </div> 
+                </div>
+            
+            
+            <div class="power_by_logo slds-m-bottom_large"><img src={powerByLogo}></div> 
+            </div>
+        
+            
+        </div> 
+    </div>
+
+</template>
+<template if:true={confirmProfilePicture}>
+    
+    <div class="service_terms" style="height: 100vh;">
+        <div class="container">
+           
+            <div class="terms_center">
+                <div >
+                    <h2 class="title primaryContent" style="margin-bottom: 30px;">Profile Picture</h2>
+                    
+                </div>
+                <div class="terms_data" style="height: 100px;text-align: center;">
+                    <!-- <div>
+                        <iframe src={pdfUrl} width="100%" height="500px"></iframe>
+                    </div> -->
+                    <div class="slds-grid slds-wrap service_terms_data" style="border: 0px;">
+                    
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                            <lightning-button icon-name="utility:upload" variant="brand"
+                                    class="fileBtn" name="uploadType" label="File Upload" onclick={clickProfileUpload}>
+                            </lightning-button>
+                            <div style="color: red;" if:true={fileErrorMessage}>Please upload evidence</div>
+                        </div>
+                    </div>
+                        
+                </div>
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                    <div class="confirmbtnservice">
+                        <button onclick={callConfirmProfilePicture} class="confirmButton-Form64" style=" margin-top:10px">Confirm</button>
+                    </div> 
+                </div>
+                <!-- <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmButtonContainer-Form64">
+                        <button onclick={callConfirmForm64} class="confirmButton-Form64">Confirm</button>
+                    </div>
+                </div> -->
+            
+            
+            </div>
+        
+            
+        </div> 
+    </div>
+
+</template>
+<template if:true={confirmForm64Page}>
+    <div class="confirm_details_sec2_Form64">
+        <div class="form64Details">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div >
+                        <h4 class="form64Content primaryContent">Confirm Your Right To Work Document</h4>
+                        <div class="subtitle secondaryContent">Please enter your details to get started</div> 
+                    </div>
+                </div>
+
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                    <lightning-combobox label="Citizenship status"  class="citi_Immi_status" name="citi_Immi_status" value={citi_Immi_status} onchange={onChangeForm64Details} 
+                    options={cIStatus_option} placeholder="Select" required="true" message-when-value-missing="Please select Citizenship status"></lightning-combobox>
+                </div>
+                <template if:true={isRTWDoc}>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-combobox label="Right To Work Document"  class="rtwDoc" name="rtwDoc" value={rtwDoc} onchange={onChangeForm64Details} 
+                        options={rtw_option} placeholder="Select" required="true" message-when-value-missing="Please select RTW Document"></lightning-combobox>   
+                    </div>
+                </template>
+                <template if:true={showRTWExpiryDate}>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Expiry Date" class="expiryDate" message-when-value-missing="Please add Date of Expiry" required="true"  placeholder="DD/MM/YYYY" 
+                        date-style="short" type="date" name="expiryDate"  onchange={onChangeForm64Details} max={maxDate} value={expiryDate}></lightning-input>
+                    </div>
+                </template>
+                <template if:true={citizenshipIsEEU}>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Date Of Entry" class="dateOfEntry" message-when-value-missing="Please add Date of Entry" required="true"  placeholder="DD/MM/YYYY" 
+                        date-style="short" type="date" name="dateOfEntry"  onchange={onChangeForm64Details} max={maxDate} value={dateOfEntry}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-combobox label="Settled status" class="settledStatus" name="settledStatus" value={settledStatus} onchange={onChangeForm64Details} 
+                        options={settledStatus_option} placeholder="Select" required="true" message-when-value-missing="Please select Settled status"></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small biometric-radio">
+                        <lightning-radio-group label="Biometric Evidence"  name="biometricEvidence" value={biometricEvidence}  options={bioEvi_option} type="vertical"  onchange={onChangeForm64Details}
+                        required="true" message-when-value-missing="Please add Sort Code" class="lightning-radio-online biometricEvidence"></lightning-radio-group>   
+                        <div style="color: red;" if:true={showBioEviError}>Please select an option</div>
+                    </div>
+                </template>
+                <template if:true={showAccessCode}>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Access Code" max-length="9" type="text" name="accessCode" class="accessCode"  onchange={onChangeForm64Details} value={accessCode}
+                        required="true" message-when-value-missing="Please add Access Code" placeholder="984DZ5GHM"></lightning-input>
+                    </div>
+                </template>
+                <template if:true={showFileUploadCombo}>
+                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small" style="padding-top: 31px;">
+                        <!-- <lightning-combobox label="File Upload Type" class="uploadType" name="uploadType" value={uploadType} onchange={onChangeUploadType} 
+                        options={fileUploadType} placeholder="Select" required="true" message-when-value-missing="Please select file upload types"></lightning-combobox> -->
+                        <lightning-button icon-name="utility:upload" variant="brand"
+								class="fileBtn" name="uploadType" label="File Upload" onclick={clickFrontBackUpload}>
+                         </lightning-button>
+                        <div style="color: red;" if:true={fileErrorMessage}>Please upload Front and Back Documents</div>
+                    </div>
+                </template>
+                
+                <!-- <div class="slds-col slds-large-size_6-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_large" style="text-align: right;">
+                    <lightning-button icon-name="utility:upload" variant="brand"
+								class="slds-m-left_x-small btncolor" label="Profile Upload" onclick={clickProfileUpload}
+								data-action-name="Create"></lightning-button>
+                </div> -->
+
+            </div>
+            <!-- <div class="imageController">
+                <template if:true={fileErrorMessage}>
+                    <div style="text-align: center;color: red;font-weight: bold;">Please upload or capture photos</div>
+                </template></div> -->
+                <!-- <c-image-capture record-id={recordId}></c-image-capture> -->
+            
+            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                <div class="confirmButtonContainer-Form64">
+                    <button onclick={callConfirmForm64} class="confirmButton-Form64">Confirm</button>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+</template>
+<template if:true={confirmDrivingLicensePage}>
+    <div class="confirm_details_sec2_Form64">
+        <div class="form64Details">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div >
+                        <h4 class="form64Content primaryContent">Confirm Your Driving Licence Detail</h4>
+                        <div class="subtitle secondaryContent">Please enter your details to get started</div> 
+                    </div>
+                </div>
+                <!-- pattern="^[A-Z0-9]{5}\d[0156]\d([0][1-9]|[12]\d|3[01])\d[A-Z0-9]{3}[A-Z]{2}$"  // UK DL Code-->
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                    <lightning-input label="Driving Licence Number" max-length="18" type="text" name="licenseNumber"  onchange={onChangeLicenseDetails} value={licenseNumber} class=licenseNumber 
+                        required="true" message-when-value-missing="Please add Licence number" placeholder="Licence Number"
+                       ></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                    <lightning-input label="Points on Licence" type="text" name="pointOfLicense"  onchange={onChangeLicenseDetails} value={pointOfLicense} class=pointOfLicense
+                    required="true" message-when-value-missing="Please Add Points on Licence" placeholder="Add points here"></lightning-input>   
+                </div>
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                    <lightning-input label="Licence Expiry Date" message-when-value-missing="Please add Licence Expiry Date" required="true" placeholder="DD/MM/YYYY" 
+                    date-style="short" type="date" name="licenseExpiryDate" class="licenseExpiryDate" onchange={onChangeLicenseDetails} max={maxDate} value={licenseExpiryDate}></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                    <lightning-combobox label="Type of licence"  name="typeOfLicense" class="typeOfLicense" value={typeOfLicense} onchange={onChangeLicenseDetails} 
+                     options={licenseTypes_option} placeholder="Select Type" required="true" message-when-value-missing="Please select"></lightning-combobox>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small biometric-radio">
+                   
+                    <label class="slds-p-top_x-small"><label style="color: red;">*</label>  Additional Licence Categories</label>
+                        <div class="slds-p-around_xxx-small checkbox-inline">
+                            <template if:true={licenseCategory_option}>
+                                <template for:each={licenseCategory_option} for:item="cbOption">
+                                    <lightning-input type="checkbox" label={cbOption.value} value={cbOption.value} key={cbOption.value} onchange={onChangeLicenseDetails} class="cBox licenseCategory" name="licenseCategory" ></lightning-input>
+                                </template>
+                            </template>
+                        </div>
+                        <div style="color: red;" if:true={showCboxCategoryError}>Please select at least one checkbox</div>
+                </div>
+                <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-large">
+                    <!-- <lightning-combobox label="File Upload Type" class="uploadType" name="uploadType" value={uploadType} onchange={onChangeUploadType} 
+                    options={fileUploadTypeDL} placeholder="Select" required="true" message-when-value-missing="Please select file upload types"></lightning-combobox> -->
+                    <lightning-button icon-name="utility:upload" variant="brand"
+                        class="fileBtn" name="uploadType" label="File Upload" onclick={clickFrontBackUpload}>
+                    </lightning-button>
+                    <div style="color: red;" if:true={fileErrorMessage}>Please upload Front and Back Documents</div>
+                    <!-- <div style="color: red;" if:true={fileErrorDLMessage}>Please upload or capture photos via File Upload Type</div> -->
+                </div>
+            </div>
+            <!-- <div class="imageController">
+                <template if:true={fileErrorMessage}>
+                    <div style="text-align: center;color: red;font-weight: bold;">Please upload or capture photos</div>
+                </template>
+                <c-image-capture
+                    record-id={recordId}
+                    show-file-upload={showFileUploadModal}
+                    show-capture-file={showImageCaptureModal}
+                    show-profile={showProfileUploadModal}>
+                </c-image-capture>
+            </div> -->
+            <!-- <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                
+            </div> -->
+            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                <div class="confirmButtonContainer-Form64">
+                    <button onclick={callConfirmDrivingLicense} class="confirmButton-Form64">Confirm</button>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+</template>
+<template if:true={confirmBankDetailsPage}>
+    <div class="confirm_details_sec2">
+        <div class="confirmDetails2">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div >
+                        <h2 class="title primaryContent">Bank Details</h2>
+                        <div class="subtitle secondaryContent">Please enter your details.</div> 
+                    </div>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Bank Account Name" max-length="255" type="text" name="bankAccountName" value={bankAccountName} onchange={onchangeBankDetails}
+                    required="true" class="accountNameValid" pattern="[A-Za-z ]*" message-when-pattern-mismatch="Please enter alphabetic characters only" message-when-value-missing="Please add Bank Account Name"></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Who do you bank with?" type="text" name="bankWithName" value={bankWithName} onchange={onchangeBankDetails} 
+                    required="true" class="bankWithNameValid" pattern="[A-Za-z ]*" message-when-pattern-mismatch="Please enter alphabetic characters only" message-when-value-missing="Please add Who do you bank with" ></lightning-input>   
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Bank Account No."  max-length="8" type="text" name="bankAccountNo" value={bankAccountNo} onchange={onchangeBankDetails}
+                    required="true" class="accountNoValid" message-when-value-missing="Please add Bank Account Number" pattern="[0-9]{8}" message-when-pattern-mismatch="Please enter exactly 8 Numerical Digits"></lightning-input>
+                </div>
+                <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <lightning-input label="Sort Code" max-length="6" type="text" name="sortCode" value={sortCode} onchange={onchangeBankDetails} 
+                    required="true" class="sortCodeValid" message-when-value-missing="Please add Sort Code" pattern="[0-9]{6}" message-when-pattern-mismatch="Please enter exactly 6 Numerical Digits"></lightning-input>   
+                </div>
+                
+                <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                    <div class="confirmbtn2">
+                     <button onclick={callConfirmBankDetails} class="confirmButton2">Confirm</button>
+                    </div>
+                </div>
+            </div>
+            <div class="power_by_logo"><img src={powerByLogo}></div> 
+        </div>
+    </div>
+    
+</template>
+<template if:true={congratulationsPage}>
+    <div class="Congratulation_image">
+            <!-- <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small"> -->
+                
+            <!-- </div> -->
+            <!-- <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small"> -->
+                <template if:true={exisingDriverContent}>
+                    <div align="center"><img src={existingDriverCongratulationImage}></div>
+                    <div class="exisingDriverContent" align="center">
+                        <div class="congratstitle primaryContent" style="max-width: 650px;"><strong>You’re Now With Generate Connect!</strong></div>
+                        <div align="center"  style="line-height: 25px;margin-top: 8px;">
+                           <b>You’re now fully onboarded with {DSPName} too. Please check your email inbox for information on the service and next steps!</b> <br>
+                          
+                         </div>
+                    </div>
+                    
+                </template>
+                <template if:false={exisingDriverContent}>
+                    <div align="center"><img src={CongratulationsImage}></div>
+                    <div class="exisingDriverContent" align="center">
+                        <div class="congratstitle primaryContent" style="max-width: 800px;"><strong>Great News Your Contracts Are Ready for Signing!</strong></div>
+                        <div align="center"  style="line-height: 25px;margin-top: 8px;">
+                            Your contracts have been dispatched via DocuSign to {email}. <br>
+                            Please check your inbox; the email should arrive within the next 5 minutes. <br>
+                            <b>Once signed, your onboarding with {DSPName} will be complete!</b> <br>
+                            <span style="font-size: 14px;">Additionally, we would like to extend a warm welcome to Generate Connect. <br>
+                            Shortly, you will receive an email containing all relevant information about our services.</span>
+                        </div>
+                </div>
+                </template>
+            <!-- </div> -->
+        
+        
+    </div>
+</template>
+
+    <template if:true={isProfileUploadOpned}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-7" class="fileUploadModal slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleFileCancel}>
+                        <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-12" class="slds-text-heading_medium slds-hyphenate">Upload Documents</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-12">
+
+
+                    <div class="slds-grid slds-var-m-around_small">
+                        <div class="slds-col slds-size_6-of-6">
+                            <!-- <div class="slds-p-bottom_medium">
+                                <lightning-input type="file" onchange={handleFileChange} accept=".png, .jpeg, .jpg">
+                                </lightning-input>
+                                <div class="slds-text-color_error slds-m-top_x-small slds-m-bottom_x-small">
+                                    <b>NOTE: Profile photo must be under 2 MB Size</b>
+                                </div>
+                            </div>
+                            <div class="">
+								<template if:true={displayProfile}>
+									<div class="postPicsData">
+										<template for:each={displayProfile} for:item="files">
+											<div key={files.keys} class="displayPics">
+												<img src={files.url} alt={files.name} class="slds-p-around_xx-small preview_image" style="width: 100%;"></img>
+												
+												<div align="center">
+													<button title="Remove Image" data-image-name={files.name} onclick={handleRemoveImage}>
+														<lightning-icon icon-name="utility:delete" size="x-small"></lightning-icon>
+													</button>
+												</div>
+
+											</div>
+										</template>
+									</div>
+								</template>
+							</div> -->
+                            <c-image-capture record-id={recordId} show-file-upload={showFileUploadModal} 
+                                            show-profile={showProfileUploadModal} 
+                                            show-capture-file={showImageCaptureModal}
+                                            show-doc-error={isFileModuleError}
+                                            show-error-message={fileModuleError}>
+                            </c-image-capture>
+
+                        </div>
+                    </div>
+
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer deleteModal">
+                    <button class="slds-button slds-button_neutral" onclick={handleFileCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand btncolor" onclick={handleSaveProfileFiles}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

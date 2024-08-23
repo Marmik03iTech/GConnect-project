@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__All</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Date__c</columns>
+    <columns>aed0n7__Invoice_Reference__c</columns>
+    <columns>aed0n7__Reference__c</columns>
+    <columns>aed0n7__Type__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Amount__c</columns>
+    <columns>aed0n7__Company__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

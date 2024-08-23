@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Qualified_Out_Reason__c</fullName>
+    <externalId>false</externalId>
+    <label>Lead Qualified-Out Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Interested</fullName>
+                <default>false</default>
+                <label>Not Interested</label>
+            </value>
+            <value>
+                <fullName>Not Now</fullName>
+                <default>false</default>
+                <label>Not Now</label>
+            </value>
+            <value>
+                <fullName>Not Suitable</fullName>
+                <default>false</default>
+                <label>Not Suitable</label>
+            </value>
+            <value>
+                <fullName>Too New</fullName>
+                <default>false</default>
+                <label>Too New</label>
+            </value>
+            <value>
+                <fullName>In-House Solution</fullName>
+                <default>false</default>
+                <label>In-House Solution</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

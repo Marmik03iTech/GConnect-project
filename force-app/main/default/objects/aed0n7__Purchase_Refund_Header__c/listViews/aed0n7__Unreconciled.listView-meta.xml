@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Unreconciled</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Reconciled_Status__c</columns>
+    <columns>aed0n7__Refund_Date__c</columns>
+    <columns>aed0n7__Account__c</columns>
+    <columns>aed0n7__Customer_Reference__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Amount__c</columns>
+    <columns>aed0n7__Reconciled_Amount__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>aed0n7__Reconciled_Status__c</field>
+        <operation>equals</operation>
+        <value>Unreconciled</value>
+    </filters>
+    <label>Unreconciled</label>
+</ListView>

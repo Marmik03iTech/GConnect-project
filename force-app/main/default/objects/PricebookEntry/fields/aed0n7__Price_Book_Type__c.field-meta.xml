@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Price_Book_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Price Book Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales &amp; Purchases</fullName>
+                <default>false</default>
+                <label>Sales &amp; Purchases</label>
+            </value>
+            <value>
+                <fullName>Standard</fullName>
+                <default>false</default>
+                <label>Standard</label>
+            </value>
+            <value>
+                <fullName>GBP Sales</fullName>
+                <default>false</default>
+                <label>GBP Sales</label>
+            </value>
+            <value>
+                <fullName>GBP Purchases</fullName>
+                <default>false</default>
+                <label>GBP Purchases</label>
+            </value>
+            <value>
+                <fullName>USD Sales</fullName>
+                <default>false</default>
+                <label>USD Sales</label>
+            </value>
+            <value>
+                <fullName>USD Purchases</fullName>
+                <default>false</default>
+                <label>USD Purchases</label>
+            </value>
+            <value>
+                <fullName>EUR Sales</fullName>
+                <default>false</default>
+                <label>EUR Sales</label>
+            </value>
+            <value>
+                <fullName>EUR Purchases</fullName>
+                <default>false</default>
+                <label>EUR Purchases</label>
+            </value>
+            <value>
+                <fullName>Purchase</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Purchase</label>
+            </value>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sales</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
