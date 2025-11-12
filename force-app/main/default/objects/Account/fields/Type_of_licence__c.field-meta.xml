@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Type_of_licence__c</fullName>
-    <externalId>false</externalId>
     <label>Type of licence</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -22,11 +21,6 @@
                 <label>Full UK Licence – Automatic</label>
             </value>
             <value>
-                <fullName>Full UK Licence – Additional Categories</fullName>
-                <default>false</default>
-                <label>Full UK Licence – Additional Categories</label>
-            </value>
-            <value>
                 <fullName>Full European (EEC)</fullName>
                 <default>false</default>
                 <label>Full European (EEC)</label>
@@ -35,6 +29,12 @@
                 <fullName>International</fullName>
                 <default>false</default>
                 <label>International</label>
+            </value>
+            <value>
+                <fullName>Full UK Licence – Additional Categories</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Full UK Licence – Additional Categories</label>
             </value>
         </valueSetDefinition>
     </valueSet>

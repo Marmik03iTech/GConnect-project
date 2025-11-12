@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The label used when building an LWC UI component --></help>
+    <label><!-- LWC Component Label --></label>
+    <name>simpli_lv__LWC_Component_Label__c</name>
+</CustomFieldTranslation>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__IsDemoRecord__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>IsDemoRecord</label>
     <trackHistory>false</trackHistory>
     <type>Checkbox</type>

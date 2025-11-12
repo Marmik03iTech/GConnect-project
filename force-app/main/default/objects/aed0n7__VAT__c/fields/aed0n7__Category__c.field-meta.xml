@@ -3,7 +3,6 @@
     <fullName>aed0n7__Category__c</fullName>
     <deprecated>false</deprecated>
     <description>Category</description>
-    <externalId>false</externalId>
     <inlineHelpText>Rate Category</inlineHelpText>
     <label>Category</label>
     <required>true</required>

@@ -1,10 +1,92 @@
 <template>
-        <div class="slds-p-horizontal_medium slds-p-top_x-small" style="padding: 20px; text-align:end;">
-            
-                <lightning-button icon-name="utility:download" variant="brand"
-                        class="fileBtn" name="uploadType" label="Compliance Bundle" onclick={handleClick} disabled = {filesaAvaliable}>
-                </lightning-button>
-            
-            
-        </div>
+	<div class="overrideStyle"></div>
+	<div class="zip_file" style="position: relative;">
+		<template if:true={showSpinner}>
+			<lightning-spinner alternative-text="Loading..." size="medium" class="custom-spinner"></lightning-spinner>
+		</template>
+
+		<div class="section-header">
+			<div class="section-title"><b>Contract Files</b></div>
+			<div class="section-zip-button">
+				<div class="upload_btn">
+					<input type="file" id="evidence" accept=".jpg, .png, .jpeg, .pdf" onchange={handleFileUploadChange}  multiple/>
+					<label for="evidence">Upload file</label>
+				</div>
+				<div class="slds-p-horizontal_medium slds-p-top_x-small" style="padding: 20px; text-align:end;">
+					<lightning-button icon-name="utility:download" variant="brand" class="fileBtn zipButton" name="uploadType"
+						label="Compliance Bundle" onclick={handleClick} disabled={filesAvaliable}>
+					</lightning-button>
+				</div>
+				
+			</div>
+		</div>
+		<div class="section-data">
+			<div class="section-datatable">
+				<div class="slds-table_container file-list-div">
+					<table class="slds-table slds-table_cell-buffer" style="font-family: var(--color-font-secondary);">
+						<thead>
+							<tr class="slds-text-title_bold" style="border-bottom:1px solid #9C9EAD">
+								<th scope="col" style="width: 10%;">
+									<div class="slds-truncate">Index</div>
+								</th>
+								<th scope="col" style="width: 30%;">
+									<div class="slds-truncate">File Name</div>
+								</th>
+	<!-- 							<th scope="col">
+									<div class="slds-truncate">File Type</div>
+								</th> -->
+								<th scope="col">
+									<div class="slds-truncate">Created Date</div>
+								</th>
+								<th scope="col">
+									<div class="slds-truncate">File Size</div>
+								</th>
+								<th scope="col">
+									<div class="slds-truncate"></div>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<template if:true={filesAvaliable}>
+								-- No Files Avaliable --
+							</template>
+							<template if:false={filesAvaliable}>
+
+								<template for:each={fileList} for:item="file">
+									<tr key={file.Id}>
+										<td data-label="File Name">
+											<div class="slds-truncate">{file.rowIndex}</div>
+										</td>
+										<td data-label="File Name">
+											<div class="slds-truncate">
+												{file.ContentDocument.Title}</div>
+										</td>
+	<!-- 									<td data-label="File Type">
+											<div class="slds-truncate">
+												{file.ContentDocument.FileType}</div>
+										</td> -->
+										<td data-label="Created Date">
+											<div class="slds-truncate">{file.createdDate}
+											</div>
+										</td>
+										<td data-label="File Size">
+											<div class="slds-truncate">{file.fileSize}</div>
+										</td>
+										<td data-label="File Size">
+											<img class="fileDownload-btn" src={fileDownloadIcon}
+												data-doc-id={file.ContentDocumentId} onclick={handleDownloadDoc}
+												style="cursor: pointer;height: 24px;"></img>
+										</td>
+									</tr>
+								</template>
+
+							</template>
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div> 
+	</div>
+	
 </template>

@@ -3,7 +3,7 @@
     <fullName>aedCn7__KI_Compact_Layout</fullName>
     <fields>aedCn7__CL_Posting_Status__c</fields>
     <fields>aedCn7__CL_Account__c</fields>
-    <fields>aedCn7__CL_Total_Tax_Payable__c</fields>
+    <fields>aedCn7__Client_Account_Lookup__c</fields>
     <fields>aedCn7__CL_Total_Gross__c</fields>
     <fields>aedCn7__CL_Amount_Due__c</fields>
     <label>KI Compact Layout</label>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Driver__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Driver</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Incidents (Driver)</relationshipLabel>
+    <relationshipName>Incidents_Accounts</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

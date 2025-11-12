@@ -73,7 +73,7 @@
         <content>End_User_Record_Page</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.End_User</recordType>
+        <recordType>Account.End_User_OLD</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
@@ -82,7 +82,7 @@
         <content>End_User_Record_Page</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.End_User</recordType>
+        <recordType>Account.End_User_OLD</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
@@ -109,7 +109,7 @@
         <content>Client_Record_Page</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.Client</recordType>
+        <recordType>Account.Client_OLD</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
@@ -118,7 +118,7 @@
         <content>Client_Record_Page</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.Client</recordType>
+        <recordType>Account.Client_OLD</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
@@ -127,7 +127,7 @@
         <content>Client_Record_Page_Community</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.Client</recordType>
+        <recordType>Account.Client_OLD</recordType>
         <type>Flexipage</type>
         <profile>Partner Community User</profile>
     </profileActionOverrides>
@@ -136,7 +136,7 @@
         <content>Client_Record_Page_Community</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Account</pageOrSobjectType>
-        <recordType>Account.Client</recordType>
+        <recordType>Account.Client_OLD</recordType>
         <type>Flexipage</type>
         <profile>Partner Community User</profile>
     </profileActionOverrides>
@@ -177,6 +177,8 @@
         <profile>Admin</profile>
     </profileActionOverrides>
     <tabs>standard-Account</tabs>
+    <tabs>Application__c</tabs>
+    <tabs>Associate__c</tabs>
     <tabs>Company_Information__c</tabs>
     <tabs>Connect_Product__c</tabs>
     <tabs>aed0n7__Analysis_1__c</tabs>
@@ -184,6 +186,8 @@
     <tabs>gams4sf__Message__c</tabs>
     <tabs>IntegrationLog__c</tabs>
     <tabs>Pay_Sheet__c</tabs>
+    <tabs>Role__c</tabs>
+    <tabs>Incident__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>Connect_App_UtilityBar</utilityBar>
 </CustomApplication>

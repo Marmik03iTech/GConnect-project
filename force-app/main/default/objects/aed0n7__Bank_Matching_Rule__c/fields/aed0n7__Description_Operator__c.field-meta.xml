@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Description_Operator__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Description Operator</label>
     <required>true</required>
     <trackHistory>false</trackHistory>

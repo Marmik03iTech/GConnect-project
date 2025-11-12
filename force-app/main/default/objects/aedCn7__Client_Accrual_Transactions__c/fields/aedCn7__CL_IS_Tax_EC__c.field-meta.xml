@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_IS_Tax_EC__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>IS Tax EC</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

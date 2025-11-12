@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__Style_Font__c</fullName>
+    <defaultValue>&quot;Arial&quot;</defaultValue>
+    <deprecated>false</deprecated>
+    <label>Style Font</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Georgia</fullName>
+                <default>false</default>
+                <label>Georgia</label>
+            </value>
+            <value>
+                <fullName>Palatino</fullName>
+                <default>false</default>
+                <label>Palatino</label>
+            </value>
+            <value>
+                <fullName>Times New Roman</fullName>
+                <default>false</default>
+                <label>Times New Roman</label>
+            </value>
+            <value>
+                <fullName>Arial</fullName>
+                <default>false</default>
+                <label>Arial</label>
+            </value>
+            <value>
+                <fullName>Arial Black</fullName>
+                <default>false</default>
+                <label>Arial Black</label>
+            </value>
+            <value>
+                <fullName>Comic Sans</fullName>
+                <default>false</default>
+                <label>Comic Sans</label>
+            </value>
+            <value>
+                <fullName>Impact</fullName>
+                <default>false</default>
+                <label>Impact</label>
+            </value>
+            <value>
+                <fullName>Lucida Sans</fullName>
+                <default>false</default>
+                <label>Lucida Sans</label>
+            </value>
+            <value>
+                <fullName>Tahoma</fullName>
+                <default>false</default>
+                <label>Tahoma</label>
+            </value>
+            <value>
+                <fullName>Trebuchet</fullName>
+                <default>false</default>
+                <label>Trebuchet</label>
+            </value>
+            <value>
+                <fullName>Verdana</fullName>
+                <default>false</default>
+                <label>Verdana</label>
+            </value>
+            <value>
+                <fullName>Courier</fullName>
+                <default>false</default>
+                <label>Courier</label>
+            </value>
+            <value>
+                <fullName>Lucida Console</fullName>
+                <default>false</default>
+                <label>Lucida Console</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

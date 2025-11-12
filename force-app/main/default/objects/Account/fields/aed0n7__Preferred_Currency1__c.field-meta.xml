@@ -3,7 +3,6 @@
     <fullName>aed0n7__Preferred_Currency1__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Preferred Currency</label>
     <referenceTo>aed0n7__Currency__c</referenceTo>
     <relationshipLabel>Accounts (Preferred Currency)</relationshipLabel>

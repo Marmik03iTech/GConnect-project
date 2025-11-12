@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Client Fee Invoices</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Client Fee Invoices</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Due On cannot be prior to Invoice Date --></errorMessage>
+        <name>aedCn7__Due_On_greater_than_Invoice_Date</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_Payment --></label>
+        <name>aedCn7__Add_Payment</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Pay --></label>
+        <name>aedCn7__Bulk_Pay</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Post --></label>
+        <name>aedCn7__Bulk_Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Post --></label>
+        <name>aedCn7__Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unpost --></label>
+        <name>aedCn7__Unpost</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unpost_FI --></label>
+        <name>aedCn7__Unpost_FI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unpost_with_Payments --></label>
+        <name>aedCn7__Unpost_with_Payments</name>
+    </webLinks>
+</CustomObjectTranslation>

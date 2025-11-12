@@ -7,17 +7,17 @@ public class SendContractDocumentBatch  implements Database.Batchable<sObject>,S
                                    Where ApexClass.Name='SendContractDocumentBatch'
                                    And Status in ('Holding','Processing')];
         if(listAA.size()>0){
-            return Database.getQueryLocator([SELECT Id,Name,Email__c,Main_Contractor__c,End_User__c FROM Account WHERE SC_Status__c = 'Contracts Pending' limit 0]); 
+            return Database.getQueryLocator([SELECT Id,Application__r.First_Name__c, Application__r.Last_Name__c, Application__r.Email__c, Application__r.Gconnect_Account__r.Name,Application__r.Gconnect_Account__r.Email__c,Application__r.Main_Contractor__c,End_User__c FROM Associate__c WHERE SC_Status__c = 'Contracts Pending' limit 0]); 
         }
         
-        return Database.getQueryLocator([SELECT Id,Name,Email__c,Main_Contractor__c,End_User__c FROM Account WHERE SC_Status__c = 'Contracts Pending']);
+        return Database.getQueryLocator([SELECT Id, Application__r.First_Name__c, Application__r.Last_Name__c, Application__r.Email__c, Application__r.Gconnect_Account__r.Name,Application__r.Gconnect_Account__r.Email__c,Application__r.Main_Contractor__c,End_User__c FROM Associate__c WHERE SC_Status__c = 'Contracts Pending']);
     }
-    public void execute(Database.BatchableContext BC, List<Account> listAccount){
+    public void execute(Database.BatchableContext BC, List<Associate__c> listAccount){
         List<String> mainContractorIds = new List<String>();
         List<String> endUserIds = new List<String>();
-        for(Account acc : listAccount){
-            if(acc.Main_Contractor__c != null && acc.End_User__c != null){
-                mainContractorIds.add(acc.Main_Contractor__c);
+        for(Associate__c acc : listAccount){
+            if(acc.Application__r.Main_Contractor__c != null && acc.End_User__c != null){
+                mainContractorIds.add(acc.Application__r.Main_Contractor__c);
                 endUserIds.add(acc.End_User__c);
             }
         }
@@ -26,9 +26,9 @@ public class SendContractDocumentBatch  implements Database.Batchable<sObject>,S
                                                                          WHERE Main_Contractor__c = :mainContractorIds AND End_User__c = :endUserIds]){
             contractorEnduserWiseDocumentLink.put(mainContractorEndUser.Main_Contractor__c+'_'+mainContractorEndUser.End_User__c,mainContractorEndUser.Docusign_Template_Id__c);
         }
-        for(Account acc : listAccount){
-            if(contractorEnduserWiseDocumentLink.containsKey(acc.Main_Contractor__c+'_'+acc.End_User__c)){
-                SendEnvelopeFromBatch.sendEnvelope(acc.Id,acc.Name,acc.Email__c,contractorEnduserWiseDocumentLink.get(acc.Main_Contractor__c+'_'+acc.End_User__c));
+        for(Associate__c acc : listAccount){
+            if(contractorEnduserWiseDocumentLink.containsKey(acc.Application__r.Main_Contractor__c+'_'+acc.End_User__c)){
+                SendEnvelopeFromBatch.sendEnvelope(acc.Id,acc.Application__r.First_Name__c + ' ' +acc.Application__r.Last_Name__c, acc.Application__r.Email__c,contractorEnduserWiseDocumentLink.get(acc.Application__r.Main_Contractor__c+'_'+acc.End_User__c));
                 acc.SC_Status__c = 'Contracts Sent';
             }
             

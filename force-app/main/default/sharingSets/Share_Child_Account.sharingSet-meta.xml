@@ -2,7 +2,25 @@
 <SharingSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <accessMappings>
         <accessLevel>Edit</accessLevel>
-        <object>Account</object>
+        <object>Application__c</object>
+        <objectField>Main_Contractor__c</objectField>
+        <userField>Contact.Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Edit</accessLevel>
+        <object>Associate__c</object>
+        <objectField>Application__c.Main_Contractor__c</objectField>
+        <userField>Contact.Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>Role__c</object>
+        <objectField>Main_Contractor__c</objectField>
+        <userField>Contact.Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>aed0n7__Analysis_1__c</object>
         <objectField>Main_Contractor__c</objectField>
         <userField>Contact.Account</userField>
     </accessMappings>

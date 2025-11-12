@@ -3,7 +3,6 @@
     <fullName>aed0n7__Nominal_Code__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Nominal Code</label>
     <referenceTo>aed0n7__Chart_Of_Accounts__c</referenceTo>
     <relationshipLabel>PP Failure Transactions</relationshipLabel>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Auto Reversal Date --></label>
+    <name>aedCn7__CL_Auto_Reversal_Date__c</name>
+</CustomFieldTranslation>

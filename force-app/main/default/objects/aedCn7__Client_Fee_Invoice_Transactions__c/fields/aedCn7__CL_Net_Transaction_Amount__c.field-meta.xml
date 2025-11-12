@@ -3,7 +3,7 @@
     <fullName>aedCn7__CL_Net_Transaction_Amount__c</fullName>
     <deprecated>false</deprecated>
     <externalId>false</externalId>
-    <formula>aedCn7__CL_Quantity__c * aedCn7__CL_Unit_Price__c</formula>
+    <formula>aedCn7__CL_Unit_Price__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Net Transaction Amount</label>
     <precision>18</precision>

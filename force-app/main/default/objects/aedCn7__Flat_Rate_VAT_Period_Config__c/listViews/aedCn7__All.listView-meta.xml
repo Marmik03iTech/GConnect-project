@@ -11,6 +11,8 @@
     <columns>aedCn7__CL_To_Date__c</columns>
     <columns>aedCn7__CL_VAT_Return_Deadline__c</columns>
     <columns>aedCn7__CL_Status__c</columns>
+    <columns>aedCn7__CL_Active__c</columns>
+    <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>

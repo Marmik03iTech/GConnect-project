@@ -3,6 +3,7 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import photoIcon from '@salesforce/resourceUrl/photoCaptureIcon';
 import uploadIcon from '@salesforce/resourceUrl/uploadFileIcon';
 import Camera_Swap from '@salesforce/resourceUrl/Camera_Swap';
+import HEADER_ICONS from '@salesforce/resourceUrl/Header_Icons';
 
 export default class ImageCapture extends LightningElement {
     @api recordId;
@@ -16,10 +17,10 @@ export default class ImageCapture extends LightningElement {
     @track photoIcon;
     @track uploadIcon;
     @track Camera_Swap;
-    
+
     @track uploadFiles = [];
     @track capturedFiles = [];
-    @track profileFiles=[];
+    @track profileFiles = [];
 
     @track selectedUploadFiles = [];
     @track selectedCapturedFiles = [];
@@ -34,7 +35,7 @@ export default class ImageCapture extends LightningElement {
     @api showFileUpload;
     @api showCaptureFile;
     @api showProfile;
-    
+
 
     isFrontDoc = false;
     isBackDoc = false;
@@ -60,12 +61,19 @@ export default class ImageCapture extends LightningElement {
 
     @api showDocError = false;
     @api showErrorMessage = '';
-    @track showFrontBackRadioBtn = false;
-    
+    @api showFrontBackRadioBtn; //--271025 Change
+
     @track disableProfileCapture = false;
     @track disabledProfileUpload = false;
 
     @track isFrontCameraOpen = false;
+
+    @track rtwGuideImage = `${HEADER_ICONS}/HeaderIcons/RTW_guide.png`;
+    @track frontGuideImage = `${HEADER_ICONS}/HeaderIcons/Front_guide.png`;
+    @track backGuideImage = `${HEADER_ICONS}/HeaderIcons/Back_guide.png`;
+    @track showRTWGuideImage;
+    @track showFrontGuideImage;
+    @track showBackGuideImage;
 
     get optionDocType() {
         return [
@@ -74,35 +82,37 @@ export default class ImageCapture extends LightningElement {
         ];
     }
 
-    connectedCallback(){
+    connectedCallback() {
+        
+        
         this.photoIcon = photoIcon;
         this.uploadIcon = uploadIcon;
         this.Camera_Swap = Camera_Swap
         const style = document.createElement('style');
-                    style.innerText = `
+        style.innerText = `
                     .close_icon svg path {
                         fill: white
                     }
                 `;
-                    setTimeout(() => {
-                    this.template.querySelector('.overrideStyle').appendChild(style);
-                }, 100);
+        setTimeout(() => {
+            this.template.querySelector('.overrideStyle').appendChild(style);
+        }, 100);
 
 
-        if(this.docType === 'Front'){
+        if (this.docType === 'Front') {
             this.isFrontDoc = true;
             this.isBackDoc = false;
-        }else if(this.docType === 'Back'){
+        } else if (this.docType === 'Back') {
             this.isFrontDoc = false;
             this.isBackDoc = true;
         }
-
-        if(this.showCaptureFile && this.showFileUpload){
+        this.setGuideImageEnabledDisabled();
+        /*if (this.showCaptureFile && this.showFileUpload) {
             this.showFrontBackRadioBtn = true;
         }
-        else{
+        else {
             this.showFrontBackRadioBtn = false;
-        }
+        }*/
     }
 
     handleFileChange(event) {
@@ -125,7 +135,6 @@ export default class ImageCapture extends LightningElement {
                     preview: isImage ? fileReader.result : null
                 };
                 fileArray.push(fileObj);
-                 //console.log('fileArray:==>>>>>', fileArray);
                 if (fileArray.length === selectedFiles.length) {
                     this.files = [...this.files, ...fileArray];
                     this.uploadFiles = [...this.uploadFiles, ...fileArray];
@@ -136,63 +145,184 @@ export default class ImageCapture extends LightningElement {
         }
     }
 
-    
-
-    
-   
     handleProfileChange(event) {
-        
-       
         const selectedFiles = event.target.files;
         if (selectedFiles.length === 0) return;
-        const fileArray = [];
-        
-        this.selectedProfileFiles = selectedFiles;
+
         const file = selectedFiles[0];
+        this.selectedProfileFiles = selectedFiles;
+
+        // Check if the file size is within the allowed limit (5 MB)
         if (file && file.size <= this.MAX_FILE_SIZE) {
             const fileReader = new FileReader();
 
             fileReader.onload = () => {
                 const base64Data = fileReader.result.split(',')[1];
                 const isImage = file.type.startsWith('image/');
-                const fileObj = {
-                    id: Date.now(),
-                    name: file.name,
-                    base64Data: base64Data,
-                    contentType: file.type,
-                    docType: 'Profile',
-                    imageSource:'UPLOAD',
-                    fileType: file.type.replace('image/', ''),
-                    isImage: isImage,
-                    preview: isImage ? fileReader.result : null
-                };
+                if (isImage) {
 
-                this.profiles = [fileObj];
-                this.profileFiles = [fileObj];
+                    if (file.size > (3 * 1024 * 1024)) {
+                        // Resize the image to reduce its size to 3 MB or less
+                        this.resizeImage(file, base64Data)
+                            .then((resizedBase64) => {
+                                this.createProfileObject(file, resizedBase64, true);
+                            })
+                            .catch(() => {
+                                this.showErrorToast('Failed to resize the image.');
+                            });
+                    } else {
+                        this.createProfileObject(file, base64Data, true);
+                    }
+
+                
+                }else{
+                    this.createProfileObject(file, resizedBase64, false);    
+                }
+                
+                //this.createProfileObject(file, base64Data, false);
+                
             };
 
-            fileReader.readAsDataURL(file);
-            this.showCamera = false;
-            this.disableProfileCapture = true;
-            this.disabledProfileUpload = false;
-       
+            fileReader.readAsDataURL(file); // Read file content as base64 string
         } else {
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Error',
-                    message: 'Profile photo must be under 5 MB',
-                    variant: 'error'
-                })
-            );
+            this.showErrorToast('Profile photo must be under 5 MB.');
         }
     }
+
+    resizeImage(file, base64Data) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.src = `data:${file.type};base64,${base64Data}`;
+            
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const targetSize = 3 * 1024 * 1024; // Target size: 3 MB
+                let quality = 0.9; // Start with 90% quality
+                let resizedBase64 = '';
+                let sizeInBytes = 0;
+    
+                // Set canvas size based on original image dimensions
+                canvas.width = img.width;
+                canvas.height = img.height;
+    
+                // Draw image to canvas
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    
+                // Convert PNG to JPG if needed
+                let outputFormat = 'image/jpeg';  // Default output as JPG
+                if (file.type === 'image/png') {
+                    // Draw the image on canvas and convert to JPG
+                    resizedBase64 = canvas.toDataURL(outputFormat, quality).split(',')[1];
+                } else {
+                    // Keep the original type 
+                    outputFormat = file.type;
+                    resizedBase64 = canvas.toDataURL(outputFormat, quality).split(',')[1];
+                }
+    
+                // Get approximate size in bytes
+                sizeInBytes = Math.floor((resizedBase64.length * 3) / 4);
+    
+                // Use a loop to adjust quality for target size
+                while (sizeInBytes > targetSize && quality > 0) {
+                    quality -= 0.05; // Reduce quality by 5% per iteration
+                    resizedBase64 = canvas.toDataURL(outputFormat, quality).split(',')[1];
+                    sizeInBytes = Math.floor((resizedBase64.length * 3) / 4); // Recalculate size
+                }
+    
+                // Check if final size is within limits
+                if (sizeInBytes <= targetSize) {
+                    resolve(resizedBase64);
+                } else {
+                    reject(new Error('Unable to compress to desired size'));
+                }
+            };
+    
+            img.onerror = (error) => reject(error);
+        });
+    }
+    
+
+    // resizeImage(file, base64Data) {
+    //     return new Promise((resolve, reject) => {
+    //         const img = new Image();
+    //         img.src = `data:${file.type};base64,${base64Data}`;
+    //         console.log('file.size-->', file.type);
+            
+    //         img.onload = () => {
+    //             const canvas = document.createElement('canvas');
+    //             const ctx = canvas.getContext('2d');
+
+
+    //             canvas.width = img.width;
+    //             canvas.height = img.height;
+    //             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    //             let quality = 0.9; // Start with 90% quality
+    //             let resizedBase64 = '';
+    //             let sizeInBytes = 0;
+    //             const targetSize = 3 * 1024 * 1024; // Target size: 3 MB
+
+    //             resizedBase64 = canvas.toDataURL(file.type, quality).split(',')[1];
+    //             sizeInBytes = Math.floor((resizedBase64.length * 3) / 4); // Approximate size in bytes
+    //             // Use a while loop to gradually reduce the image quality until it's under 3 MB
+    //             while (sizeInBytes > targetSize && quality > 0) {
+    //                 quality -= 0.05; // Reduce quality by 5% per iteration
+    //                 console.log('quality-Reduce-->', quality);
+    //                 resizedBase64 = canvas.toDataURL(file.type, quality).split(',')[1];
+    //                 console.log('resizedBase64- WHILE-->', resizedBase64);
+    //                 sizeInBytes = Math.floor((resizedBase64.length * 3) / 4);
+    //                 console.log('sizeInBytes- WHILE-->', sizeInBytes);
+                    
+    //             }
+    //             console.log('sizeInBytes <= targetSize-->', sizeInBytes <= targetSize);
+    //             if (sizeInBytes <= targetSize) {
+    //                 resolve(resizedBase64);
+    //             } else {
+    //                 reject(new Error('Unable to compress to desired size'));
+    //             }
+    //         };
+
+    //         img.onerror = (error) => reject(error);
+    //     });
+    // }
+
+    // Create file object for further processing
+    createProfileObject(file, base64Data, isImage) {
+        const fileObj = {
+            id: Date.now(),
+            name: file.name,
+            base64Data: base64Data,
+            contentType: file.type,
+            isImage: isImage,
+            docType: 'Profile',
+            imageSource: 'UPLOAD',
+            fileType: file.type.replace('image/', ''),
+            preview: isImage ? `data:${file.type};base64,${base64Data}` : null
+        };
+
+        this.profiles = [fileObj];
+        this.profileFiles = [fileObj];
+    }
+
+    // Show error toast
+    showErrorToast(message) {
+        this.dispatchEvent(
+            new ShowToastEvent({
+                title: 'Error',
+                message: message,
+                variant: 'error'
+            })
+        );
+    }
+
 
     handleRemoveImage(event) {
         const imageName = event.target.dataset.imageName;
         this.displayProfile = [];
         this.showCamera = false;
     }
-    handleRemoveProfile(event){
+    handleRemoveProfile(event) {
         const fileId = event.target.dataset.index;
         this.disableProfileCapture = false;
         this.disabledProfileUpload = false;
@@ -201,35 +331,34 @@ export default class ImageCapture extends LightningElement {
         this.profileFiles = this.profileFiles.filter(file => file.id !== parseInt(fileId));
     }
 
-   
+
 
     @api
     resetFiles() {
         this.files = [];
         this.uploadFiles = [];
         this.images = [];
-        this.capturedFiles = [];   
-        this.selectedUploadFiles = [];    
+        this.capturedFiles = [];
+        this.selectedUploadFiles = [];
         this.selectedProfileFiles = [];
         this.profileFiles = [];
         this.profiles = [];
         this.uploadFrontFiles = [];
-        this.uploadBackFiles= [];
+        this.uploadBackFiles = [];
         this.capturedFrontFiles = [];
-        this.capturedBackFiles=[];
+        this.capturedBackFiles = [];
     }
 
     @api
-    getUploadDocs(){
+    getUploadDocs() {
         return {
             selectedUploadFiles: this.selectedUploadFiles,
             uploadFiles: this.uploadFiles,
-            uploadFrontFiles : this.uploadFrontFiles,
-            uploadBackFiles : this.uploadBackFiles,
-            capturedFrontFiles :this.capturedFrontFiles,
-            capturedBackFiles : this.capturedBackFiles
+            uploadFrontFiles: this.uploadFrontFiles,
+            uploadBackFiles: this.uploadBackFiles,
+            capturedFrontFiles: this.capturedFrontFiles,
+            capturedBackFiles: this.capturedBackFiles
         };
-        
     }
 
     @api
@@ -267,33 +396,69 @@ export default class ImageCapture extends LightningElement {
     removeImage(event) {
         const imageId = event.target.dataset.index;
         this.images = this.images.filter(image => image.id !== parseInt(imageId, 10));
-        this.capturedFiles = this.capturedFiles.filter(image => image.id !== parseInt(imageId, 10));  
+        this.capturedFiles = this.capturedFiles.filter(image => image.id !== parseInt(imageId, 10));
         this.showCamera = false;
     }
 
 
-//==========================================================================================================================================================
-    onChangeDocType(event){
-        
+    //==========================================================================================================================================================
+    onChangeDocType(event) {
+
         this.docType = event.target.value;
-        if(event.target.value == 'Front'){
+        if (event.target.value == 'Front') {
             this.isFrontDoc = true;
             this.isBackDoc = false;
-        }else if(event.target.value == 'Back'){
+        } else if (event.target.value == 'Back') {
             this.isFrontDoc = false;
             this.isBackDoc = true;
         }
         this.showCamera = false;
+        this.setGuideImageEnabledDisabled()
     }
 
 
     // File Upload  ========================================================================
+
+    createFrontFileObject(file, base64Data, isImage) {
+
+        const fileObj = {
+            id: Date.now(),
+            name: file.name,
+            base64Data: base64Data,
+            contentType: file.type,
+            fileType: file.type.split('/')[1],
+            docType: 'Front',
+            imageSource: 'UPLOAD',
+            isImage: isImage,
+            preview: isImage ? `data:${file.type};base64,${base64Data}` : null
+        };
+
+        this.uploadFrontFiles = [fileObj];
+        this.setGuideImageEnabledDisabled();
+    }
+
+    createBackFileObject(file, base64Data, isImage) {
+
+        const fileObj = {
+            id: Date.now(),
+            name: file.name,
+            base64Data: base64Data,
+            contentType: file.type,
+            fileType: file.type.split('/')[1],
+            docType: 'Back',
+            imageSource: 'UPLOAD',
+            isImage: isImage,
+            preview: isImage ? `data:${file.type};base64,${base64Data}` : null
+        };
+
+        this.uploadBackFiles = [fileObj];
+        this.setGuideImageEnabledDisabled();
+    }
+
     handleFileUploadChange(event) {
-        
-       this.showCamera = false;
+        this.showCamera = false;
         const selectedFiles = event.target.files;
         if (selectedFiles.length === 0) return;
-        const fileArray = [];
         if(this.isFrontDoc){
             this.selFrontUploadFiles = selectedFiles;
         }
@@ -301,7 +466,20 @@ export default class ImageCapture extends LightningElement {
             this.selBackUploadFiles = selectedFiles;
         }
         const file = selectedFiles[0];
-        if (file && file.size <= this.MAX_FILE_SIZE) {
+        
+        // Check if the uploaded file is a PDF
+        if (file.type === 'application/pdf') {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Error',
+                    message: 'PDF files are not allowed.',
+                    variant: 'error'
+                })
+            );
+            return; 
+        }
+        else if (file && file.size <= this.MAX_FILE_SIZE) {
+            
             const fileReader = new FileReader();
 
 
@@ -309,65 +487,77 @@ export default class ImageCapture extends LightningElement {
                 fileReader.onload = () => {
                     const base64Data = fileReader.result.split(',')[1];
                     const isImage = file.type.startsWith('image/');
-                    const fileObj = {
-                        id: Date.now(),
-                        name: file.name,
-                        base64Data: base64Data,
-                        contentType: file.type,
-                        fileType: file.type.replace('image/', ''),
-                        docType: 'Front',
-                        imageSource:'UPLOAD',
-                        isImage: isImage,
-                        preview: isImage ? fileReader.result : null
-                    };
-                    this.uploadFrontFiles = [fileObj];
+                    if (isImage) {
+                        if (file.size > (3 * 1024 * 1024)) {
+                            this.resizeImage(file, base64Data)
+                                .then((resizedBase64) => {
+                                    this.createFrontFileObject(file, resizedBase64, true);
+                                })
+                                .catch(() => {
+                                    this.showErrorToast('Failed to resize the image.');
+                                });
+                        } else {
+                            this.createFrontFileObject(file, base64Data, true);
+                        }
+                    } else {
+                        this.createFrontFileObject(file, base64Data, false);
+                    }
                 };
                 this.setFrontbuttonDisabled();
+                //this.isBackDoc = true;
+                //this.isFrontDoc = false;
+                //this.docType = 'Back';
             }
             if(this.isBackDoc){
                 fileReader.onload = () => {
                     const base64Data = fileReader.result.split(',')[1];
                     const isImage = file.type.startsWith('image/');
-                    const fileObj = {
-                        id: Date.now(),
-                        name: file.name,
-                        base64Data: base64Data,
-                        contentType: file.type,
-                        fileType: file.type.replace('image/', ''),
-                        docType: 'Back',
-                        imageSource:'UPLOAD',
-                        isImage: isImage,
-                        preview: isImage ? fileReader.result : null
-                    };
-    
-                    this.uploadBackFiles = [fileObj];
+                    if (isImage) {
+                        if (file.size > (3 * 1024 * 1024)) {
+                            this.resizeImage(file, base64Data)
+                                .then((resizedBase64) => {
+                                    this.createBackFileObject(file, resizedBase64, true);
+                                })
+                                .catch(() => {
+                                    this.showErrorToast('Failed to resize the image.');
+                                });
+                        } else {
+                            this.createBackFileObject(file, base64Data, true);
+                        }
+                    } else {
+                        this.createBackFileObject(file, base64Data, false);
+                    }
                 };
                 this.setBackbuttonDisabled();
+                
             }
-            
+
 
             fileReader.readAsDataURL(file);
-
+            
+            
         } else {
+            
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error',
-                    message: 'Profile photo must be under 5 MB',
+                    message: 'File must be under 5 MB',
                     variant: 'error'
                 })
             );
         }
     }
 
+
     delFrontUploadFile(event) {
 
         const fileId = event.target.dataset.index;
         this.uploadFrontFiles = this.uploadFrontFiles.filter(file => file.id !== parseInt(fileId));
         this.selFrontUploadFiles = this.uploadFrontFiles;
-        if(this.selFrontUploadFiles.length == 0 && this.selFrontCapturedFiles.length == 0){
+        if (this.selFrontUploadFiles.length == 0 && this.selFrontCapturedFiles.length == 0) {
             this.setFrontButtonEnabled();
         }
-        
+        this.setGuideImageEnabledDisabled();
     }
 
     delBackUploadFile(event) {
@@ -375,30 +565,33 @@ export default class ImageCapture extends LightningElement {
         const fileId = event.target.dataset.index;
         this.uploadBackFiles = this.uploadBackFiles.filter(file => file.id !== parseInt(fileId));
         this.selBackUploadFiles = this.uploadBackFiles;
-        if(this.selBackUploadFiles.length == 0 && this.selBackCapturedFiles.length == 0){
+        if (this.selBackUploadFiles.length == 0 && this.selBackCapturedFiles.length == 0) {
             this.setBackButtonEnabled();
         }
+        this.setGuideImageEnabledDisabled();
     }
 
     // Capture Image  ========================================================================
     removeFrontImage(event) {
         const imageId = event.target.dataset.index;
-        this.capturedFrontFiles = this.capturedFrontFiles.filter(image => image.id !== parseInt(imageId, 10));  
+        this.capturedFrontFiles = this.capturedFrontFiles.filter(image => image.id !== parseInt(imageId, 10));
         this.selFrontCapturedFiles = this.capturedFrontFiles;
         this.showCamera = false;
-        if(this.selFrontUploadFiles.length == 0 && this.selFrontCapturedFiles.length == 0){
+        if (this.selFrontUploadFiles.length == 0 && this.selFrontCapturedFiles.length == 0) {
             this.setFrontButtonEnabled();
         }
+        this.setGuideImageEnabledDisabled();
     }
 
     removeBackImage(event) {
         const imageId = event.target.dataset.index;
-        this.capturedBackFiles = this.capturedBackFiles.filter(image => image.id !== parseInt(imageId, 10));  
+        this.capturedBackFiles = this.capturedBackFiles.filter(image => image.id !== parseInt(imageId, 10));
         this.selBackCapturedFiles = this.capturedBackFiles;
         this.showCamera = false;
-        if(this.selBackUploadFiles.length == 0 && this.selBackCapturedFiles.length == 0){
+        if (this.selBackUploadFiles.length == 0 && this.selBackCapturedFiles.length == 0) {
             this.setBackButtonEnabled();
         }
+        this.setGuideImageEnabledDisabled();
     }
 
 
@@ -428,34 +621,31 @@ export default class ImageCapture extends LightningElement {
 
     handleToggleChange(event){
         let isChecked = event.target.checked;
-        console.log('isChecked--<<', isChecked);
         let frontCamera = false;
         if (isChecked) {
             frontCamera = true;
         }
-        else{
+        else {
             frontCamera = false;
         }
-        console.log('frontCamera--<<', frontCamera);
         this.startCamera(frontCamera);
     }
 
     handleCameraSwap(){
-        if(this.isFrontCameraOpen == false){
-            this.isFrontCameraOpen= true;
+        if (this.isFrontCameraOpen == false) {
+            this.isFrontCameraOpen = true;
         }
-        else{
+        else {
             this.isFrontCameraOpen = false;
         }
         this.startCamera(this.isFrontCameraOpen);
     }
 
     startCamera(isFrontCamera) {
-        
+
         let deviceId;
         let constraints;
-        console.log('isFrontCamera--<<', isFrontCamera);
-        if(isFrontCamera){
+        if (isFrontCamera) {
             deviceId = this.devices.find(device => device.label.toLowerCase().includes('front'))?.deviceId;
             constraints = {
                 video: {
@@ -463,20 +653,20 @@ export default class ImageCapture extends LightningElement {
                     facingMode: 'user' // 'user' for front camera, 'environment' for back camera
                 }
             };
-        }else{
+        } else {
             deviceId = this.devices.find(device => device.label.toLowerCase().includes('back'))?.deviceId;
-             constraints = {
+            constraints = {
                 video: {
                     deviceId: { exact: deviceId },
                     facingMode: 'environment' // 'user' for front camera, 'environment' for back camera
                 }
             };
         }
-        if(this.currentStream != null){
+        if (this.currentStream != null) {
             this.currentStream.getTracks()
-            .forEach(track => track.stop());
+                .forEach(track => track.stop());
         }
-       
+
         navigator.mediaDevices.getUserMedia(constraints)
             .then(stream => {
                 const video = this.template.querySelector('video');
@@ -506,9 +696,9 @@ export default class ImageCapture extends LightningElement {
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const imageData = canvas.toDataURL('image/png');
         this.imageIdCounter = this.imageIdCounter + 1;
-		const base64String = imageData.replace("data:image/png;base64,", "");
+        const base64String = imageData.replace("data:image/png;base64,", "");
         const fileSize = Math.round((base64String.length * (3 / 4)));
-        if(fileSize > this.MAX_FILE_SIZE) {
+        if (fileSize > this.MAX_FILE_SIZE) {
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error',
@@ -517,37 +707,43 @@ export default class ImageCapture extends LightningElement {
                 })
             );
             return;
-        } 
-        if(this.isFrontDoc){
+        }
+        if (this.isFrontDoc) {
 
-            this.capturedFrontFiles = [ { 
-                                            id: Date.now(),
-                                            preview: imageData,
-                                            base64Data: imageData.replace("data:image/png;base64,", ""),
-                                            contentType: 'image/png',
-                                            fileType: 'png',
-                                            docType: 'Front',
-                                            imageSource:'CAPTURED'
-                                        }];
+            this.capturedFrontFiles = [{
+                id: Date.now(),
+                preview: imageData,
+                base64Data: imageData.replace("data:image/png;base64,", ""),
+                contentType: 'image/png',
+                fileType: 'png',
+                docType: 'Front',
+                imageSource: 'CAPTURED',
+                isImage: true
+            }];
             this.selFrontCapturedFiles = this.capturedFrontFiles;
             this.setFrontbuttonDisabled();
+            this.setGuideImageEnabledDisabled();
+            //this.isBackDoc = true;
+            //this.isFrontDoc = false;
+            //this.docType = 'Back';
 
-
-        }else if (this.isBackDoc){
-            this.capturedBackFiles = [ { 
-                                        id: Date.now(),
-                                        preview: imageData,
-                                        base64Data: imageData.replace("data:image/png;base64,", ""),
-                                        contentType: 'image/png',
-                                        fileType: 'png',
-                                        docType: 'Back',
-                                        imageSource:'CAPTURED'
-                                     }];
+        } else if (this.isBackDoc) {
+            this.capturedBackFiles = [{
+                id: Date.now(),
+                preview: imageData,
+                base64Data: imageData.replace("data:image/png;base64,", ""),
+                contentType: 'image/png',
+                fileType: 'png',
+                docType: 'Back',
+                imageSource: 'CAPTURED',
+                isImage: true
+            }];
             this.selBackCapturedFiles = this.capturedBackFiles;
-            
+
             this.setBackbuttonDisabled();
+            this.setGuideImageEnabledDisabled();
         }
-        
+
 
         this.dispatchEvent(
             new ShowToastEvent({
@@ -567,10 +763,9 @@ export default class ImageCapture extends LightningElement {
         const context = canvas.getContext('2d');
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const imageData = canvas.toDataURL('image/png');
-				const base64String = imageData.replace("data:image/png;base64,", "");
+        const base64String = imageData.replace("data:image/png;base64,", "");
         const fileSize = Math.round((base64String.length * (3 / 4)));
-				console.log('fileSize-->', fileSize);
-        if(fileSize > this.MAX_FILE_SIZE) {
+        if (fileSize > this.MAX_FILE_SIZE) {
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error',
@@ -579,24 +774,24 @@ export default class ImageCapture extends LightningElement {
                 })
             );
             return;
-        } 
+        }
 
-        
-        this.profileFiles = [ { 
-                                id: Date.now(),
-                                preview: imageData,
-                                base64Data: imageData.replace("data:image/png;base64,", ""),
-                                contentType: 'image/png',
-                                fileType: 'png',
-                                docType: 'Profile',
-                                imageSource:'CAPTURED',
-                                isImage: true,
-                                name: 'Profile_picture.png'
-                            }];
+
+        this.profileFiles = [{
+            id: Date.now(),
+            preview: imageData,
+            base64Data: imageData.replace("data:image/png;base64,", ""),
+            contentType: 'image/png',
+            fileType: 'png',
+            docType: 'Profile',
+            imageSource: 'CAPTURED',
+            isImage: true,
+            name: 'Profile_picture.png'
+        }];
         this.selectedProfileFiles = this.profileFiles;
         this.disableProfileCapture = false;
         this.disabledProfileUpload = true;
-        
+
         this.dispatchEvent(
             new ShowToastEvent({
                 title: 'Success',
@@ -610,11 +805,11 @@ export default class ImageCapture extends LightningElement {
 
     setFrontbuttonDisabled(){
 
-        if(this.selFrontCapturedFiles.length > 0 && this.selFrontUploadFiles.length == 0){
+        if (this.selFrontCapturedFiles.length > 0 && this.selFrontUploadFiles.length == 0) {
             this.setFrontCaptureDisable = false;
             this.setFrontUploadDisable = true;
         }
-        if(this.selFrontCapturedFiles.length == 0 && this.selFrontUploadFiles.length > 0){
+        if (this.selFrontCapturedFiles.length == 0 && this.selFrontUploadFiles.length > 0) {
             this.setFrontCaptureDisable = true;
             this.setFrontUploadDisable = false;
         }
@@ -627,11 +822,11 @@ export default class ImageCapture extends LightningElement {
 
     setBackbuttonDisabled(){
 
-        if(this.selBackCapturedFiles.length > 0 && this.selBackUploadFiles.length == 0){
+        if (this.selBackCapturedFiles.length > 0 && this.selBackUploadFiles.length == 0) {
             this.setBackCaptureDisable = false;
             this.setBackUploadDisable = true;
         }
-        if(this.selBackCapturedFiles.length == 0 && this.selBackUploadFiles.length > 0){
+        if (this.selBackCapturedFiles.length == 0 && this.selBackUploadFiles.length > 0) {
             this.setBackCaptureDisable = true;
             this.setBackUploadDisable = false;
         }
@@ -640,6 +835,44 @@ export default class ImageCapture extends LightningElement {
     setBackButtonEnabled(){
         this.setBackUploadDisable = false;
         this.setBackCaptureDisable = false;
+    }
+
+    setGuideImageEnabledDisabled(){
+        console.log('this.showFrontBackRadioBtn : ',this.showFrontBackRadioBtn);
+        if(this.showFrontBackRadioBtn  == undefined){
+            this.showFrontGuideImage = false;
+            this.showRTWGuideImage = false;
+        }else{
+            if(this.showFrontBackRadioBtn){
+                //if(this.isFrontDoc){
+                if(this.uploadFrontFiles.length > 0 || this.capturedFrontFiles.length > 0  || 
+                   this.uploadBackFiles.length > 0 || this.capturedBackFiles.length > 0 )
+                {
+                    this.showFrontGuideImage = false;
+                }else{
+                    this.showFrontGuideImage = true;
+                }
+                //}
+                // if(this.isBackDoc){
+                //     if(this.uploadBackFiles.length > 0 || this.capturedBackFiles.length > 0){
+                //         this.showBackGuideImage = false;
+                //     } else{
+                //         this.showBackGuideImage = true;
+                //     }
+                // }
+                
+    
+            }else{
+                if(this.uploadFrontFiles.length > 0 || this.capturedFrontFiles.length > 0){
+                    this.showRTWGuideImage = false;
+                }else{
+                    this.showRTWGuideImage = true;
+                }
+            }
+        }
+        
+        
+        
     }
 
 

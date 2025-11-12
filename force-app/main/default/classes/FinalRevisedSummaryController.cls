@@ -47,6 +47,7 @@ public class FinalRevisedSummaryController {
             FROM aedCn7__Client_Sales_Invoice_Header__c 
             WHERE Pay_Sheet__r.End_User__c != null AND aedCn7__CL_Analysis_1__c != null AND aedCn7__CL_Total_Net_Amount__c != null AND Pay_Sheet__r.Main_Contractor__c =: selectedMainContractorId
         ];
+        
         if(invoiceHeaders.isEmpty()){
             successMessage = null;
             errorMessage = 'No Data found';
@@ -57,18 +58,29 @@ public class FinalRevisedSummaryController {
         }
         
         Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-        //mail.setToAddresses(new String[] {selectedMainContractorEmail});
-        mail.setToAddresses(new String[] {'jason@generate-fs.co.uk'});
-        mail.setCcAddresses(new String[] {'pay@generateconnect.co.uk'});
-        mail.setSubject('Important: Final Revised Summary PDF');
-        mail.setPlainTextBody('Please find attached your Final Revised Summary.');
+        String toAddress = System.Label.Pay_Email_Id;
+        mail.setToAddresses(new String[] {toAddress});
+        //mail.setToAddresses(new String[] {selectedMainContractorEmail}); // Change to pay Connect Email based on Discussion || 18-09-2025
+        
+        String bccEmails = System.Label.AedonReportsEmailList;
+        if(bccEmails != 'NA'){
+			List<String> bccAddresses = new List<String>();
+            if (String.isNotBlank(bccEmails)) {
+            	bccAddresses = new List<String>(bccEmails.split(','));    
+            }
+            if (!bccAddresses.isEmpty()) {
+                mail.setBccAddresses(bccAddresses);
+            }
+        }
+        mail.setSubject('Important: Sales Invoices PDF');
+        mail.setPlainTextBody('Please find attached your Sales Invoices.');
         
         PageReference pdfPage = Page.FinalRevisedSummaryPDFViewer;
         pdfPage.getParameters().put('accountId', selectedMainContractorId);
         Blob pdfBlob = Test.isRunningTest() ? Blob.valueOf('TEST') : pdfPage.getContentAsPDF();
         
         Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
-        efa.setFileName('Final Revised Summary.pdf');
+        efa.setFileName('SalesInvoices.pdf');
         efa.setBody(pdfBlob);
         mail.setFileAttachments(new Messaging.EmailFileAttachment[] { efa });
         mail.setSaveAsActivity(false);

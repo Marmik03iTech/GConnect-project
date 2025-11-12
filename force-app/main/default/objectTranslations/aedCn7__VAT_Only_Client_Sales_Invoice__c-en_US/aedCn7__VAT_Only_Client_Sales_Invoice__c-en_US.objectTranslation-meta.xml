@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <validationRules>
+        <errorMessage><!-- Due On cannot be prior to Invoice Date --></errorMessage>
+        <name>aedCn7__Due_On_greater_than_Invoice_Date</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_VAT_Only_Invoice --></label>
+        <name>Email_VAT_Only_Invoice</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_VAT_Only_Summary --></label>
+        <name>Email_VAT_Only_Summary</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_Payment --></label>
+        <name>aedCn7__Add_Payment</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Post --></label>
+        <name>aedCn7__Bulk_Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Unpost --></label>
+        <name>aedCn7__Bulk_Unpost</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Post --></label>
+        <name>aedCn7__Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unpost --></label>
+        <name>aedCn7__Unpost</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Nominal_Ledger_Code__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Nominal Ledger Code</label>
     <lookupFilter>
         <active>true</active>

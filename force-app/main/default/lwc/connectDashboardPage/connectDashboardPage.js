@@ -1,4 +1,4 @@
-import { LightningElement, api, wire,track } from 'lwc';
+import { LightningElement, api, wire, track } from 'lwc';
 import connectRedandBlacklogo from '@salesforce/resourceUrl/connectRedandBlacklogo';
 import MCandSCDetails from '@salesforce/apex/MainContractorController.getMCandSCDetails';
 import { getRecord, getFieldValue } from "lightning/uiRecordApi";
@@ -18,6 +18,16 @@ export default class ConnectDashboardPage extends NavigationMixin(LightningEleme
     totalOnboardingRecord = '0';
     totalEngaged = '0';
     totalDisengaged = '0';
+
+    documentCompleted = 0;
+    RTWExpiringCount = 0;
+    DLExpiringCount = 0;
+    expiringDocument = 0;
+
+    DLExpiredCount = 0;
+    RTWExpiredCount = 0;
+    expiredDocument = 0;
+
     isNewContractor = false;
     @track DSPNavbarLogo;
     @track depotRecords = [];
@@ -27,82 +37,56 @@ export default class ConnectDashboardPage extends NavigationMixin(LightningEleme
         if (data) {
             this.spinner = true;
             this.user = data;
-                    
+
             this.recordId = getFieldValue(this.user, CONTACT_ID);
-            console.log('user @@',this.user);
             getMCDepotDetails({ contactId: this.recordId })
-            .then(result => {
-                this.depotRecords = JSON.parse(result);
-                for(var i in this.depotRecords){
-                    this.depotRecords[i].per=0;
-                    if(this.depotRecords[i].totalContractor!=0){
-                        this.depotRecords[i].per= this.depotRecords[i].engagedContractor/this.depotRecords[i].totalContractor
+                .then(result => {
+                    this.depotRecords = JSON.parse(result);
+                    for (var i in this.depotRecords) {
+                        this.depotRecords[i].per = 0;
+                        if (this.depotRecords[i].totalContractor != 0) {
+                            this.depotRecords[i].per = this.depotRecords[i].engagedContractor / this.depotRecords[i].totalContractor
+                        }
+                        this.depotRecords[i].per = "Width : " + (this.depotRecords[i].per * 100) + "%"
+
                     }
-                    this.depotRecords[i].per="Width : "+(this.depotRecords[i].per*100)+"%"
-                    
-                }
-                console.log('this.depotRecords:', this.depotRecords);
-            })
-            .catch(error => {
-                console.error('Error fetching depot records:', error);
-            });
+                })
+                .catch(error => {
+                    console.error('Error fetching depot records:', error);
+                });
 
             MCLogoDetail({ contactId: this.recordId })
                 .then((response) => {
-                if (response != null) {
+                    if (response != null) {
                         const parsedResponse = JSON.parse(response);
                         let row = parsedResponse[0].DSP_Logo__c;
                         this.DSPNavbarLogo = row;
-                }
-                
-            })
-            .catch((error) => {
-                        console.log('Error:', error);
+                    }
+
+                })
+                .catch((error) => {
+                    console.log('Error:', error);
                 });
 
             this.loadSCDetailsFromApex()
                 .then(() => {
                     setTimeout(() => {
-                            this.spinner = false;
-                    }, 1000); 
-                        // Hide spinner when data is loaded successfully
+                        this.spinner = false;
+                    }, 1000);
+                    // Hide spinner when data is loaded successfully
                 })
                 .catch((error) => {
                     console.error('Error loading SC details:', error);
                     this.spinner = false; // Hide spinner if there's an error
                 });
-            // MCandSCDetails({ contactId: this.recordId })
-            //     .then((response) => {
-            //         if (response != null) {
-            //             const parsedResponse = JSON.parse(response);
-            //             console.log('response@@@',parsedResponse);  
-                        
-            //             this.totalSCRecord = parsedResponse.length;
-            //             parsedResponse.forEach(account => {
-            //                 if (account.SC_Status__c === 'Onboarding' || account.SC_Status__c === 'Onboarding Initiated' || account.SC_Status__c === 'Contracts Pending' || account.SC_Status__c === 'Contracts Sent' || account.SC_Status__c === 'Documents Completed') {
-            //                     this.totalOnboardingRecord++;
-            //                 } else if (account.SC_Status__c === 'Engaged') {
-            //                     this.totalEngaged++;
-            //                 }
-            //                 else if (account.SC_Status__c === 'Disengaged') {
-            //                     this.totalDisengaged++;
-            //                 }
-            //             });
-            //         }
-            //         this.spinner = false;
-            //     })
-            //     .catch((error) => {
-            //         console.log('Error:', error);
-            //         this.spinner = false;
-            //     });
 
-        }else if (error) {
+        } else if (error) {
             this.error = error;
         }
     }
 
     connectedCallback() {
-            
+
         const style = document.createElement('style');
         style.innerText = `
         
@@ -122,27 +106,52 @@ export default class ConnectDashboardPage extends NavigationMixin(LightningEleme
     loadSCDetailsFromApex() {
         return new Promise((resolve, reject) => {
             MCandSCDetails({ contactId: this.recordId })
-            .then((response) => {
-                if (response != null) {
-                    const parsedResponse = JSON.parse(response);
-                    console.log('response@@@', parsedResponse);
-                    this.totalSCRecord = parsedResponse.length;
-                    parsedResponse.forEach(account => {
-                        if (account.SC_Status__c === 'Onboarding' || account.SC_Status__c === 'Onboarding Initiated' || account.SC_Status__c === 'Contracts Pending' || account.SC_Status__c === 'Contracts Sent' || account.SC_Status__c === 'Documents Completed') {
-                            this.totalOnboardingRecord++;
-                        } else if (account.SC_Status__c === 'Engaged') {
-                            this.totalEngaged++;
-                        } else if (account.SC_Status__c === 'Disengaged') {
-                            this.totalDisengaged++;
-                        }
-                    });
-                }
-                resolve(); // Resolve the Promise when data is successfully loaded
-            })
-            .catch((error) => {
-                console.log('Error:', error);
-                reject(error); // Reject the Promise if there is an error
-            });
+                .then((response) => {
+                    if (response != null) {
+                        const parsedResponse = JSON.parse(response);
+                        this.totalSCRecord = parsedResponse.length;
+                        parsedResponse.forEach(account => {
+                            const RTWDate = new Date(account.RTW_Expiry_Date__c);
+                            const DLDate = new Date(account.Driving_Licence_Expiry_Date__c);
+                            const today = new Date();
+
+                            const todayPlus90 = new Date();
+                            todayPlus90.setDate(today.getDate() + 90);
+
+                            if (account.SC_Status__c === 'Onboarding' || account.SC_Status__c === 'Onboarding Initiated' || account.SC_Status__c === 'Contracts Pending' || account.SC_Status__c === 'Contracts Sent' || account.SC_Status__c === 'Documents Completed') {
+                                this.totalOnboardingRecord++;
+                            } else if (account.SC_Status__c === 'Engaged') {
+                                this.totalEngaged++;
+                            } else if (account.SC_Status__c === 'Disengaged') {
+                                this.totalDisengaged++;
+                            }
+
+                            if (account.SC_Status__c === 'Documents Completed') {
+                                this.documentCompleted++;
+                            } if (RTWDate > today && RTWDate <= todayPlus90) {
+                                this.RTWExpiringCount++;
+                            }
+                            if (DLDate > today && DLDate <= todayPlus90) {
+                                this.DLExpiringCount++;
+                            }
+                            if (RTWDate < today) {
+                                this.RTWExpiredCount++;
+                            }
+                            if (DLDate < today) {
+                                this.DLExpiredCount++;
+                            }
+
+                        });
+                        this.expiringDocument = this.DLExpiringCount + this.RTWExpiringCount;
+                        this.expiredDocument = this.DLExpiredCount + this.RTWExpiredCount;
+
+                    }
+                    resolve();
+                })
+                .catch((error) => {
+                    console.log('Error:', error);
+                    reject(error);
+                });
         });
     }
 
@@ -168,9 +177,32 @@ export default class ConnectDashboardPage extends NavigationMixin(LightningEleme
     createnewSC() {
         this.isNewContractor = true;
     }
+    openDriverOnboarding() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__webPage',
+            attributes: {
+                url: '/contractors'
+            }
+        });
+    }
+    openComplianceDashboard() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__webPage',
+            attributes: {
+                url: '/compliance'
+            }
+        });
+    }
+    openFinacialRport() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__webPage',
+            attributes: {
+                url: '/finance'
+            }
+        });
+    }
     handleFinished(event) {
         this.isNewContractor = false;
-        console.log('Finished status:', event.detail);
     }
 
 

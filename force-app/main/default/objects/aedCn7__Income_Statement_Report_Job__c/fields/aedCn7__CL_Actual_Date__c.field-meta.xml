@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__CL_Actual_Date__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Actual Date</label>
     <required>false</required>
     <trackTrending>false</trackTrending>

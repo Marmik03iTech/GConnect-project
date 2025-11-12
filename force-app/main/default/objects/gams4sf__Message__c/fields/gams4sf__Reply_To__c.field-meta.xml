@@ -4,7 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
     <description>Which message this message is replying to.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Which message this message is replying to.</inlineHelpText>
     <label>Reply To</label>
     <referenceTo>gams4sf__Message__c</referenceTo>

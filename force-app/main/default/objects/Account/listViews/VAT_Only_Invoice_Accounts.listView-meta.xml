@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VAT_Only_Invoice_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.SITE</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>aedCn7__VAT_Effective_Date__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>aedCn7__VAT_Registered__c</field>
+        <operation>equals</operation>
+        <value>VAT Registered</value>
+    </filters>
+    <label>VAT Only Invoice Accounts</label>
+</ListView>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Admin_Analysis_Code_Configurator__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Admin-Analysis Code Configurator</label>
     <type>Checkbox</type>

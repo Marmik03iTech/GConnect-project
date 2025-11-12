@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Options are - Everything, Mine, MineAndMyGroups, Queue, Delegated, MyTerritory, MyTeamTerritory, Team --></help>
+    <label><!-- Filter Scope --></label>
+    <name>simpli_lv__Filter_Scope__c</name>
+    <picklistValues>
+        <masterLabel>AssignedToMe</masterLabel>
+        <translation><!-- AssignedToMe --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delegated</masterLabel>
+        <translation><!-- Delegated --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Everything</masterLabel>
+        <translation><!-- Everything --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mine</masterLabel>
+        <translation><!-- Mine --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MineAndMyGroups</masterLabel>
+        <translation><!-- MineAndMyGroups --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MyTeamTerritory</masterLabel>
+        <translation><!-- MyTeamTerritory --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MyTerritory</masterLabel>
+        <translation><!-- MyTerritory --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Queue</masterLabel>
+        <translation><!-- Queue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SalesTeam</masterLabel>
+        <translation><!-- SalesTeam --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Team</masterLabel>
+        <translation><!-- Team --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

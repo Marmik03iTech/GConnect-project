@@ -1,0 +1,199 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-incident-modal">
+        <div class="slds-modal__container" style="min-width:20rem; max-width:28rem">
+            <!--incidentViewRecord Modal Header -->
+            <header class="slds-modal__header dialogueHeader">
+                <div class="main-header">
+                    <h2 class="slds-text-heading_medium custom-header">INCIDENT REPORT</h2>
+                </div>
+                <div class="close-icon">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeIncidentModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </div>
+            </header>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                </lightning-spinner>
+            </template>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium inputbold">
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2 ">
+                        <p><strong>Incident Number:</strong></p>
+                        <p>{incidentData.Name}</p>
+                    </div>
+
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2 ">
+
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>End User:</strong></p>
+                            <p>{incidentData.End_User__r.Name}</p>
+                        </template>
+                        <template if:true={viewField}>
+                            <p><strong>End User:</strong></p>
+                            <p>{incidentData.End_User__r.Name}</p>
+                        </template>
+                        <template if:true={editField}>
+                            <lightning-combobox class="slds-m-bottom_medium" label="End User" name="endUser"
+                                value={incidentData.End_User__r.Id} onchange={handleInputChange}
+                                options={endUser_option} placeholder="Select" required="true"
+                                message-when-value-missing="Please select End User">
+                            </lightning-combobox>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2 ">
+
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Depot:</strong></p>
+                            <p>{incidentData.Depot__r.Name}</p>
+                        </template>
+                        <template if:true={viewField}>
+                            <p><strong>Depot:</strong></p>
+                            <p>{incidentData.Depot__r.Name}</p>
+                        </template>
+                        <template if:true={editField}>
+                            <lightning-combobox class="slds-m-bottom_medium depotIncident" label="Depot" name="depot"
+                                value={incidentData.Depot__r.Id} onchange={handleInputChange} options={depot_option}
+                                placeholder="Select" required="true" message-when-value-missing="Please select Depot">
+                            </lightning-combobox>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2">
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Type of Incident:</strong></p>
+                            <p>{incidentData.Type__c}</p>
+                        </template>
+                        <template if:true={viewField}>
+                            <p><strong>Type of Incident:</strong></p>
+                            <p>{incidentData.Type__c}</p>
+                        </template>
+                        <template if:true={editField}>
+                            <lightning-combobox class="slds-m-bottom_medium" label="Type of Incident" name="type"
+                                value={incidentData.Type__c} onchange={handleInputChange} options={type_option}
+                                placeholder="Select" required="true" message-when-value-missing="Please select Type">
+                            </lightning-combobox>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2">
+
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Date Of Incident:</strong></p>
+                            <p>{incidentData.DateofIncident} </p>
+                        </template>
+                        <template if:true={viewField}>
+                            <p><strong>Date Of Incident:</strong></p>
+                            <p>{incidentData.DateofIncident} </p>
+                        </template>
+                        <template if:true={editField}>
+                            <lightning-input class="slds-m-bottom_medium" type="datetime" label="Date of Incident"
+                                name="incidentDate" value={incidentData.Date_of_Incident__c}
+                                onchange={handleInputChange}
+                                message-when-value-missing="Please select the Date of Incident" required="true"
+                                data-id="dateOfIncident">
+                            </lightning-input>
+                        </template>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>Request Date:</strong></p>
+                        <p>{incidentData.RequestedDate}</p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>Status:</strong></p>
+                        <p>{incidentData.Status__c}</p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>Accept / Decline Date:</strong></p>
+                        <p>{incidentData.AcceptDeclineDate}</p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2">
+
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Comment:</strong></p>
+                            <p>{incidentData.Comment__c} </p>
+                        </template>
+                        <template if:true={editCommentAndEvidence}>
+                            <lightning-textarea class="slds-m-bottom_medium" label="Comment (Optional)" name="comment"
+                                value={incidentData.Comment__c} onchange={handleInputChange} rows="3" maxlength="500"
+                                data-id="comment" placeholder="Up to 500 character"></lightning-textarea>
+                        </template>
+                    </div>
+                </div>
+
+                <template if:true={editCommentAndEvidence}>
+                    <c-g-connect-evidence-upload section-name="Incident"
+                        existing-evidence={uploadedImages}></c-g-connect-evidence-upload>
+                    <!-- <template if:true={isFileModuleError}>
+                        <div style="color: red;">{fileModuleError}</div>
+                    </template> -->
+                </template>
+
+                <!--div class="preview_div">
+                    <div class="image_container_right">
+                        <div class="image_container_right_data" style="display: flex;flex-wrap: wrap;width: 100%;">
+                            <template for:each={evidenceList} for:item="evidence" for:index="index">
+                                <template if:false={evidence.isDelete}>
+                                    <div key={evidence.index} class="items">
+                                        <template if:true={evidence.isImage}>
+                                            <img src={evidence.fileLink} class="preview_image" alt="Evidence Image" />
+                                        </template>
+                                        <template if:false={evidence.isImage}>
+                                            <img src={pdfIcon} class="preview_image" alt="Evidence Image" />
+                                        </template>
+                                        <template if:true={editCommentAndEvidence}>
+                                            <lightning-icon icon-name="action:close" class="close_icon" size="xx-small"
+                                                onclick={handleRemoveFile} data-index={index} alternative-text="Delete"
+                                                title="Delete"></lightning-icon>
+                                        </template>
+
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="preview_div">
+                    <c-g-connect-preview-gallery evidence-list={evidenceList}  ondeletefile={handleDeleteFile} is-edit ={editCommentAndEvidence}></c-g-connect-preview-gallery>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer centered-footer dialogueFooter">
+                <!--<button class="slds-button slds-button_neutral cancel-button" onclick={closeIncidentModal}>Cancel</button>
+                 <template if:true={viewModeEnabled}>
+                    <button class="slds-button slds-button_brand submit-button" onclick={handleEditIncident}>Edit Incident</button>
+                </template> -->
+                <template if:true={editModeEnabled}>
+                    <button class="slds-button slds-button_brand submit-button"
+                        onclick={handleSaveIncident}>Save</button>
+                </template>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>

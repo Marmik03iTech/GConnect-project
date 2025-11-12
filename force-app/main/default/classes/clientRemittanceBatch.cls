@@ -23,7 +23,7 @@ global with sharing class clientRemittanceBatch implements Database.Batchable<sO
     }
    
     global Database.QueryLocator start(Database.BatchableContext BC) {
-      String query = 'Select id,Name,Net_Remittance_Amount__c,Depot_Code__c,Time_Period__c,Main_Contractor__c,Client_Account__c from Pay_Sheet__c Where ID IN:paysheetList ';   
+      String query = 'Select id,Name,End_User__c,Total_Income_VAT__c,Total_Gross_Amount__c,Net_Remittance_Amount_2__c,Generate_Product__r.Is_Accountancy__c,From_Date__c,To_Date__c, Total_Income__c, Total_Deductions__c, Generate_Product_Gross_Amount__c, Net_Remittance_Amount__c,Depot_Code__c,Time_Period__c,Main_Contractor__c,Client_Account__c from Pay_Sheet__c Where ID IN:paysheetList ';   
       return Database.getQueryLocator(query);  
     }
    

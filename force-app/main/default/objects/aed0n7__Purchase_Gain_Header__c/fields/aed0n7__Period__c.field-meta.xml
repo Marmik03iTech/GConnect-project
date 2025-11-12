@@ -3,7 +3,6 @@
     <fullName>aed0n7__Period__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Period</label>
     <referenceTo>aed0n7__Period__c</referenceTo>
     <relationshipLabel>Purchase Gain Headers</relationshipLabel>

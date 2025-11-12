@@ -1,7 +1,7 @@
 trigger AccountTrigger on Account (before insert,after insert,before update, after update) 
 {
 
-    if(trigger.isInsert)
+   /* if(trigger.isInsert)
     {
         if(trigger.isAfter)
         {
@@ -13,8 +13,8 @@ trigger AccountTrigger on Account (before insert,after insert,before update, aft
         
         if(trigger.isAfter)
         {
-         	AccountTriggerHandler.afterUpdate(trigger.new,Trigger.oldMap);    
+            AccountTriggerHandler.afterUpdate(trigger.new,Trigger.oldMap);    
         }
-    }
+    }*/
     
 }

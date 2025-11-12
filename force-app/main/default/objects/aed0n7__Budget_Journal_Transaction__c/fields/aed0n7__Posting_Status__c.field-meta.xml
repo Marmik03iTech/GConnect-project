@@ -3,7 +3,6 @@
     <fullName>aed0n7__Posting_Status__c</fullName>
     <defaultValue>&quot;Draft&quot;</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Posting Status</label>
     <required>false</required>
     <trackTrending>false</trackTrending>

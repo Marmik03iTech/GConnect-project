@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ledger Entry</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Ledger Entries</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Credit cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Credit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Credit cannot be edited --></errorMessage>
+        <name>aed0n7__Credit_non_editable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Debit cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Debit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Debit cannot be edited --></errorMessage>
+        <name>aed0n7__Debit_non_editable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Product Quantity cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Product_Quantity</name>
+    </validationRules>
+</CustomObjectTranslation>

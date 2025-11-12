@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Category --></help>
+    <label><!-- Category --></label>
+    <name>aed0n7__Category__c</name>
+    <picklistValues>
+        <masterLabel>Exempt</masterLabel>
+        <translation><!-- Exempt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Exempt Rate</masterLabel>
+        <translation><!-- Exempt Rate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lower Rate</masterLabel>
+        <translation><!-- Lower Rate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outside Scope</masterLabel>
+        <translation><!-- Outside Scope --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Standard Rate</masterLabel>
+        <translation><!-- Standard Rate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Zero Rate</masterLabel>
+        <translation><!-- Zero Rate --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Financial_Reports_Accounts_Receivable__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Financial Reports-Accounts Receivable</label>
     <type>Checkbox</type>

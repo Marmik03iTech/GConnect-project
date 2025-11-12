@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__Highlight_Cell_Only__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Indicates whether the entire row or just the cell should be highlighted. Defaults to row.</description>
+    <inlineHelpText>Indicates whether the entire row or just the cell should be highlighted. Defaults to row.</inlineHelpText>
+    <label>Highlight Cell Only</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

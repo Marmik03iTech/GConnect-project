@@ -1,0 +1,244 @@
+<template>
+    <div class="overrideStyle"></div>
+    <template if:true={isDeductionInputModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal file-upload-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">Create a Deduction</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={handleCloseModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+                <!-- Spinner for loading -->
+                <template if:true={isLoading}>
+                    <lightning-spinner style="background: transparent;" alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                    </lightning-spinner>
+                </template>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium inputbold">
+                    <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col">
+                            <lightning-input class="slds-m-bottom_medium" label="Driver" name="driverName"
+                                value={driverName} disabled="true" data-id="driverName">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input class="slds-m-bottom_medium" label="Main Contractor" name="mainContractor"
+                                value={mainContractorName} disabled="true" data-id="mainContractor">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col">
+                            <template if:true={withIncident}>
+                                <div class="slds-m-bottom_medium">
+                                    <strong>End User :</strong>
+                                    <p>{linkedIncident.EndUserName}</p>
+                                </div>
+                            </template>
+                            <template if:false={withIncident}>
+                                <lightning-combobox class="slds-m-bottom_medium" label="End User" name="endUser"
+                                    value={deductionDetails.endUser} onchange={handleInputChange}
+                                    options={endUser_options} placeholder="Select" required="true"
+                                    message-when-value-missing="Please select End User">
+                                </lightning-combobox>
+                            </template>
+                        </div>
+                        <div class="slds-col">
+                            <template if:true={withIncident}>
+                                <div class="slds-m-bottom_medium">
+                                    <strong>Depot :</strong>
+                                    <p>{linkedIncident.DepotName}</p>
+                                </div>
+                            </template>
+                            <template if:false={withIncident}>
+                                <lightning-combobox class="slds-m-bottom_medium" label="Depot" name="depot"
+                                    value={deductionDetails.depot} onchange={handleInputChange} options={depot_options}
+                                    placeholder="Select" required="true"
+                                    message-when-value-missing="Please select Depot">
+                                </lightning-combobox>
+                            </template>
+                        </div>
+                        <div class="slds-col">
+                            <template if:true={withIncident}>
+                                <div class="slds-m-bottom_medium">
+                                    <strong>Type of Deduction :</strong>
+                                    <p>{linkedIncident.IncidentType}</p>
+                                </div>
+                            </template>
+                            <template if:false={withIncident}>
+                                <lightning-combobox class="slds-m-bottom_medium" label="Type of Deduction"
+                                    name="dedType" value={deductionDetails.dedType} onchange={handleInputChange}
+                                    options={dedType_options} placeholder="Select" required="true"
+                                    message-when-value-missing="Please select Type of Deduction">
+                                </lightning-combobox>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-m-bottom_medium">
+                            <template if:true={withIncident}>
+                                <div>
+                                    <strong>Link to Incident :</strong>
+                                    <p>{linkedIncident.Name}</p>
+                                </div>
+                            </template>
+                            <template if:false={withIncident}>
+                                <lightning-combobox label="Link to Incident (if required)"
+                                    name="incidentId" value={deductionDetails.incidentId} onchange={handleInputChange}
+                                    options={incident_options} placeholder="Select">
+                                </lightning-combobox>
+                            </template>
+                            <template if:true={showIncidentWarnMsg}>
+                                <div style="color: #FE9339; font-size: small">This incident is already linked to a deduction. Proceed cautiously.</div>
+                            </template>
+                        </div>
+                        <!-- <div class="slds-col">
+                            <lightning-input class="slds-m-bottom_medium" type="datetime" label="Date of Deduction"
+                                name="dateOfDeduction" value={deductionDetails.dateOfDeduction}
+                                onchange={handleInputChange}
+                                message-when-value-missing="Please select the Date of Deduction" required="true"
+                                data-id="dateOfDeduction">
+                            </lightning-input>
+                        </div> -->
+                        <div class="slds-col">
+                            <lightning-textarea class="slds-m-bottom_medium" label="Notes" name="notes"
+                                value={deductionDetails.notes} onchange={handleInputChange} rows="3" data-id="notes">
+                            </lightning-textarea>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input class="slds-m-bottom_medium" type="number" label="Net Amount"
+                                name="deductionAmount" value={deductionDetails.deductionAmount}
+                                onchange={handleInputChange} step="0.01" placeholder="0.00" required="true"
+                                formatter="currency" message-when-value-missing="Please enter the amount">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                            <div class="slds-col slds-size_5-of-12">
+                                <lightning-input class="slds-m-bottom_medium" type="checkbox" label="Is VAT Applicable?"
+                                    name="isVatApplicable" checked={deductionDetails.isVatApplicable}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_7-of-12">
+                                <lightning-input class="slds-m-bottom_medium" type="number" label="VAT on Net"
+                                    name="vatAmount" value={deductionDetails.vatAmount} onchange={handleInputChange}
+                                    step="0.01" min="0" max="100" placeholder="0" suffix="%" disabled>
+                                </lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input class="slds-m-bottom_medium" type="number" label="Total Deduction Amount"
+                                name="totalDeduction" value={deductionDetails.totalDeduction}
+                                onchange={handleInputChange} step="0.01" placeholder="0.00" formatter="currency"
+                                disabled>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                            <div class="slds-col slds-size_6-of-12">
+                                <lightning-input class="slds-m-bottom_medium" type="number"
+                                    label="% of Net Pay to recover" name="repayPercentage"
+                                    value={deductionDetails.repayPercentage} onchange={handleInputChange} step="0.01"
+                                    min="0" max="100" placeholder="0" suffix="%" disabled>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12">
+                                <lightning-input class="slds-m-bottom_medium" type="number"
+                                    label="£ Cap (Minimum Collected)" name="minAmtToRecover"
+                                    value={deductionDetails.minAmtToRecover} onchange={handleInputChange} step="0.01"
+                                    placeholder="0.00" formatter="currency" disabled>
+                                </lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <c-g-connect-evidence-upload section-name="Deduction" existing-evidence={uploadedImages}>
+                            </c-g-connect-evidence-upload>
+                        </div>
+                        <div class="slds-col">
+                            <div class="slds-grid slds-grid_vertical">
+                                <div class="slds-col" style="display: flex;justify-content: space-between;">
+                                    <div class="toggleLabel">Deduct all Outstanding</div>
+                                    <div class="toggleButton">
+                                        <lightning-input type="toggle" class="toggleButton" name="deductAllOutstanding"
+                                            onchange={handleInputChange}
+                                            checked={deductionDetails.deductAllOutstanding}>
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col toggleSubLabel">
+                                    *This will deduct the maximum amount from all future payments to the driver - this
+                                    should be used when the driver is receiving their final payments
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <div class="slds-grid slds-grid_vertical">
+                                <div class="slds-col" style="display: flex;justify-content: space-between;">
+                                    <div class="toggleLabel">Pause</div>
+                                    <div class="toggleButton">
+                                        <lightning-input type="toggle" class="toggleButton" name="isPaused"
+                                            onchange={handleInputChange} checked={deductionDetails.isPaused}
+                                            disabled={deductionDetails.isPausedDisable}>
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col toggleSubLabel">
+                                    *This will pause deduction repayments from being completed - to unpause, you must
+                                    uncheck this option at the desired date.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-vertical_x-small"
+                            style="display: flex;justify-content: center;">
+                            <button class="slds-button  cancel-button" data-btn-type="WithDeduction"
+                                onclick={handleCloseModal} disabled={isFooterDisable}>Cancel</button>
+                            <button class="slds-button slds-button_brand continue-button" data-btn-type="WoDeduction"
+                                onclick={handleSaveDeduction} disabled={isFooterDisable}>Submit</button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </template>
+    <template if:true={isSuccessModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal success-modal">
+            <div class="slds-modal__container" style="width: 500px; height: 500px;">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={handleCloseModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-text-align_center"
+                    style="padding-top: 77px; width: 500px; height: 394px;">
+                    <img src={successArrow} alt="Success" class="success-icon" />
+                    <h2 class="slds-text-heading_medium custom-header" >SUCCESS</h2>
+                    <template if:true={withIncident}>
+                        <p style="font-weight: 500; font-size: 18px; padding: 10px;">The Incident <strong
+                                style="color:var(--color-secondary)">{linkedIncident.Name}</strong> has been logged with the Deduction
+                            <strong style="color:var(--color-secondary)"> {insertedDedName}</strong>. </p>
+                    </template>
+                    <template if:false={withIncident}>
+                        <p style="font-weight: 500; font-size: 18px; padding: 10px;color:var(--color-primary)">The Deduction <strong
+                                style="color:var(--color-secondary)">{insertedDedName}</strong> has been logged. </p>
+                    </template>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+
+                </footer>
+            </div>
+        </section>
+    </template>
+
+    <div class="slds-backdrop slds-backdrop_open" lwc-6s4a14fm8fm=""></div>
+</template>

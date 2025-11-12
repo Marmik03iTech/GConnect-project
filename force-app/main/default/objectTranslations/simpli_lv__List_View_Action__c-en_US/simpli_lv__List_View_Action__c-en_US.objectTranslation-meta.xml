@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <recordTypes>
+        <description><!-- Indicates the action is for SFDC core list views --></description>
+        <label><!-- Core --></label>
+        <name>simpli_lv__Core</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Indicates the action is for custom list views --></description>
+        <label><!-- Custom --></label>
+        <name>simpli_lv__Custom</name>
+    </recordTypes>
+</CustomObjectTranslation>

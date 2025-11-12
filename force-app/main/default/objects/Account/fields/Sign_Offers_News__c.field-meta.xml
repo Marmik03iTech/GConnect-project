@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Sign_Offers_News__c</fullName>
     <defaultValue>false</defaultValue>
-    <externalId>false</externalId>
     <label>Sign me up to receive offers and news</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

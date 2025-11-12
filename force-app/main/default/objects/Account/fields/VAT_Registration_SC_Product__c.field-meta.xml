@@ -2,13 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>VAT_Registration_SC_Product__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <externalId>false</externalId>
     <label>VAT Registration SC Product</label>
     <referenceTo>Connect_Product__c</referenceTo>
     <relationshipLabel>Accounts (VAT Registration SC Product)</relationshipLabel>
     <relationshipName>Accounts1</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>true</trackHistory>
+    <trackHistory>false</trackHistory>
     <type>Lookup</type>
 </CustomField>

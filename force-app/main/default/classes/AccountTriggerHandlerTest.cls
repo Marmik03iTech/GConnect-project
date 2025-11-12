@@ -7,7 +7,9 @@ private class AccountTriggerHandlerTest {
         List<RecordType> rt1 = [SELECT Id, Name, DeveloperName, IsActive,NamespacePrefix  FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Client' AND IsActive = TRUE AND NamespacePrefix = 'aedCn7' LIMIT 1];
         Account testAccount = new Account(
             Name = 'Test Account',
-            RecordTypeId = rt1[0].Id
+            RecordTypeId = rt1[0].Id,Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456'
         );
         
         
@@ -31,7 +33,9 @@ private class AccountTriggerHandlerTest {
             Name = 'Test Account',
             RecordTypeId = rt1[0].Id,
             Email__c = 'test12@gmail.com',
-            EncryptedKey__c = 'oldEncryptedKey'
+            EncryptedKey__c = 'oldEncryptedKey',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456'
         );
         insert testAccount;
         
@@ -73,7 +77,9 @@ private class AccountTriggerHandlerTest {
         EmailTemplate et = [SELECT Id FROM EmailTemplate WHERE Name = 'Sub Contractor Email' LIMIT 1];
         List<Account> testAccounts = new List<Account>();
         for(Integer i = 0; i < 10; i++) {
-            Account acc = new Account(Name = 'Test Account ' + i, RecordTypeId = rt1[0].Id, Email__c = 'test' + i + '@example.com', SubContractor_URL__c = 'http://example.com');
+            Account acc = new Account(Name = 'Test Account ' + i, RecordTypeId = rt1[0].Id, Email__c = 'test' + i + '@example.com', SubContractor_URL__c = 'http://example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
             testAccounts.add(acc);
         }
         insert testAccounts;

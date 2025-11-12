@@ -1,4 +1,4 @@
-<apex:page recordSetVar="rec" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="FinalRevisedSummaryController">
+<apex:page recordSetVar="rec" standardController="Pay_Sheet__c" extensions="FinalRevisedSummaryController">
     <style>
         body {
         display: flex;
@@ -107,9 +107,8 @@
             "type": "success"
         });
         
-        // Redirect after 1 second
         setTimeout(function() {
-            window.location.href = '/lightning/o/aedCn7__Client_Sales_Invoice_Header__c/home';
+            window.location.href = '/lightning/o/Pay_Sheet__c/home';
         }, 1000);
     }
     </script>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Reconciliation__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Bank Reconciliation</label>
     <referenceTo>aed0n7__Bank_Reconciliation__c</referenceTo>
     <relationshipLabel>Bank Reconciliation History</relationshipLabel>

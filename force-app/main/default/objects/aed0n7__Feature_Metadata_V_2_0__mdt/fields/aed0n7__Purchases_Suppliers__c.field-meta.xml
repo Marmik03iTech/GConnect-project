@@ -3,7 +3,6 @@
     <fullName>aed0n7__Purchases_Suppliers__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Purchases-Suppliers</label>
     <type>Checkbox</type>

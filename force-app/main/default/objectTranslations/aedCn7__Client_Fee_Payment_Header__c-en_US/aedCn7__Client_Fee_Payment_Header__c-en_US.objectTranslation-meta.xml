@@ -5,6 +5,14 @@
         <name>aedCn7__Payment_Dt_greater_equal_to_Invoice_Dt</name>
     </validationRules>
     <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Unpost --></label>
+        <name>aedCn7__Bulk_Unpost</name>
+    </webLinks>
+    <webLinks>
         <label><!-- Unpost --></label>
         <name>aedCn7__Unpost</name>
     </webLinks>

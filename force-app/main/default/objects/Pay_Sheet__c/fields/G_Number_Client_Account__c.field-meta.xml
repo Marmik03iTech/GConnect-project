@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>G_Number_Client_Account__c</fullName>
     <externalId>false</externalId>
-    <formula>G_Number__c  + Client_Account__r.Name</formula>
+    <formula>G_Number__c  + &quot; &quot; + Client_Account__r.Name</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>G-Number + Client Account</label>
     <required>false</required>

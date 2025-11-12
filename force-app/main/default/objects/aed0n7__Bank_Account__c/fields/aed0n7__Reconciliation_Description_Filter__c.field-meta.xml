@@ -3,7 +3,6 @@
     <fullName>aed0n7__Reconciliation_Description_Filter__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Reconciliation Description Filter</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

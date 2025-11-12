@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Created_Channel__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Created Channel</label>
     <required>false</required>
     <trackTrending>false</trackTrending>

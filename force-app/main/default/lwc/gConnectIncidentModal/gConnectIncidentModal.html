@@ -1,0 +1,220 @@
+<template>
+
+    <template if:true={isIncidentInputDetailsModal}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal file-upload-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">Create an Incident</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+                <!-- Spinner for loading -->
+                <template if:true={isLoading}>
+                    <lightning-spinner style="background: transparent;" alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                    </lightning-spinner>
+                </template>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium  inputbold">
+
+                    <lightning-input class="slds-m-bottom_medium" label="Driver" name="driverName" value={driverName}
+                        disabled="true" data-id="driverName"></lightning-input>
+
+                    <lightning-input class="slds-m-bottom_medium" label="Main Contractor" name="mainContractor"
+                        value={mainContractor} disabled="true" data-id="mainContractor"></lightning-input>
+
+
+                    <lightning-combobox class="slds-m-bottom_medium" label="End User" name="endUser"
+                        value={incidentDetails.endUser} onchange={handleInputChange} options={endUser_option}
+                        placeholder="Select" required="true"
+                        message-when-value-missing="Please select End User"></lightning-combobox>
+
+                    <lightning-combobox class="slds-m-bottom_medium" label="Depot" name="depot"
+                        value={incidentDetails.depot} onchange={handleInputChange} options={depot_option}
+                        placeholder="Select" required="true"
+                        message-when-value-missing="Please select Depot"></lightning-combobox>
+
+                    <lightning-combobox class="slds-m-bottom_medium" label="Type of Incident" name="type"
+                        value={incidentDetails.type} onchange={handleInputChange} options={type_option}
+                        placeholder="Select" required="true"
+                        message-when-value-missing="Please select Type"></lightning-combobox>
+
+                    <lightning-input class="slds-m-bottom_medium" type="date" label="Date of Incident"
+                        name="dateOfIncident" value={incidentDetails.dateOfIncident} onchange={handleInputChange}
+                        message-when-value-missing="Please select the Date of Incident" required="true"
+                        data-id="dateOfIncident"></lightning-input>
+
+                    <!-- <lightning-input class="slds-m-bottom_medium" label="Title" placeholder="e.g N/S damage to door"
+                        name="title" value={incidentDetails.title} onchange={handleInputChange}
+                        message-when-value-missing="Please enter the Title" required="true"
+                        data-id="title"></lightning-input> -->
+
+                    <lightning-textarea class="slds-m-bottom_medium" label="Comment (Optional)" name="comment"
+                        value={incidentDetails.comment} onchange={handleInputChange} rows="3" maxlength="500"
+                        data-id="comment" placeholder="Up to 500 character"></lightning-textarea>
+
+                    <c-g-connect-evidence-upload section-name="Incident"
+                        existing-evidence={uploadedImages}></c-g-connect-evidence-upload>
+                    <!-- <template if:true={isFileModuleError}>
+                        <div style="color: red;">{fileModuleError}</div>
+                    </template> -->
+                </div>
+
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="custom-button-group file-upload-footer">
+                        <!-- <button class="slds-button slds-button_brand continue-button"
+                            onclick={handleContinueClick}>Continue</button> -->
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-vertical_x-small"
+                                style="display: flex;">
+                                <button class="slds-button slds-button_brand continue-button"
+                                    data-btn-type="WoDeduction" onclick={handleSubmit} disabled={isFooterDisable}>Submit
+                                    without Deduction</button>
+                                <template if:false={isDeductionDisabled}>
+                                    <button class="slds-button slds-button_brand continue-buttons"
+                                    data-btn-type="WithDeduction" onclick={handleSubmit}>Submit and Create
+                                    Deduction</button>
+                                </template>
+                                <template if:true={isDeductionDisabled}>
+                                    <button class="slds-button slds-button_brand continue-button" style="background-color: gray;"
+                                    data-btn-type="WithDeduction"  disabled>Submit and Create
+                                    Deduction</button>
+                                </template>
+                                
+                            </div>
+                            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-vertical_x-small"
+                                style="display: flex; justify-content: center;">
+                                <button class="slds-button slds-button_brand continue-button"
+                                    data-btn-type="WithDeduction" style="padding: 10px 50px;" onclick={closeModal}
+                                    disabled={isFooterDisable}>Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isConfirmationModalOpen}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal file-upload-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">CONFIRMATION DETAILS</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Title:</strong></p>
+                            <p>{incidentDetails.title}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Date Of Incident:</strong></p>
+                            <p>{incidentDetails.dateOfIncident}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Type:</strong></p>
+                            <p>{incidentDetails.type}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Comment:</strong></p>
+                            <p>{incidentDetails.comment}</p>
+                        </div>
+                    </div>
+
+                    <div class="preview_div">
+                        <div class="image_container_right">
+                            <div class="image_container_right_data" style="display: flex;flex-wrap: wrap;width: 100%;">
+                                <template for:each={uploadedImages} for:item="file">
+                                    <div key={file.id} class="items">
+                                        <template if:true={file.isImage}>
+                                            <img src={file.preview} class="preview_image" />
+                                        </template>
+                                        <template if:false={file.isImage}>
+                                            <!-- <p style="text-overflow: ellipsis; overflow: hidden;">{file.name}</p> -->
+                                            <img src={pdfIcon} class="preview_image" />
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="custom-button-group file-upload-footer">
+                        <button class="slds-button slds-button_neutral" onclick={goBackbtn}>Go Back</button>
+                        <button class="slds-button slds-button_brand continue-button"
+                            onclick={handleSubmit}>Submit</button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isSuccessOpenModal}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal success-modal">
+            <div class="slds-modal__container" style="width: 500px; height: 500px;">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeSuccessModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-text-align_center"
+                    style="padding-top: 77px; width: 500px; height: 394px;">
+                    <img src={successArrow} alt="Success" class="success-icon" />
+                    <h2 class="slds-text-heading_medium custom-header" >SUCCESS</h2>
+                    <p style="font-weight: 500; font-size: 18px; padding: 10px;color:var(--color-primary)">The incident <strong
+                            style="color:var(--color-secondary)">{incidentname}</strong> has been logged. Please add a deduction to
+                        notify the subcontractor.</p>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isCreateDeduction}>
+        <c-g-connect-driver-deduction-create record-id={recordId} contact-id={contactId} with-incident={withDeduction}
+            oncallclosemethod={handleCloseNewDeduction} linked-incident={incidentObject}>
+        </c-g-connect-driver-deduction-create>
+
+    </template>
+
+
+</template>

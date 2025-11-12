@@ -3,7 +3,6 @@
     <fullName>aed0n7__Paid_To__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Paid To</label>
     <referenceTo>aed0n7__Bank_Account__c</referenceTo>
     <relationshipLabel>Sales Payment Schedules (Paid To)</relationshipLabel>

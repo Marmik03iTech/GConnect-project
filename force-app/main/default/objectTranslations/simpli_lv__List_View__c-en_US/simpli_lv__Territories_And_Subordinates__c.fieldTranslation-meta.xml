@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A list of territories with sharing access. All territories below each of these territories in the territory hierarchy also have sharing access. --></help>
+    <label><!-- Territories And Subordinates --></label>
+    <name>simpli_lv__Territories_And_Subordinates__c</name>
+</CustomFieldTranslation>

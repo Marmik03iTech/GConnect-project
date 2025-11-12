@@ -3,7 +3,6 @@
     <fullName>gams4sf__Direction__c</fullName>
     <deprecated>false</deprecated>
     <description>The direction of the message, whether it is an outbound message being sent or an inbound message being received.</description>
-    <externalId>false</externalId>
     <label>Direction</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

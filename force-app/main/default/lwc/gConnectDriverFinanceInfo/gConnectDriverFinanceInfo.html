@@ -1,0 +1,67 @@
+<template>
+    <!-- <div class="info-container">
+        <div class="info-card">
+            <div class="info-title">Total Payments</div>
+            <div class="info-value">£0.00</div>
+            <div class="info-subtext">£0 In VAT</div>
+        </div>
+        <div class="info-card">
+            <div class="info-title">Routes Fulfilled</div>
+            <div class="info-value">00</div>
+            <div class="info-subtext">Routes</div>
+        </div>
+        <div class="info-card">
+            <div class="info-title">Length Of Engagement</div>
+            <div class="info-value">00</div>
+            <div class="info-subtext">Weeks</div>
+        </div>
+    </div> -->
+
+    <div class="details-container">
+        <!-- Payment Details -->
+        <div class="card">
+          <div class="card-title">Payment Details</div>
+          <div class="card-row">
+            <div class="label">Name Of Account Holder</div>
+            <div class="value">{paymentDetails.accountHolderName}</div>
+          </div>
+          <div class="card-row">
+            <div class="label">Sort Code</div>
+            <div class="value">{paymentDetails.sortCode}</div>
+          </div>
+          <div class="card-row">
+            <div class="label">Account Number</div>
+            <div class="value">{paymentDetails.accountNumber}</div>
+          </div>
+        </div>
+    
+        <!-- Tax Details -->
+        <div class="card">
+          <div class="card-title">Tax Details</div>
+          <div style="display: flex;">
+              <div class="card-row">
+                <div class="label">VAT Status</div>
+                <div class="value">{taxDetails.vatStatus}</div>
+              </div>
+              <div class="card-row" style="margin-left: 180px;">
+                <div class="label">UTR Status</div>
+                <div class="value">{taxDetails.utrStatus}</div>
+              </div>
+          </div>
+          <div style="display: flex;">
+              <div class="card-row">
+                <div class="label">VAT Number</div>
+                <div class="value">{taxDetails.vatNumber}</div>
+              </div>
+              <div class="card-row" style="margin-left: 167px;">
+                <div class="label">UTR Number</div>
+                <div class="value">{taxDetails.utaNumber}</div>
+              </div>
+          </div>
+          <div class="card-row">
+            <div class="label">VAT Effective Date</div>
+            <div class="value">{taxDetails.vatEffectiveDate}</div>
+          </div>
+        </div>
+      </div>
+</template>

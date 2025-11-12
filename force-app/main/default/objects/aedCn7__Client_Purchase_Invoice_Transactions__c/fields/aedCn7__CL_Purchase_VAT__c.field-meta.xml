@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_Purchase_VAT__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Tax Code</label>
     <referenceTo>aed0n7__VAT__c</referenceTo>
     <relationshipLabel>Client Purchase Invoice Transactions</relationshipLabel>

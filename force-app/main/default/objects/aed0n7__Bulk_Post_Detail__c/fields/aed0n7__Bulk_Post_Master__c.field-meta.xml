@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Bulk_Post_Master__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Bulk Post Master</label>
     <referenceTo>aed0n7__Bulk_Post_Master__c</referenceTo>
     <relationshipLabel>Bulk Post Details</relationshipLabel>

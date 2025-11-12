@@ -3,7 +3,6 @@
     <fullName>gams4sf__Status__c</fullName>
     <deprecated>false</deprecated>
     <description>The status of the message</description>
-    <externalId>false</externalId>
     <label>Status</label>
     <required>false</required>
     <trackHistory>true</trackHistory>

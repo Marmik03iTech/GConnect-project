@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_Analysis_4__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Analysis 4</label>
     <referenceTo>aed0n7__Analysis_4__c</referenceTo>
     <relationshipLabel>Client Fee Invoice Transactions</relationshipLabel>

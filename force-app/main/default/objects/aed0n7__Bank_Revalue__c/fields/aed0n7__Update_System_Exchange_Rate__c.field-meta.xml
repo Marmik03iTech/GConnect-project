@@ -3,7 +3,6 @@
     <fullName>aed0n7__Update_System_Exchange_Rate__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Update System Exchange Rate</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

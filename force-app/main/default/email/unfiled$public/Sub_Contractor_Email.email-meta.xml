@@ -4,7 +4,7 @@
     <encodingKey>UTF-8</encodingKey>
     <name>Sub Contractor Email</name>
     <style>none</style>
-    <subject>Action Required: Please Complete Your Onboarding with {!Account.Main_Contractor_Name__c}</subject>
+    <subject>Action Required: Please Complete Your Onboarding with {!Application__c.Main_Contractor_Name__c}</subject>
     <textOnly>Document
 
 Dear {!Account.First_Name__c}

@@ -3,7 +3,6 @@
     <fullName>aedCn7__Senior_On_Site_Manager__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Senior On-Site Manager</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Analysis1 (Senior On-Site Manager)</relationshipLabel>

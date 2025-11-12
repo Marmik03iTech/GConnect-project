@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YotiIDV__Synced_File_Name__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Stores the synced file name to prevent reprocessing in case not all files are successfully synced.</description>
+    <label>Synced File Name</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

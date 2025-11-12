@@ -3,7 +3,6 @@
     <fullName>aed0n7__Last_Modified_By__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Last Modified By</label>
     <referenceTo>User</referenceTo>
     <relationshipName>Scheduled_Purchases_Payment_Headers1</relationshipName>

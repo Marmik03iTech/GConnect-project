@@ -3,7 +3,6 @@
     <fullName>aedCn7__VAT_Quarter__c</fullName>
     <deprecated>false</deprecated>
     <description>VAT Filing Quarter</description>
-    <externalId>false</externalId>
     <inlineHelpText>VAT Filing Quarter</inlineHelpText>
     <label>VAT Quarter</label>
     <required>false</required>

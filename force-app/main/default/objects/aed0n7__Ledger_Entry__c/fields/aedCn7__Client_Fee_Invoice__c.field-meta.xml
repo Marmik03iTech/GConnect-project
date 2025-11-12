@@ -3,7 +3,6 @@
     <fullName>aedCn7__Client_Fee_Invoice__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Fee Invoice</label>
     <referenceTo>aedCn7__Client_Fee_Invoice_Header__c</referenceTo>
     <relationshipLabel>Ledger Entries</relationshipLabel>

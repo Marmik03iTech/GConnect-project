@@ -9,13 +9,19 @@ private class FinalRevisedSummaryPDFControllerTest {
         RecordType recTypeClient = [SELECT Id FROM RecordType WHERE NamespacePrefix = 'aedCn7' AND Name = 'Client' LIMIT 1];
         
         // Create Accounts
-        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsEndUser;
         
-        Account accountsMC = new Account(Name = 'Main Contractor rec type', RecordTypeId = Schema.sObjectType.Account.getRecordTypeInfosByName().get('Aedon Customer Or Supplier').getRecordTypeId(), aed0n7__Email__c = 'main1@example.com');
+        Account accountsMC = new Account(Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456',Name = 'Main Contractor rec type', RecordTypeId = Schema.sObjectType.Account.getRecordTypeInfosByName().get('Aedon Customer Or Supplier').getRecordTypeId(), aed0n7__Email__c = 'main1@example.com');
         insert accountsMC;
         
-        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsClient;
         
         // Create Tax Legislation

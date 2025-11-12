@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Ledger_Balance__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <formula>aed0n7__Debit__c  -  aed0n7__Credit__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Ledger Balance</label>

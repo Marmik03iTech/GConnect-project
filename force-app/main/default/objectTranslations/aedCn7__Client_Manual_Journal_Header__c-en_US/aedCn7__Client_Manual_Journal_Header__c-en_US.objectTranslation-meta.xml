@@ -9,6 +9,10 @@
         <name>Bulk_Unpost</name>
     </webLinks>
     <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
         <label><!-- Bulk_Post --></label>
         <name>aedCn7__Bulk_Post</name>
     </webLinks>

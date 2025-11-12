@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Purchase_Refund_Header__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Purchase Refund Header</label>
     <referenceTo>aed0n7__Purchase_Refund_Header__c</referenceTo>
     <relationshipLabel>Purchase Refund Transactions</relationshipLabel>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Purchases_Scheduled_Purchase_Invoices__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Purchases-Scheduled Purchase Invoices</label>
     <type>Checkbox</type>

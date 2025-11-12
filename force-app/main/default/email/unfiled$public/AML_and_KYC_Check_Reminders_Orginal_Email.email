@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML and KYC Check Reminders Orginal Email Template</title>
+</head>
+  <body style="font-family: Arial, sans-serif;">
+    <p>Dear {!Account.First_Name__c},</p>
+
+    <p>
+      Welcome to <strong>Generate Connect</strong>! We're thrilled to have you onboard.
+    </p>
+
+    <p>
+      To ensure compliance and activate your account, we need you to complete a
+      quick verification process through our trusted partner, <strong>Yoti</strong>. This
+      involves AML (Anti-Money Laundering) and KYC (Know Your Customer) checks,
+      which include verifying your identity and address.
+    </p>
+
+    <p>You will need one of the following documents for identity verification:</p>
+
+    <ul style="list-style-type: none;">
+      <li>- Passport</li>
+      <li>- Driving Licence</li>
+      <li>- National ID</li>
+    </ul>
+
+    <p>For address verification, please have one of the following ready:</p>
+
+    <ul style="list-style-type: none;">
+      <li>- Council Tax Bill</li>
+      <li>- Utility Bill</li>
+      <li>- Phone Bill</li>
+      <li>- Bank Statement</li>
+    </ul>
+
+    <p>
+      To complete the process, click the link below:
+    </p>
+    
+    <p>
+     <a href="{!yoti_Session_Url}"> {!yoti_Session_Url} </a>
+    </p>
+
+    <p>
+      The process is secure and should only take a few minutes. Once everything
+      is verified, we’ll confirm that your registration is complete.
+    </p>
+
+    <p>
+      If you have any questions or need assistance, don’t hesitate to reach out at
+     support@generateconnect.co.uk — we’re happy to help.
+    </p>
+
+    <p>
+      Thank you for choosing <strong>Generate Connect</strong>, and we look forward to working with you.
+    </p>
+    <div style="margin-top: 30px;margin-bottom: 20px;"></div>
+    <p>Best regards,</p>
+    <p>The Generate Connect Team</p>
+    <p>Generate Connect  </p>
+    <p>support@generateconnect.co.uk</p>
+    <div style="margin-top: 20px;margin-bottom: 20px;"></div>
+    
+    <div style="text-align: center;">
+    <img  alt="Connect Logo" src="https://generateconnect--rebranding.sandbox.my.salesforce.com/sfc/dist/version/download/?oid=00DQ1000006hVmf&ids=068Q1000007cIccIAE&d=/a/Q1000000CPU5/PfdhDGz8hmJSaGvwp8WHMkC9BhUAytSSrLEDndtk.2k&operationContext=DELIVERY&viewId=05HQ1000000L9TJMA0&dpt=" width="200"></div>
+  </body>
+</html>

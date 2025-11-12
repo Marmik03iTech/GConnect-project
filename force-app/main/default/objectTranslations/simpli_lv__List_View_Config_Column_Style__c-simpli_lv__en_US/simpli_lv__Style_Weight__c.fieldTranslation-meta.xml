@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Style Weight --></label>
+    <name>simpli_lv__Style_Weight__c</name>
+    <picklistValues>
+        <masterLabel>Bold</masterLabel>
+        <translation><!-- Bold --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Normal</masterLabel>
+        <translation><!-- Normal --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

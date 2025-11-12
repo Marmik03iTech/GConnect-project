@@ -3,7 +3,6 @@
     <fullName>aedCn7__Flat_Rate_Type_of_Business__c</fullName>
     <deprecated>false</deprecated>
     <description>Defaulting in Transport</description>
-    <externalId>false</externalId>
     <inlineHelpText>HMRC defined list of Types of Business which determine the Flat Rate %.</inlineHelpText>
     <label>Flat Rate Type of Business</label>
     <required>false</required>

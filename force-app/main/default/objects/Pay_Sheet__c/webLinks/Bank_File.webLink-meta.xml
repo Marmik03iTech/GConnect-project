@@ -6,7 +6,7 @@
     <displayType>massActionButton</displayType>
     <height>600</height>
     <linkType>page</linkType>
-    <masterLabel>Bank File</masterLabel>
+    <masterLabel>Create Bank File</masterLabel>
     <openType>sidebar</openType>
     <page>PaySheetFile</page>
     <protected>false</protected>

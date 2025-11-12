@@ -3,7 +3,6 @@
     <fullName>aed0n7__Tax_Legislation__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Tax Legislation</label>
     <referenceTo>aed0n7__Tax_Legislation__c</referenceTo>
     <relationshipLabel>Product Tax Treatments</relationshipLabel>

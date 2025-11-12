@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Balance_Outstanding__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Balance Outstanding</label>
     <summarizedField>aed0n7__Sales_Credit_Transaction__c.aed0n7__Outstanding_Amount__c</summarizedField>
     <summaryForeignKey>aed0n7__Sales_Credit_Transaction__c.aed0n7__Sales_Credit_Header__c</summaryForeignKey>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_UnallocationDate__c</fullName>
     <deprecated>false</deprecated>
     <description>this date field is used for read user input Unallocation date</description>
-    <externalId>false</externalId>
     <label>Sales UnallocationDate</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Yoti Registration Email Template</title>
+</head>
+  <body style="font-family: Arial, sans-serif;">
+    <p>Hi {!YotiIDV__IDV_Session__c.Account_First_Name__c},</p>
+
+    <p>
+     Just a quick reminder to complete your Yoti registration for the required AML and KYC checks. Please make sure you have your identification and proof of address ready.
+    </p>
+
+    <p>You will need one of the following documents for identity verification:</p>
+
+    <ul style="list-style-type: none;">
+      <li>- Passport</li>
+      <li>- Driving Licence</li>
+      <li>- National ID</li>
+    </ul>
+
+    <p>For address verification, please have one of the following ready:</p>
+
+    <ul style="list-style-type: none;">
+      <li>- Council Tax Bill</li>
+      <li>- Utility Bill</li>
+      <li>- Phone Bill</li>
+      <li>- Bank Statement</li>
+    </ul>
+
+    <p>
+      Here’s the link to get started: <a href="{!YotiIDV__IDV_Session__c.YotiIDV__Session_URL__c}"> {!YotiIDV__IDV_Session__c.YotiIDV__Session_URL__c} </a>
+    </p>
+
+    <p>
+      If you have any questions, feel free to reach out. We're here to help!
+    </p>
+
+    <div style="margin-top: 30px;margin-bottom: 20px;"></div>
+    <p>Best regards,</p>
+    <p>The Generate Connect Team</p>
+    <p>Generate Connect  </p>
+   
+    <div style="margin-top: 20px;margin-bottom: 20px;"></div>
+    <div style="margin-top: 30px; margin-bottom: 10px; text-align: center;"> Powered by</div>
+    <div style="text-align: center;">
+    <img  alt="Connect Logo" src="https://inspiration-customer-3409--dev.sandbox.my.salesforce.com/sfc/dist/version/download/?oid=00D26000000HyLd&ids=068260000032s5OAAQ&d=/a/26000000DpjO/67IZP73mPJ7XIThFJfvWYTjp.BxWkzFTKLkP6Hm1Yik&operationContext=DELIVERY&viewId=05H26000000FMOtEAO&dpt=" width="200"></div>
+  </body>
+</html>

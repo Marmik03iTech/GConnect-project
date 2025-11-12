@@ -1,28 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
-    <decisions>
-        <name>IF_Account_SC_Status_is_Contract_Sent</name>
-        <label>IF Account SC Status is Contract Sent</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
-        <rules>
-            <name>IF_Account_SC_Status_is_Contract_Sent_Then</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.dfsle__Account__r.SC_Status__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Contracts Sent</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Update_SC_Account_Status</targetReference>
-            </connector>
-            <label>IF Account SC Status is Contract Sent Then</label>
-        </rules>
-    </decisions>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <environments>Default</environments>
     <interviewLabel>Update Account SC Status On Envelop Complete {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Update Account SC Status On Envelop Complete</label>
@@ -46,16 +25,16 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>Update_SC_Account_Status</name>
-        <label>Update SC Account Status</label>
-        <locationX>50</locationX>
-        <locationY>431</locationY>
+        <name>Update_Application_Associate_Records</name>
+        <label>Update Application Associate Records</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.dfsle__Account__c</elementReference>
+                <elementReference>$Record.dfsle__SourceId__c</elementReference>
             </value>
         </filters>
         <inputAssignments>
@@ -64,13 +43,13 @@
                 <stringValue>Documents Completed</stringValue>
             </value>
         </inputAssignments>
-        <object>Account</object>
+        <object>Associate__c</object>
     </recordUpdates>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>IF_Account_SC_Status_is_Contract_Sent</targetReference>
+            <targetReference>Update_Application_Associate_Records</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -78,13 +57,6 @@
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Completed</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>dfsle__Account__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <object>dfsle__EnvelopeStatus__c</object>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The primary key of the action. This is a concatenation of the action object and the action label. This key is created when inserting an action and is used internally. Do not update this field manually. --></help>
+    <label><!-- Primary Key --></label>
+    <name>simpli_lv__Primary_Key__c</name>
+</CustomFieldTranslation>

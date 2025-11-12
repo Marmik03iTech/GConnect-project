@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Orders__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Sales Orders</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

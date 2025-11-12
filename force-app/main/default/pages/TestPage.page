@@ -1,0 +1,163 @@
+<apex:page renderAs="pdf"  applyBodyTag="false" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="InvoicesController" >
+    
+    <head>
+        <style type="text/css" media="print">
+            @page {
+            size: A4; 
+            margin: 80px .4in 1.35in .4in;
+            @top-center {
+            content: element(header);
+            }
+            @bottom-left {
+            content: element(footer);
+            }
+            }
+            div.header {
+            padding: 10px;
+            position: running(header);
+            }
+            div.footer {
+            display: block;
+            padding: 5px;
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }
+            .page-break {
+            page-break-before: always;
+            }
+            
+            table {
+            width: 100%;    
+            }
+            .content {
+            padding-bottom: 30px;
+            font-size: 14px;
+            }
+            .contentPage2 {
+            padding-bottom: 30px;
+            font-size: 14px;
+            }
+            .contentPage3 {
+            padding-bottom: 30px;
+            font-size: 14px;
+            }
+            body {
+            font-family: Arial, sans-serif;
+            }
+            
+            
+        </style>
+    </head>
+    <div class="header">
+        <table style="border: none;margin-bottom: 10px;"> 
+            <tr >
+                <td >
+                    <table style="border-collapse:collapse;"> 
+                        <tr>
+                            <td style="color: white ;background-color: #494E63;width: 97%;font-size: 30px;text-align: left;font-weight: bolder;padding: 10px">REMITTANCE ADVICE</td>
+                            <td style="color: white ;background-color: #FF5A3D;font-size: 30px;text-align: left,font-weight: bolder;"></td>
+                        </tr>                           
+                    </table>
+                </td>
+                <td style="width: 15%"></td>
+                <td style="width: 30%;vertical-align: top;">
+                    <div style="color: white;background-color: #494E63;font-size: 18px;font-weight: bolder;padding: 10px;">Reference:      123456789</div> 
+                </td>
+                <br/>
+            </tr>
+        </table>
+        
+    </div>  
+    <div class="footer" style="white-space: nowrap;">
+        <div style="text-align:right;padding-bottom:5px;font-size:12px">Page <span class="pagenumber"/> | <span class="pagecount"/></div>
+        <div style="background-color: #494E63;text-align: center;">
+            
+            <div style="color: white;font-weight: bolder;font-size: 15px;padding-top: 6px;padding-bottom: 5px;text-align: center;">Powered By</div>
+            <div style="text-align: center;">
+                <div style="padding-right:45px;display:inline-block;">
+            		<apex:image url="{!URLFOR($Resource.connectRedandWhitelogo)}" height="30" width="100" />
+                </div>
+            </div>
+            
+            <div style="color: white;font-size: 15px;padding-bottom: 10px">www.generateconnect.co.uk | support@generateconnect.co.uk | 0208 292 8218</div>
+            
+        </div>
+    </div> 
+    
+    <div class="page-break"></div>
+    <!---################################################################################################################################################### -->
+    <div class="header">
+        <table style="border: none;"> 
+            <tr >
+                <td >
+                    <table style="border-collapse:collapse;"> 
+                        <tr>
+                            <td style="color: white ;background-color: #494E63;width: 97%;font-size: 30px;text-align: left;font-weight: bolder;padding: 10px">SALES INVOICE</td>
+                            <td style="color: white ;background-color: #0097B2;font-size: 30px;text-align: left,font-weight: bolder;"></td>
+                        </tr>                           
+                    </table>
+                </td>
+                <td style="width: 15%"></td>
+                <td style="width: 30%;vertical-align: top;"><div style="color: white;background-color: #494E63;font-size: 18px;font-weight: bolder;padding: 10px;">Reference:       {!accountData.Generate_ID__c}</div>  </td>
+                <br/>
+            </tr>
+        </table>
+        
+    </div>
+    <div class="footer" style="white-space: nowrap;">
+        <div style="text-align:right;padding-bottom:5px;font-size:12px">Page <span class="pagenumber"/> | <span class="pagecount"/></div>
+        <div style="background-color: #494E63;text-align: center;">
+            
+            <div style="color: white;font-weight: bolder;font-size: 15px;padding-top: 6px;padding-bottom: 5px;text-align: center;">Powered By</div>
+            <div style="text-align: center;">
+                <div style="padding-right:45px;display:block;">
+                	<apex:image url="{!URLFOR($Resource.connectRedandWhitelogo)}" height="35" width="100"  />
+                </div>
+            </div>
+            
+            <div style="color: white;font-size: 15px;padding-bottom: 10px">www.generateconnect.co.uk | support@generateconnect.co.uk | 0208 292 8218</div>
+            
+        </div>
+    </div> 
+       
+    
+        <!---################################################################################################################################################### -->
+    
+    
+        <div class="page-break"></div>
+    	<div class="header">
+            <table style="border: none;"> 
+                <tr >
+                    <td >
+                        <table style="border-collapse:collapse;"> 
+                            <tr>
+                                <td style="color: white ;background-color: #494E63;width: 97%;font-size: 30px;text-align: left;font-weight: bolder;padding: 10px">FEE INVOICE</td>
+                                <td style="color: white ;background-color: #7DB467;font-size: 30px;text-align: left,font-weight: bolder;"></td>
+                            </tr>                           
+                        </table>
+                    </td>
+                    <td style="width: 15%"></td>
+                    <td style="width: 30%;vertical-align: top;"><div style="color: white;background-color: #494E63;font-size: 18px;font-weight: bolder;padding: 10px;">Reference:       {!accountData.Generate_ID__c}</div>  </td>
+                    
+                </tr>
+            </table>
+        </div>     
+        <div class="footer" style="font-size:13px;">
+            <div style="text-align:right;padding-bottom:5px;font-size:12px;">Page <span class="pagenumber"/> | <span class="pagecount"/></div>
+            <div style="text-align:center;background-color: #494E63; padding-top: 2px;">
+                <apex:image url="{!URLFOR($Resource.connectRedandWhitelogo)}" style="padding-left: 30px;padding-bottom: 2px;" height="25" width="150" />
+                <div style="color: white;font-size: 15px;padding-left: 30px;">Registered in England and Wales #15460950</div>
+                <div style="color: white;font-size: 15px;padding-left: 30px;">3 New Concordia Wharf, Mill St, London, United Kingdom, SE1 2BB</div>
+                <div style="color: white;font-size: 15px;padding-left: 30px;">VAT Number: 459 2052 86</div>
+                <div style="color: white;font-size: 15px;padding-left: 30px;padding-bottom: 5px;">www.generateconnect.co.uk | support@generateconnect.co.uk | 0208 292 8218</div>
+            </div>
+            <!-- <div>Page | <span class="pagenumber"/></div> -->
+        </div>
+       
+    
+</apex:page>

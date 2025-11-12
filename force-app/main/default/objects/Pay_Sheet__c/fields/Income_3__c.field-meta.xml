@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Income_3__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <externalId>false</externalId>
     <label>Income 3</label>
     <referenceTo>Product2</referenceTo>
     <relationshipLabel>Pay Sheet (Sat Route Days)</relationshipLabel>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Journal_Revenue_Recognition__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Journal-Revenue Recognition</label>
     <type>Checkbox</type>

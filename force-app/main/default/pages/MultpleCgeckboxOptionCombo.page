@@ -1,0 +1,32 @@
+<apex:page controller="TimePeriodController">
+
+
+    <apex:form >
+        <div style="text-align: left;">
+            <apex:outputLabel style="font-size: 14px; font-weight: bold; color: red" value="*" for="timePeriodMultiSelect"/>
+            <apex:outputLabel style="font-size: 14px; font-weight: bold" value="Choose Time Period" for="timePeriodMultiSelect"/>
+        </div>
+
+        <apex:selectList id="timePeriodMultiSelect" value="{!selectedTimePeriods}" multiselect="true" size="5">
+            <apex:selectOptions value="{!timePeriodOptions}"/>
+        </apex:selectList>
+
+        <br/>
+        <apex:commandButton value="Submit" action="{!processSelectedValues}" rerender="outputPanel"/>
+
+        <apex:outputPanel id="outputPanel">
+            <apex:outputText value="Selected Values: {!selectedTimePeriods}" rendered="{!NOT(ISNULL(selectedTimePeriods))}"/>
+        </apex:outputPanel>
+    </apex:form>
+
+    <script>
+        jQuery(document).ready(function() {
+            jQuery('#timePeriodMultiSelect').multiselect({
+                includeSelectAllOption: true,
+                enableFiltering: true,
+                buttonWidth: '300px',
+                maxHeight: 200
+            });
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates whether the entire row or just the cell should be highlighted. Defaults to row. --></help>
+    <label><!-- Highlight Cell Only --></label>
+    <name>simpli_lv__Highlight_Cell_Only__c</name>
+</CustomFieldTranslation>

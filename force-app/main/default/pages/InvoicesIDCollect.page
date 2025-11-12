@@ -1,4 +1,4 @@
-<apex:page recordSetVar="records" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="InvoicesIDCollectController" action="{!sendActualEmail}">
+<apex:page recordSetVar="records" standardController="Pay_Sheet__c" extensions="InvoicesIDCollectController" action="{!sendActualEmail}">
     <apex:outputPanel rendered="{!emailSentSuccess}">
         <script>
             window.onload = showToast();
@@ -12,4 +12,18 @@
            window.history.back();	
         </script>
     </apex:outputPanel>
+    <apex:outputPanel rendered="{!NOT(emailSentSuccess)}">
+        <script>
+            window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Error!",
+                    "message":  "No Invoice Records Found.",
+                    "type": "error"
+                });
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+    
 </apex:page>

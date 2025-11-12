@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Editing Status --></label>
+    <name>aedCn7__CL_Editing_Status__c</name>
+    <picklistValues>
+        <masterLabel>Limited</masterLabel>
+        <translation><!-- Limited --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Locked</masterLabel>
+        <translation><!-- Locked --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Restricted</masterLabel>
+        <translation><!-- Payment Restricted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unrestricted</masterLabel>
+        <translation><!-- Unrestricted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VAT restricted</masterLabel>
+        <translation><!-- VAT restricted --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

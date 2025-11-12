@@ -3,7 +3,6 @@
     <fullName>aed0n7__Is_Default__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>aedon Default Company</inlineHelpText>
     <label>Is Default</label>
     <trackHistory>false</trackHistory>

@@ -3,7 +3,6 @@
     <fullName>gams4sf__Message_Text__c</fullName>
     <deprecated>false</deprecated>
     <description>The text of the message that was sent.</description>
-    <externalId>false</externalId>
     <label>Message Text</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

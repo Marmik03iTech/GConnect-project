@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Total_VAT_Amount_at_5_Percent__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Total VAT Amount at 5 Percent</label>
     <summarizedField>aed0n7__Sales_Credit_Transaction__c.aed0n7__VAT_Amount_at_5__c</summarizedField>
     <summaryForeignKey>aed0n7__Sales_Credit_Transaction__c.aed0n7__Sales_Credit_Header__c</summaryForeignKey>

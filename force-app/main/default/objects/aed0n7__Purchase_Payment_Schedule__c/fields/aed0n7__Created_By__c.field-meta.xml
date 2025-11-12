@@ -3,7 +3,6 @@
     <fullName>aed0n7__Created_By__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Created By</label>
     <referenceTo>User</referenceTo>
     <relationshipName>Purchase_Payment_Schedules</relationshipName>

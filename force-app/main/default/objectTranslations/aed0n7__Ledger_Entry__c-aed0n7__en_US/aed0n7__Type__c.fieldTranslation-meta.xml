@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>aed0n7__Type__c</name>
+    <picklistValues>
+        <masterLabel>BG</masterLabel>
+        <translation><!-- BG --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BJ</masterLabel>
+        <translation><!-- BJ --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BL</masterLabel>
+        <translation><!-- BL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BP</masterLabel>
+        <translation><!-- BP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BR</masterLabel>
+        <translation><!-- BR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BT</masterLabel>
+        <translation><!-- BT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CI</masterLabel>
+        <translation><!-- CI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CP</masterLabel>
+        <translation><!-- CP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FI</masterLabel>
+        <translation><!-- FI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FP</masterLabel>
+        <translation><!-- FP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KI</masterLabel>
+        <translation><!-- KI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KL</masterLabel>
+        <translation><!-- KL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KM</masterLabel>
+        <translation><!-- KM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KP</masterLabel>
+        <translation><!-- KP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KT</masterLabel>
+        <translation><!-- KT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KV</masterLabel>
+        <translation><!-- KV --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KW</masterLabel>
+        <translation><!-- KW --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MJ</masterLabel>
+        <translation><!-- MJ --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PA</masterLabel>
+        <translation><!-- PA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PC</masterLabel>
+        <translation><!-- PC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PF</masterLabel>
+        <translation><!-- PF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PG</masterLabel>
+        <translation><!-- PG --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PI</masterLabel>
+        <translation><!-- PI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PL</masterLabel>
+        <translation><!-- PL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PP</masterLabel>
+        <translation><!-- PP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PR</masterLabel>
+        <translation><!-- PR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SA</masterLabel>
+        <translation><!-- SA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SC</masterLabel>
+        <translation><!-- SC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SF</masterLabel>
+        <translation><!-- SF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SG</masterLabel>
+        <translation><!-- SG --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SI</masterLabel>
+        <translation><!-- SI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SL</masterLabel>
+        <translation><!-- SL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SP</masterLabel>
+        <translation><!-- SP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SR</masterLabel>
+        <translation><!-- SR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VI</masterLabel>
+        <translation><!-- VI --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

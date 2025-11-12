@@ -1,0 +1,70 @@
+<template>
+    
+        <div class="Container">
+        <div class="Container-header">
+            <div class="sub-container">
+                <div class="left-side">
+                    <div class="Profile-Page">
+                        <img class="profilePic" src={profilePic} alt="logo"
+                            style="width:40px; height:40px; border-radius:25px" onclick={handleProfileClick} />
+                    </div>
+                    <div class="Welcome-message">
+                        <div class="welcome">Hi there, {companyName}</div>
+                        <div class="currentDate">{todaysDate}</div>
+                    </div>
+                </div>
+                <div class="right-side">
+                    <div class="report-button">
+                        <button class="GNumber-button" onclick={handleDownloadGNumber}>Download G-Number Report</button>
+                        <div style="display: none" class="downloadContainer"></div>
+                    </div>
+                    <div class="contractor-button">
+                        <button class="new-contractor-button" onclick={handleAddContractor}>+ New Contractor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="record-counts">
+            <c-g-connect-dashboard-contractors-scores></c-g-connect-dashboard-contractors-scores>
+        </div>
+        <div class="middle-section">
+            <div class="task-list-section">
+                <c-g-connect-task-list></c-g-connect-task-list>
+            </div>
+            <div class="compliance-score-section">
+                <c-g-connect-compliance-score-chart></c-g-connect-compliance-score-chart>
+            </div>
+        </div>
+        <!-- <div class="perfomance-section">
+            <c-g-connect-performance-chart></c-g-connect-performance-chart>
+        </div> -->
+    </div>
+
+
+    <template if:true={visibleNewContractorModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width:100%">
+
+                <header class="slds-modal__header" style="padding:0px">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                <div class="slds-modal__content">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                            <c-new-contractor-modal recordid={contactId}
+                                onfinished={handleFinished}></c-new-contractor-modal>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+</template>

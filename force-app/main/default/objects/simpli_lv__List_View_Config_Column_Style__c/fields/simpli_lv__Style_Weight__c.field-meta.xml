@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__Style_Weight__c</fullName>
+    <defaultValue>&quot;Normal&quot;</defaultValue>
+    <deprecated>false</deprecated>
+    <label>Style Weight</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Normal</fullName>
+                <default>false</default>
+                <label>Normal</label>
+            </value>
+            <value>
+                <fullName>Bold</fullName>
+                <default>false</default>
+                <label>Bold</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

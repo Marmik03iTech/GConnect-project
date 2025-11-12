@@ -3,7 +3,6 @@
     <fullName>aed0n7__Source_Currency__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Source Currency</label>
     <referenceTo>aed0n7__Currency__c</referenceTo>
     <relationshipLabel>Bank Nominal Transactions</relationshipLabel>

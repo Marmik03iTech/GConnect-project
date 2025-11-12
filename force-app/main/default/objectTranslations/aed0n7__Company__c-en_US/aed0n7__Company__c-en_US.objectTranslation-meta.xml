@@ -12,4 +12,8 @@
         <label><!-- Authorize_HMRC --></label>
         <name>aed0n7__Authorize_HMRC</name>
     </webLinks>
+    <webLinks>
+        <label><!-- Agent_Authorisation --></label>
+        <name>aedCn7__Agent_Authorisation</name>
+    </webLinks>
 </CustomObjectTranslation>

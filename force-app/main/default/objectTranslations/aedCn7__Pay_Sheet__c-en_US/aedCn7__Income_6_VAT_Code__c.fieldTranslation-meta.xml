@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Income 6 VAT Code --></label>
+    <name>aedCn7__Income_6_VAT_Code__c</name>
+    <relationshipLabel><!-- Pay Sheets (Income 6 VAT Code) --></relationshipLabel>
+</CustomFieldTranslation>

@@ -365,6 +365,30 @@
                 <identifier>Recordaed0n7_VAT_Country1_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.UTR_Registration_Status__c</fieldItem>
+                <identifier>RecordUTR_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.HMRC_Comment_UTR__c</fieldItem>
+                <identifier>RecordHMRC_Comment_UTR__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.VAT_Registration_Status__c</fieldItem>
+                <identifier>RecordVAT_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Generate_ID_Prod__c</fieldItem>
+                <identifier>RecordGenerate_ID_Prod__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-9a70ba89-9c9c-48ce-92dd-c151a60201d5</name>
         <type>Facet</type>
     </flexiPageRegions>

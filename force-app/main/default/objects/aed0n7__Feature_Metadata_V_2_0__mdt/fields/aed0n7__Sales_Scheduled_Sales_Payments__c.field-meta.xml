@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Scheduled_Sales_Payments__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Sales-Scheduled Sales Payments</label>
     <type>Checkbox</type>

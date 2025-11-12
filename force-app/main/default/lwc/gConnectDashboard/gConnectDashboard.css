@@ -1,0 +1,79 @@
+.Container{
+    /* background-color: #FAF7F5; */
+    background-color: var(--color-page-bg);
+    padding: 0px 100px;
+        min-height: calc(100vh - 134.5px);
+}
+
+.Container-header{
+    padding-top: 18px; 
+}
+
+.sub-container{
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-side{
+    display: flex;
+}
+.right-side{
+    display: flex;
+}
+.GNumber-button{
+    padding: 9px 20px;
+    border-radius: 5px;
+    border:1px solid var(--color-primary);
+    margin-right: 10px;
+    color:  var(--color-primary);
+    font-family: var(--color-font-primary);
+}
+
+.record-counts{
+    padding-top: 10px;
+}
+
+.Welcome-message{
+    padding-left: 20px;
+}
+
+.welcome{
+    color: var(--color-primary);
+    font-size: large;
+    font-weight: bold;
+    font-family: var(--color-font-primary);
+}
+
+.currentDate{
+    font-family: var(--color-font-secondary);
+    color: var(--color-primary);
+}
+
+.middle-section{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+}
+
+.task-list-section{
+    width: 70%;
+    margin: 10px 10px 10px 0px;
+}
+
+.compliance-score-section{
+    margin: 10px 0px 10px 10px;
+}
+
+.perfomance-section{
+    margin: 10px;
+}
+
+.new-contractor-button {
+    background-color: var(--color-page-next-button-bg);
+    color: var(--color-page-bg);
+    border: none !important;
+    border-radius: 5px; 
+    padding: 10px 20px;
+    font-family: var(--color-font-primary);
+}

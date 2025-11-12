@@ -84,6 +84,9 @@
     width: 18px;
     height: 17px;
 }
+.primaryContent{
+    color: #083D2B;
+}
 .getting_svg_right {
     display: inline;
     color: #B2B4C3;
@@ -121,7 +124,7 @@
 }
 .img_section_right h2 {
     /*color:#494E63;*/
-    font-size:40px;
+    font-size:48px;
     margin-bottom: 10px;
 }
 
@@ -134,6 +137,7 @@
     font-size:18px;
     margin-bottom: 10px;
     line-height: 22px;
+    
 
 }
 /* --------------------------------- image section End------------------------ */

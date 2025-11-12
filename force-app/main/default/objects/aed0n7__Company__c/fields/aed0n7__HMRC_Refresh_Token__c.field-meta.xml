@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__HMRC_Refresh_Token__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>HMRC Refresh Token</label>
     <length>175</length>
     <maskChar>X</maskChar>

@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Net_Remittance_Amount__c</fullName>
-    <externalId>false</externalId>
-    <formula>IF(!Client_Account__r.Pay_back_FRS_Income__c  &amp;&amp;  !Client_Account__r.Pay_back_VAT_Liability__c  ,Total_Income__c  -  Total_Deductions__c  -  Generate_Product_Gross_Amount__c , 
-
- IF(Client_Account__r.Pay_back_FRS_Income__c  &amp;&amp; !Client_Account__r.Pay_back_VAT_Liability__c, Total_Income__c  -  Total_Deductions__c  -  Generate_Product_Gross_Amount__c +  Pay_Back_FRS_Income__c  , 
-
-IF(Client_Account__r.Pay_back_VAT_Liability__c  &amp;&amp; !Client_Account__r.Pay_back_FRS_Income__c, Total_Income__c  -  Total_Deductions__c  -  Generate_Product_Gross_Amount__c +  Pay_Back_VAT_Liability__c ,  
-
-IF(Client_Account__r.Pay_back_FRS_Income__c  &amp;&amp; Client_Account__r.Pay_back_VAT_Liability__c, Total_Income__c  -  Total_Deductions__c  -  Generate_Product_Gross_Amount__c +  Pay_Back_FRS_Income__c + Pay_Back_VAT_Liability__c, 0.00) )  ) )</formula>
+    <formula>Net_Remittance_Amount_2__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Net Remittance Amount</label>
     <precision>18</precision>

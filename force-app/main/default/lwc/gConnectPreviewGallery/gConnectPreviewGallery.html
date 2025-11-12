@@ -1,0 +1,112 @@
+<template>
+    <div class="gallery_container">
+        <template for:each={evidenceList} for:item="evidence" for:index="index">
+            <template if:false={evidence.isDelete}>
+                <div key={evidence.index} class="gallery_item">
+                    <template if:true={evidence.isImage}>
+                        <img src={evidence.fileLink} class="preview_image" alt="Evidence Image"
+                            data-index={index} data-type="image" data-link={evidence.fileLink}
+                            onclick={handlePreview} />
+                    </template>
+
+                    <template if:false={evidence.isImage}>
+                        <img src={pdfIcon} class="preview_image" alt="PDF File"
+                            data-index={index} data-type="pdf" data-link={evidence.fileLink}
+                            onclick={handlePreview} />
+                    </template>
+
+
+                    <!-- Hover Overlay -->
+                    <div class="overlay">
+                        <!-- <lightning-button-icon icon-name="utility:preview" alternative-text="View"  variant="bare"   size="large"
+                            title="View" data-index={index} onclick={handlePreviewClick}
+                            class="overlay_icon"></lightning-button-icon> -->
+
+                        <!-- <lightning-button-icon icon-name="utility:download" alternative-text="Download"  variant="bare"     size="large"
+                            title="Download" data-link={evidence.fileLink} onclick={handleDownload}
+                            class="overlay_icon"></lightning-button-icon> -->
+
+                        <img 
+                            class="fileView-btn overlay_icon"
+                            src={eyeIcon}
+                            data-index={index}
+                            onclick={handlePreviewClick}
+                            alt="View"
+                            title="View"
+                            style="cursor: pointer; height: 35px; width: 35px;"
+                        />
+                        <img 
+                            class="fileDownload-btn overlay_icon"
+                            src={fileDownloadIcon}
+                            data-link={evidence.fileLink}
+                            onclick={handleDownload}
+                            alt="Download"
+                            title="Download"
+                            style="cursor: pointer; height: 35px; width: 35px;"
+                        />
+                    </div>
+
+                    <template if:true={isEdit}>
+
+                         <lightning-icon icon-name="action:close" class="delete_icon" size="xx-small"
+                                                onclick={handleDelete} data-index={index} data-id={evidence.id} alternative-text="Delete"
+                                                title="Delete"></lightning-icon>
+                    </template>
+                </div>
+            </template>
+        </template>
+    </div>
+
+    <!-- Modal Preview -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <div class="preview_model">
+                    <header class="slds-modal__header">
+                        <!--button class="slds-button slds-button_icon slds-modal__close" title="Close"
+                            onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button-->
+                        <button class="close-button" onclick={closeModal}>×</button>
+                        <h2 style="var(--color-Active-button-bg);" class="slds-text-heading_medium modelHeaderTitle">Preview ({currentIndexDisplay}/{totalCount})</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-p-around_medium preview-body">
+                        <template if:true={isImagePreview}>
+                            <img src={previewLink} alt="Preview Image" class="modal_preview_image" />
+                        </template>
+
+                        <template if:true={isPdfPreview}>
+                            <div style="display:block; width:95%">
+                                <div class="pdf-sample-text">
+                                    This is a sample preview. To view the full file, please download.
+                                </div>
+                                <iframe src={pdfPreviewUrl} class="pdf-preview"
+                                    title="PDF Preview"></iframe>
+                            </div>
+                        </template>
+                    </div>
+
+                    <footer class="slds-modal__footer" style="display: flex; justify-content: space-between;">
+                        <div>
+                            <button class="previousButton" style="margin-right:10px" onclick={handlePrevious} disabled={isFirst}>Previous</button>
+                            <button class="nextButton"  style="margin-right:10px"  onclick={handleNext} disabled={isLast}>Next</button>
+                            <button class="downloadButton" data-link={previewLink} onclick={handleDownload}>Download</button>
+                        </div>
+                        <div>
+                            <button class="closeButton" onclick={closeModal}>Close</button>
+                        </div>
+                        <!--div>
+                            <lightning-button  style="margin-right:10px" label="Previous" onclick={handlePrevious} disabled={isFirst}></lightning-button>
+                            <lightning-button class="next-btn"  style="margin-right:10px" label="Next" onclick={handleNext} disabled={isLast}></lightning-button>
+                            <lightning-button label="Download" data-link={previewLink} onclick={handleDownload}></lightning-button>
+                        </div-->
+                    
+                        <!--button class="slds-button  cancel_button" onclick={closeModal}>Close</button-->
+                    </footer>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_VAT_Code__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Sales VAT Code</label>
     <referenceTo>aed0n7__VAT__c</referenceTo>
     <relationshipLabel>Products (Sales VAT Code)</relationshipLabel>

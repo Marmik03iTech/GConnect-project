@@ -118,6 +118,36 @@
                 <identifier>RecordIs_Existing_Driver_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.UTR_Registration_Status__c</fieldItem>
+                <identifier>RecordUTR_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.HMRC_Comment_UTR__c</fieldItem>
+                <identifier>RecordHMRC_Comment_UTR__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.VAT_Registration_Status__c</fieldItem>
+                <identifier>RecordVAT_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Generate_ID_Prod__c</fieldItem>
+                <identifier>RecordGenerate_ID_Prod__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.VAT_Number_Checked__c</fieldItem>
+                <identifier>RecordVAT_Number_Checked__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-96d746c0-5221-4508-a0d6-1367f89ec27e</name>
         <type>Facet</type>
     </flexiPageRegions>

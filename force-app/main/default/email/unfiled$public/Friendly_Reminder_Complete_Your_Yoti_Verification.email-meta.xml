@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Friendly Reminder: Complete Your Yoti Verification</name>
+    <style>none</style>
+    <subject>Friendly Reminder: Complete Your Yoti Verification</subject>
+    <textOnly>Complete Your Yoti Registration Email Template
+
+Hi {!YotiIDV__IDV_Session__c.Account_First_Name__c},
+
+I hope you’re doing well! Just a quick reminder to complete your Yoti registration for your AML and KYC checks. It only takes a few minutes—please ensure you have your documents and proof of address ready.
+
+You will need:
+
+- Passport, Driving Licence, or National ID for identity verification.
+
+- Council Tax Bill, Utility Bill, Phone Bill, or Bank Statement for address verification.
+
+You can complete the process here:  {!YotiIDV__IDV_Session__c.YotiIDV__Session_URL__c}
+
+We look forward to finalizing this step and getting you fully set up!
+
+Best regards,
+
+The Generate Connect Team
+
+Generate Connect
+
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

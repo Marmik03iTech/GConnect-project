@@ -3,7 +3,6 @@
     <fullName>aed0n7__Setup_Analysis_Code_Configurator__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Setup-Analysis Code Configurator</label>
     <type>Checkbox</type>

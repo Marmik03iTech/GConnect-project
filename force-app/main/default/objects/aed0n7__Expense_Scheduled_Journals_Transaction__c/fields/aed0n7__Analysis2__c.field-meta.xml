@@ -3,7 +3,6 @@
     <fullName>aed0n7__Analysis2__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Analysis2</label>
     <referenceTo>aed0n7__Analysis_2__c</referenceTo>
     <relationshipLabel>Expense Scheduled Journals Transactions</relationshipLabel>

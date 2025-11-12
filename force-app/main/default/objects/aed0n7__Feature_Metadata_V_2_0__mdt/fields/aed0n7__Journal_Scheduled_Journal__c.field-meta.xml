@@ -3,7 +3,6 @@
     <fullName>aed0n7__Journal_Scheduled_Journal__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Journal-Scheduled Journal</label>
     <type>Checkbox</type>

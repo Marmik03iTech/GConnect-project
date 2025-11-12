@@ -1,7 +1,9 @@
 import { LightningElement, track, api } from 'lwc';
-import createSubContractor from '@salesforce/apex/MainContractorController.createSubContractor';
+import createSubContractor from '@salesforce/apex/AccountMainContractorController.createSubContractor';
+import checkExistingApplication from '@salesforce/apex/AccountMainContractorController.checkExistingApplication';
 import getMCDepotDetails from '@salesforce/apex/MainContractorController.getMCDepotDetails';
 import getEndUserMCDepotDetails from '@salesforce/apex/MainContractorController.getEndUserMCDepotDetails';
+import getRolePicklistValues from '@salesforce/apex/AccountMainContractorController.getRolePicklistValues';
 import prefferLanguage from '@salesforce/apex/ConnectAppController.prefferLanguage';
 export default class NewContractorModal extends LightningElement {
     spinner = false;
@@ -11,149 +13,182 @@ export default class NewContractorModal extends LightningElement {
     @track depotOptions = [];
     @track relatedDepotOptions = [];
     @track selectedDepotName;
+    @track roleOptions = [];
 
     parsedResultForDepot = [];
+    @track showCortexNumber = false;
 
     firstName;
     lastName;
     email;
-    phone = '+44';
+    phone;
     selectedDepot;
     SelectEndUser;
+    selectedRole;
     preferredLanguage;
     successResult = false;
+    errorResult = false;
+    duplicationResult = false;
+    duplicationDriverId;
+    duplicationDriverName;
+    isEngagedDriver = false;
+    isOnboardingDriver = false;
     informationPage = true;
     @api recordid;
-    onchangeSCDetails(event)
-    {
-        console.log('event.target.name',event.target.name);
-        if (event.target.name === 'phone') {
-            let phoneNum = event.target.value.trim();
-            // Remove leading '0' from the phone number if it starts with '+44 ' followed by '0'
-            if ( phoneNum.charAt(3) === '0') {
-                phoneNum = '+44' + phoneNum.slice(4).replace(/\s/g, ''); // Remove spaces and '0'
-                console.log('OUTPUTphoneNum: ',phoneNum);
-            }
-            this.collectDetails[event.target.name] = phoneNum;
-            
-      
-            
-        } else {
-            this.collectDetails[event.target.name] = event.target.value;
-        }
-        if (event.target.name === 'SelectEndUser') {
-            const selectedEndUser = event.detail.value;
-            console.log('selectedEndUser',selectedEndUser);
-            if (selectedEndUser) {
-                console.log('this.parsedResultForDepot',this.parsedResultForDepot);
-                const filteredDepots = this.parsedResultForDepot.filter(item => 
-                    item.End_User_Account__c && item.End_User_Account__c === selectedEndUser
-                );
-                console.log('filteredDepots',filteredDepots);
-                this.relatedDepotOptions = filteredDepots.map(item => ({ label: item.Name, value: item.Id }));
-                console.log('this.relatedDepotOptions',this.relatedDepotOptions);
-            } else {
-                this.relatedDepotOptions = [];
-            }
-        }
-        if (event.target.name === 'existingDriver') {
-            this.collectDetails[event.target.name] = event.target.checked;
-        }
-    }
 
 
-    connectedCallback(){
+    connectedCallback() {
+        const style = document.createElement('style');
+        style.innerText = `
+                    .phoneValid input{
+                        padding-left: 35px;
+                    }
+
+                `;
+
+        setTimeout(() => {
+            this.template.querySelector('.overrideStyle').appendChild(style);
+        }, 100);
+
         this.spinner = true;
-        console.log('this.recordid',this.recordid);
-        getEndUserMCDepotDetails({contactId:this.recordid})
+        getEndUserMCDepotDetails({ contactId: this.recordid })
             .then((result) => {
-                 this.parsedResultForDepot = JSON.parse(result);
-                console.log('Get Depot:--', this.parsedResultForDepot);
-                
+                this.parsedResultForDepot = JSON.parse(result);
+
                 const uniqueDepotNames = new Set();
-								var uniqueEndUser={};
+                var uniqueEndUser = {};
                 this.parsedResultForDepot.forEach(item => {
-										if (item.End_User_Account__c) {
-												if(uniqueEndUser[item.End_User_Account__c]==undefined){
-														uniqueDepotNames.add(item);
-                                                        uniqueEndUser[item.End_User_Account__c]=item;
-												}
+                    if (item.End_User_Account__c) {
+                        if (uniqueEndUser[item.End_User_Account__c] == undefined) {
+                            uniqueDepotNames.add(item);
+                            uniqueEndUser[item.End_User_Account__c] = item;
+                        }
                     }
                 });
-                // Convert set to array and format options
                 this.depotOptions = Array.from(uniqueDepotNames).map(item => ({ label: item.End_User_Account__r.Name, value: item.End_User_Account__c }));
-                console.log('this.depotOptions',this.depotOptions);
-                 
+
+
             })
             .catch((error) => {
                 console.log('Error:', error);
                 this.spinner = false;
             });
 
-        getMCDepotDetails({contactId:this.recordid})
+        getMCDepotDetails({ contactId: this.recordid })
             .then((response) => {
-                console.log('after Update response:--', response);
-                if(response != null){
+                if (response != null) {
                     var depotResult = JSON.parse(response);
-                    for(var i=0;i<depotResult.length;i++){
+                    for (var i = 0; i < depotResult.length; i++) {
                         this.collectdepots = {
-                        'label': depotResult[i].label,
-                        'value': depotResult[i].value
-                    };
-                    this.depotList = [...this.depotList, this.collectdepots];
-                    this.spinner = false;
-                    }            
-                 }
-                 console.log('this.depotList',this.depotList);
-                 
+                            'label': depotResult[i].label,
+                            'value': depotResult[i].value
+                        };
+                        this.depotList = [...this.depotList, this.collectdepots];
+                        this.spinner = false;
+                    }
+                }
+
             })
             .catch((error) => {
                 console.log('Error:', error);
                 this.spinner = false;
             });
 
-         prefferLanguage()
-                .then((response) => {               
-                    console.log('response is-- ',response);
-                    var prefferLanguageResult = JSON.parse(response);
-                    for(var i=0;i<prefferLanguageResult.length;i++){
-                        this.collectprefferLanguage = {
+        prefferLanguage()
+            .then((response) => {
+                var prefferLanguageResult = JSON.parse(response);
+                for (var i = 0; i < prefferLanguageResult.length; i++) {
+                    this.collectprefferLanguage = {
                         'label': prefferLanguageResult[i],
                         'value': prefferLanguageResult[i]
                     };
                     this.prefferLanguageList = [...this.prefferLanguageList, this.collectprefferLanguage];
                     this.spinner = false;
-                    }
-                    
-                })
-                .catch((error) => {
-                    console.log('Error:', error);
-                    this.spinner = false;
-                });   
+                }
+
+            })
+            .catch((error) => {
+                console.log('Error:', error);
+                this.spinner = false;
+            });
+
+
+        getRolePicklistValues({ contactId: this.recordid })
+            .then(data => {
+
+                this.roleOptions = [{ label: 'None', value: '' }];
+                this.roleOptions = this.roleOptions.concat(data.map(role => {
+                    return { label: role, value: role };
+                }));
+            })
+            .catch(error => {
+                console.error('Error fetching role picklist values:', error);
+            });
+
+
+    }
+    onchangeSCDetails(event) {
+        if (event.target.name === 'phone') {
+            let phoneNum = event.target.value.trim();
+            // if (phoneNum.charAt(3) === '0') {
+            //     phoneNum = '+44' + phoneNum.slice(4).replace(/\s/g, '');
+            // }
+            phoneNum = this.convertPhoneNumber(phoneNum);
+            this.collectDetails[event.target.name] = phoneNum;
+
+        } else {
+            this.collectDetails[event.target.name] = event.target.value;
+        }
+        if (event.target.name === 'SelectEndUser') {
+            const selectedEndUser = event.detail.value;
+            console.log('selectedEndUser-->', selectedEndUser);
+            console.log('depotOptions-->', JSON.stringify(this.depotOptions));
+            if (selectedEndUser) {
+
+                const filteredDepots = this.parsedResultForDepot.filter(item =>
+                    item.End_User_Account__c && item.End_User_Account__c === selectedEndUser
+                );
+
+                this.relatedDepotOptions = filteredDepots.map(item => ({ label: item.Name, value: item.Id }));
+
+                const endUserName = this.depotOptions.find(
+                    option => option.value === selectedEndUser
+                );
+                console.log('endUserName-->', endUserName);
+                console.log('endUserName.label-->', endUserName.label);
+                if (endUserName && endUserName.label === 'Amazon') {
+                    this.showCortexNumber = true;
+                }else{
+                    this.showCortexNumber = false;
+                }
+
+            } else {
+                this.relatedDepotOptions = [];
+            }
+        }
+
+        if (event.target.name === 'role') {
+            this.collectDetails[event.target.name] = event.target.value;
+        }
+
+        if (event.target.name === 'existingDriver') {
+            this.collectDetails[event.target.name] = event.target.checked;
+        }
     }
 
-    submitSubContractor(){
+    submitSubContractor() {
         this.responseMessage = '';
-        console.log('record Id:-- ', this.recordid);
-        // const isIsuredCorrect = [...this.template.querySelectorAll('.firstNameValid,.lastNameValid,.phoneValid,.emailValid,.depotValid,.plValid')]
-        // .reduce((validSoFar, inputField) => {
-        //     inputField.reportValidity();
-        //     if (!inputField.checkValidity()) {
-        //         inputField.focus(); // Set focus on the first invalid input field
-        //     }
-        //     return validSoFar && inputField.checkValidity();
-        // }, true);
         let allFieldsValid = true;
-        const inputFields = this.template.querySelectorAll('.firstNameValid,.lastNameValid,.phoneValid,.emailValid,.SelectEndUserValid,.depotValid,.plValid');
+        console.log('JSON.stringify(this.collectDetails)-->', JSON.stringify(this.collectDetails));
+        const inputFields = this.template.querySelectorAll('.firstNameValid,.lastNameValid,.phoneValid,.emailValid,.SelectEndUserValid,.depotValid,.plValid,.roleValid');
 
         inputFields.forEach(inputField => {
-            console.log('Invalid field:', inputField.name);
             let value = inputField.value;
-        
+
             if (!inputField.classList.contains('depotValid') && !inputField.classList.contains('plValid') && !inputField.classList.contains('SelectEndUserValid')) {
-                value = value.trim(); 
+                value = value.trim();
             }
-            inputField.value = value; 
+            inputField.value = value;
             inputField.reportValidity();
             if (!inputField.checkValidity()) {
                 allFieldsValid = false;
@@ -163,56 +198,104 @@ export default class NewContractorModal extends LightningElement {
             if (inputField.name === 'phone') {
                 const phoneNum = value.trim();
                 if (phoneNum === '+44') {
-                    // Set custom validity message for invalid phone format
                     inputField.setCustomValidity('Please Confirm Phone Number');
-                    inputField.reportValidity(); // Report the custom validity
-                    allFieldsValid = false; // Set allFieldsValid to false as the phone number is invalid
+                    inputField.reportValidity();
+                    allFieldsValid = false;
                 } else {
-                    // Reset custom validity message if phone number is valid
                     inputField.setCustomValidity('');
                 }
             }
 
-            console.log('allFieldsValid:', allFieldsValid);
-
         });
 
-        if (allFieldsValid) 
-        {
+        if (allFieldsValid) {
 
-        this.spinner = true;
-        
-        this.collectDetails['contactId'] = this.recordid;
-        console.log('collectDetails:-- 1', this.collectDetails);
-        createSubContractor({SCDetails:JSON.stringify(this.collectDetails)})
+            this.spinner = true;
+            this.collectDetails['contactId'] = this.recordid;
+
+            // Check for Duplicate Driver 
+            let duplicateFound;
+            checkExistingApplication({ emailId: this.collectDetails['email'], contactId: this.recordid })
             .then((response) => {
-                console.log('after Update response:--', response);
-                if(response){
-                    this.successResult = true;
+                if (response) {
+                    if (response.isDriverEngaged) {
+                        // Case: Engaged
+                        this.isEngagedDriver = true;
+                        this.isOnboardingDriver = false;
+                    } else {
+                        // Case: In Progress (not Engaged or Disengaged)
+                        this.isEngagedDriver = false;
+                        this.isOnboardingDriver = true;
+                    }
+                    this.duplicationDriverId = '/mcsite/s/driver-profile?recordId='+response.driverId;
+                    this.duplicationDriverName = response.driverName;
+                    this.duplicationResult = true;
+                    this.informationPage = false;
+                    this.spinner = false;
+                    duplicateFound =true;
+                    return;
+                } else {
                     
-                 }else{
-                    this.successResult = false;
-                 }
-                 this.informationPage = false;
-                this.spinner = false;
+                    this.duplicationResult = false;    
+                    setTimeout(() => {
+                        createSubContractor({ SCDetails: JSON.stringify(this.collectDetails) })
+                        .then((response) => {
+                            console.log('response@@' + response);
 
+                            if (response) {
+                                this.successResult = true;
+
+                            } else {
+                                this.errorResult = true;
+                            }
+                            this.informationPage = false;
+                            this.spinner = false;
+
+                        })
+                        .catch((error) => {
+                            console.log('Error while createing the contractor: ', error);
+                            this.errorResult = false;
+                            this.spinner = false;
+                        });
+                    }, 100);
+                }
             })
             .catch((error) => {
-                console.log('Error:', error);
-                this.successResult = false;
+                console.error('Error while Checking for duplication: ', error);
                 this.spinner = false;
             });
+        }
     }
-}
-inviteContractor()
-{
-    this.informationPage = true;
-}   
-handleFinish() {
-    console.log('calling from child');
-    // Fire a custom event to notify the parent component that "Finish" button is clicked
-    const finishEvent = new CustomEvent('finished', { detail: true });
-    this.dispatchEvent(finishEvent);
-}
+    inviteContractor() {
+        this.informationPage = true;
+    }
+
+    handleFinish() {
+        const finishEvent = new CustomEvent('finished', { detail: true });
+        this.dispatchEvent(finishEvent);
+    }
+
+    convertPhoneNumber(phoneNum) {
+        let convertedPhoneNum = '+44' +phoneNum.slice(-10);
+
+        // Remove '+44' or '44' at the start
+        // if (phoneNum.startsWith('+44')) {
+        //     phoneNum = phoneNum.substring(3);
+        // } else if (phoneNum.startsWith('44')) {
+        //     phoneNum = phoneNum.substring(2);
+        // }
+
+        // // Handle different cases
+        // if (phoneNum.startsWith('00')) {
+        //     convertedPhoneNum = '+44' + phoneNum.substring(2); // Remove '00'
+        // } else if (phoneNum.startsWith('0')) {
+        //     convertedPhoneNum = '+44' + phoneNum.substring(1); // Remove leading '0'
+        // } else {
+        //     convertedPhoneNum = '+44' + phoneNum; // Assume missing country code
+        // }
+
+        console.log('convertedPhoneNum -->', convertedPhoneNum);
+        return convertedPhoneNum;
+    }
 
 }

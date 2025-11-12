@@ -64,7 +64,8 @@ video::-webkit-media-controls-timeline {
 
 .confirmButton {
     border-radius: 8px;
-    background-color:#1A98D5;
+    /* background-color:#1A98D5; */
+    background-color: #DB4237;
     padding: 10px 0px;
     width: 100%;
     border: 0px;
@@ -85,6 +86,19 @@ video::-webkit-media-controls-timeline {
     cursor: pointer;
     font-size:15px;
 }
+.confirmbtn_product{
+    border-radius: 8px;
+    background-color:#1A98D5;
+    padding: 10px 13px;
+    width: 100%;
+    border: 0px;
+    color: white;
+    margin-bottom: 10px;
+    max-width: 160px;
+    cursor: pointer;
+    font-size:15px;
+}
+
 .confirmbtn2 {
     justify-content: center;
     display: flex;
@@ -267,14 +281,14 @@ video::-webkit-media-controls-timeline {
     margin-bottom: 8px;
     line-height: 20px;
 }
-.price_data_para {
+/* .price_data_para {
     margin-top: 10px;
-}
+} */
 .price_data_icon {
     display: flex;
 }
 .price_data_icon_right {
-    margin-left: 8px;
+    /* margin-left: 8px; */
     font-size: 15px;
     color: #B2B4C3;
 }
@@ -283,15 +297,16 @@ video::-webkit-media-controls-timeline {
 }
 .price_tag {
     color: #0C101F;
-    font-size: 60px;
+    font-size: 20px;
     font-weight: 600;
-    line-height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 16px;
+    margin-left: auto;
 }
 .price_tag span{
-    font-size: 22px;
+    font-size: 16px;
     margin-left: 8px;
 }
 
@@ -304,7 +319,7 @@ video::-webkit-media-controls-timeline {
 .non_price_grid {
     display: flex;
     width: 100%;
-    height: 700px;
+    max-height: 700px;
     justify-content: center;
     padding-top: 50px;
 }
@@ -480,7 +495,7 @@ margin: 10px;
     padding: 20px 15px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    /* justify-content: center; */
     height: calc(100vh - 70px);
     flex-direction: column;
 }
@@ -496,6 +511,7 @@ margin: 10px;
     font-size: 35px;
     font-weight: 600;
     margin-bottom: 10px;
+    
 }
 
 
@@ -548,7 +564,7 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
 }
 .power_by_logo img{
     width: 100%;
-    max-width: 100px;
+    max-width: 160px;
 }
 @media (max-width: 1399.98px){
     .form64Details {
@@ -559,14 +575,14 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
 
 @media (max-width: 1199.98px){
    
-    .price_tag {
-        font-size: 50px;
-    }
     .Accountancybtn {
         max-width: 140px;
     }
     .Paymentsbtn {
         max-width: 140px;
+    }
+    .accordion--radio {
+        width: 60% !important;
     }
 }
 @media (max-width: 1023px) {
@@ -595,11 +611,9 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
     .price_data {
         padding: 10px;
     }
-    .price_tag {
-        font-size: 35px;
-        line-height: 40px;
+    .accordion--radio {
+        width: 70% !important;
     }
-    
     .Accountancybtn {
         max-width: 100px;
     }
@@ -682,6 +696,9 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
     .congratstitle {
         font-size: 25px;
     }
+    .accordion--radio {
+        width: 90% !important;
+    }
    
 }
 @media (max-width: 519.98px){
@@ -753,6 +770,12 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
     }
     .form64Details{
         padding: 0;
+    }
+    .accordion--radio {
+        width: 100% !important;
+    }
+    .margin_right_10 {
+        margin-right: 10px;
     }
 }
 
@@ -880,9 +903,149 @@ a:hover:not(.slds-button,.slds-dropdown__item>a){
     height: 100px;
   }
   .preview_image {
-    width: 100%;
-    height: 75px;
+    width: 50%;
+    height: 100%;
     size: 100% auto;
     border-radius: 10px;
     object-fit: cover;
+   }
+   .preview_imageDL {
+    width: 50%;
+    height: 100%;
+    size: 100% auto;
+    border-radius: 10px;
+    object-fit: cover;
+   }
+
+
+   .accordion {
+    
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .accordion--radio {
+    background-color: white;
+    width: 50%;
+  }
+
+  .tab__label,
+.tab__close {
+  display: flex;
+  color: #0C101F;;
+  font-size: 20px; 
+  font-weight: bold;
+  cursor: pointer;
+  
 }
+.product_title{
+    font-weight: bold;
+    font-size: 15px; 
+}
+.product_sub_title {
+    font-weight: bold;
+    color: #B2B4C3;
+    font-size: 15px;
+}
+/* .tab__label {
+  justify-content: space-between;
+  padding: 1rem;
+}
+.tab__label::after {
+  content: "\276F";
+  width: 1em;
+  height: 1em;
+  text-align: center;
+  transform: rotate(90deg);
+  transition: all 0.35s;
+} */
+.tab input:checked + .tab__label::after {
+  transform: rotate(270deg);
+}
+.tab__content p {
+  margin: 0;
+}
+.tab__close {
+  justify-content: flex-end;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.tab {
+    position: relative;
+    border-bottom: 1px solid black;
+  }
+  .tab:last-child {
+    border-bottom: unset;
+  }
+  .tab input {
+    position: absolute;
+    opacity: 0;
+    z-index: -1;
+  }
+  .tab__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.35s;
+    
+  }
+  .tab input:checked ~ .tab__content {
+    max-height: 100%;
+  }
+  .tab input:checked ~ .tab__label {
+    border-bottom: 1px solid black;
+    background-color: #B2B4C3 ;
+  }
+
+  /* Arrow animation */
+.tab input:not(:checked)  {
+    animation: bounce .5s infinite;
+  }
+  @keyframes bounce {
+    25% {
+      transform: rotate(90deg) translate(.25rem);
+    }
+    75% {
+      transform: rotate(90deg) translate(-.25rem);
+    }
+  }
+
+  .gconnect_price{
+    display: flex;
+    justify-content: center;
+  }
+
+  .tab__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 0.5rem;
+  }
+  .arrow::before {
+    content: "\276F"; /* Unicode arrow */
+    display: inline-block;
+    transform: rotate(0deg);
+    transition: all 0.35s;
+    font-size: 1.2rem;
+  }
+
+  .tab__label .arrow {
+    content: "\276F";
+    display: inline-block;
+    /* width: 1em;
+    height: 1em; */
+    transform: rotate(90deg);
+    transition: all 0.35s;
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+  }
+  
+  .tab input:checked + .tab__label .arrow {
+    transform: rotate(270deg);
+  }
+
+  .screenBody{
+    max-width: 700px;;
+  }

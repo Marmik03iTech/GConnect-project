@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For CORE list views this contains the query provided by the core Salesforce list view. For MANUAL list views the query must be supplied. For TOOLING or METADATA list views this is not required. --></help>
+    <label><!-- ListView Query --></label>
+    <name>simpli_lv__Core_ListView_Query__c</name>
+</CustomFieldTranslation>

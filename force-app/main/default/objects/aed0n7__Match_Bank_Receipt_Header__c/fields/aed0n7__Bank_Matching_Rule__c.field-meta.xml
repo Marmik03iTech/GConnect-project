@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Matching_Rule__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Bank Matching Rule</label>
     <referenceTo>aed0n7__Bank_Matching_Rule__c</referenceTo>
     <relationshipLabel>Match Bank Receipt Header</relationshipLabel>

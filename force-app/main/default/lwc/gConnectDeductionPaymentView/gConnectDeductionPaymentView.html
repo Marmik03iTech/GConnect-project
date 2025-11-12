@@ -1,0 +1,78 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-edit-modal">
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header dialogueHeader">
+                <h2 class="slds-text-heading_medium custom-header">Payment Report of </h2>
+                <h3 class="slds-text-heading_medium custom-header"> {deductionData.Name}</h3>
+                <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                    onclick={handleCloseModal}>
+                    <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                </button>
+            </header>
+            <!-- Spinner for loading -->
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                    </lightning-spinner>
+                </template>
+
+            <!-- Modal Content -->
+            <div class="slds-modal__content slds-p-around_medium inputbold">
+                <div class="slds-grid slds-wrap" style="font-size: medium;margin-bottom: 10px;">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>Total Deduction Amount: £ {deductionData.frmtTotalAmount}</strong></p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2" style="text-align: right;">
+                        <p><strong>Status: {deductionData.Status__c}</strong></p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="table-section">
+                            <div class="incident-log-data">
+                                <div class="incident-log-div" style="overflow-x:auto">
+                                    <table class="incident-log-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="table-col" style="width: 20%;">Ref.</th>
+                                                <th scope="table-col" style="width: 20%;">Payment Date</th>
+                                                <th scope="table-col" style="width: 20%;">Pay Amount</th>
+                                                <th scope="table-col" style="width: 20%;">Method</th>
+                                                <th scope="table-col" style="width: 20%;">Invoice No.</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="incident-record-data">
+                                            <template if:true={paymentLogsAvailiable}>
+                                                <template for:each={paymentDataList} for:item="record" for:index="index">
+                                                    <tr key={record.Id}>
+                                                        <td>{record.Name}</td>
+                                                        <td>{record.frmatPaymentDate}</td>
+                                                        <td>£ {record.frmtPayAmount}</td>
+                                                        <td>{record.Method__c}</td>
+                                                        <td>{record.Invoice_Name}</td>
+                                                    </tr>
+                                                </template>
+                                            </template>
+                                            <template if:false={paymentLogsAvailiable}>
+                                                <tr>
+                                                    <td colspan="6"
+                                                        style="font-weight: bold;color: var(--color-primary);font-family: sans-serif;">
+                                                        No payment logs available.</td>
+                                                </tr>
+                                            </template>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="slds-modal__footer centered-footer dialogueFooter">
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" lwc-6s4a14fm8fm=""></div>
+</template>

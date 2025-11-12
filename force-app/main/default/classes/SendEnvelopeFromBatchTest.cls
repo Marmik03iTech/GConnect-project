@@ -18,7 +18,8 @@ private class SendEnvelopeFromBatchTest {
     */
     @isTest
     static void testSendEnvelope_Exception() {
-        Account testAccount = new Account(Name = 'Test Account');
+        Account testAccount = new Account(Name = 'Test Account',Bank_Account_No__c = '12345678',Emergency_Contract_Telephone_Number__c ='01234567891',
+                                          Sort_Code__c = '123456');
         insert testAccount;
         
         Id accountId = testAccount.Id;

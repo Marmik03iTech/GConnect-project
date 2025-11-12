@@ -3,7 +3,9 @@ private class SetFileVisibilityForAccountsTest {
 
     static testMethod void testFileVisibilityForAccounts() {
         // Create test Account
-        Account testAccount = new Account(Name = 'Test Account');
+        Account testAccount = new Account(Name = 'Test Account',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert testAccount;
         
         // Create test ContentDocumentLink related to the Account

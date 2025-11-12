@@ -17,5 +17,10 @@
     <columns>aed0n7__Company__c</columns>
     <columns>aed0n7__Source_Currency__c</columns>
     <filterScope>Everything</filterScope>
+    <filters>
+        <field>aedCn7__Client_Account__c</field>
+        <operation>contains</operation>
+        <value>Alex</value>
+    </filters>
     <label>All</label>
 </ListView>

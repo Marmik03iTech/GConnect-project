@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__Selected_Record_Visibility__c</fullName>
+    <defaultValue>&quot;Always displayed&quot;</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Indicates how many records need to be selected on a list view before the action becomes available.</description>
+    <inlineHelpText>Indicates how many records need to be selected on a list view before the action becomes available.</inlineHelpText>
+    <label>Selected Record Visibility</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Always displayed</fullName>
+                <default>false</default>
+                <label>Always displayed</label>
+            </value>
+            <value>
+                <fullName>Displayed if multiple records are selected</fullName>
+                <default>false</default>
+                <label>Displayed if multiple records are selected</label>
+            </value>
+            <value>
+                <fullName>Displayed if no records are selected</fullName>
+                <default>false</default>
+                <label>Displayed if no records are selected</label>
+            </value>
+            <value>
+                <fullName>Displayed if one or more records are selected</fullName>
+                <default>false</default>
+                <label>Displayed if one or more records are selected</label>
+            </value>
+            <value>
+                <fullName>Displayed if one record is selected</fullName>
+                <default>false</default>
+                <label>Displayed if one record is selected</label>
+            </value>
+            <value>
+                <fullName>Displayed if zero or one record is selected</fullName>
+                <default>false</default>
+                <label>Displayed if zero or one record is selected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

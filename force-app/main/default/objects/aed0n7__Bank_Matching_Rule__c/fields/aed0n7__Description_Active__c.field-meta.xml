@@ -3,7 +3,6 @@
     <fullName>aed0n7__Description_Active__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Description Active</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

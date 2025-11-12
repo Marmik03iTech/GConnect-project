@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Style Style --></label>
+    <name>simpli_lv__Style_Style__c</name>
+    <picklistValues>
+        <masterLabel>Italic</masterLabel>
+        <translation><!-- Italic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Normal</masterLabel>
+        <translation><!-- Normal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oblique</masterLabel>
+        <translation><!-- Oblique --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unset</masterLabel>
+        <translation><!-- Unset --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

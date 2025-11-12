@@ -3,7 +3,6 @@
     <fullName>aed0n7__Amount__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Amount</label>
     <referenceTo>aed0n7__Chart_Of_Accounts__c</referenceTo>
     <relationshipLabel>Purchase Refund Transactions</relationshipLabel>

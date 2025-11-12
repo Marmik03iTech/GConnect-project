@@ -3,7 +3,6 @@
     <fullName>aedCn7__Client_Nominal_Codes__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Nominal Codes</label>
     <referenceTo>aed0n7__Chart_Of_Accounts__c</referenceTo>
     <relationshipLabel>Products (Client Nominal Codes)</relationshipLabel>

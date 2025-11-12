@@ -27,7 +27,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>SendFirstSMS</name>
@@ -49,11 +49,11 @@
         <inputParameters>
             <name>phone</name>
             <value>
-                <elementReference>$Record.Phone</elementReference>
+                <elementReference>$Record.Phone__c</elementReference>
             </value>
         </inputParameters>
         <nameSegment>SendReminderController</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>SendSecondEmail</name>
@@ -82,7 +82,7 @@
             </value>
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>SendSecondSMS</name>
@@ -104,11 +104,11 @@
         <inputParameters>
             <name>phone</name>
             <value>
-                <elementReference>$Record.Phone</elementReference>
+                <elementReference>$Record.Phone__c</elementReference>
             </value>
         </inputParameters>
         <nameSegment>SendReminderController</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>SendThirdSMS</name>
@@ -127,13 +127,14 @@
         <inputParameters>
             <name>phone</name>
             <value>
-                <elementReference>$Record.Phone</elementReference>
+                <elementReference>$Record.Phone__c</elementReference>
             </value>
         </inputParameters>
         <nameSegment>SendReminderController</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>First_If_Onboarding</name>
         <label>First If Onboarding</label>
@@ -148,13 +149,6 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Onboarding</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.RecordType.Name</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Client</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -201,13 +195,6 @@
                     <stringValue>Onboarding</stringValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>$Record.RecordType.Name</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Client</stringValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>SendSecondSMS</targetReference>
             </connector>
@@ -252,13 +239,6 @@
                     <stringValue>Onboarding</stringValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>$Record.RecordType.Name</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Client</stringValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>SendThirdSMS</targetReference>
             </connector>
@@ -290,7 +270,7 @@
     <start>
         <locationX>442</locationX>
         <locationY>50</locationY>
-        <object>Account</object>
+        <object>Application__c</object>
         <recordTriggerType>Create</recordTriggerType>
         <scheduledPaths>
             <name>First_Reminder</name>

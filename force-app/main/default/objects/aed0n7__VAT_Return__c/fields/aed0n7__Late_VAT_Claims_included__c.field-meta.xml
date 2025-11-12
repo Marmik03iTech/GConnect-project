@@ -3,7 +3,6 @@
     <fullName>aed0n7__Late_VAT_Claims_included__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Late VAT Claims included</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

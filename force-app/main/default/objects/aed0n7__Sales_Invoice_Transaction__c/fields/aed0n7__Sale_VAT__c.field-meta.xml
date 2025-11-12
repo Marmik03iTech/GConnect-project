@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sale_VAT__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Sale VAT</label>
     <referenceTo>aed0n7__VAT__c</referenceTo>
     <relationshipLabel>Sales Invoice Transactions</relationshipLabel>

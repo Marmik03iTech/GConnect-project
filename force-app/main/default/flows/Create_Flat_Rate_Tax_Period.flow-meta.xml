@@ -1,0 +1,1071 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Feb_May_Aug_Nov_quarter_dates</name>
+        <label>Assign Feb/May/Aug/Nov quarter dates</label>
+        <locationX>666</locationX>
+        <locationY>684</locationY>
+        <assignmentItems>
+            <assignToReference>CalculatedFirstQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FirstQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedSecondQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SecondQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedThirdQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ThirdQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedFourthQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FourthQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>accountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>companyId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.aed0n7__Company__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Compare_each_Calculated_Date_to_Today</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Financial_Year</name>
+        <label>Assign Financial Year</label>
+        <locationX>886</locationX>
+        <locationY>1392</locationY>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Financial_Year__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Financial_Year.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>flatRateTaxPeriodCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>taxPeriodRecord</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Flat_Rate_Tax_Period</name>
+        <label>Assign Flat Rate Tax Period</label>
+        <locationX>270</locationX>
+        <locationY>984</locationY>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_From_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FromDateFirstQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_To_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ToDateFirstQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Filing_Frequency__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Quarterly</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Period__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vatPeriodFirstQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Return_Deadline__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>VATReturnDeadlineFirstQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Company__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>companyId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Jan_Apr_Jul_Oct_quarter_dates</name>
+        <label>Assign Jan/Apr/Jul/Oct quarter dates</label>
+        <locationX>402</locationX>
+        <locationY>684</locationY>
+        <assignmentItems>
+            <assignToReference>CalculatedFirstQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FirstQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedSecondQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SecondQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedThirdQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ThirdQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedFourthQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FourthQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>accountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>companyId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.aed0n7__Company__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Compare_each_Calculated_Date_to_Today</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Mar_Jun_Sep_Dec_quarter_dates</name>
+        <label>Assign Mar/Jun/Sep/Dec quarter dates</label>
+        <locationX>930</locationX>
+        <locationY>684</locationY>
+        <assignmentItems>
+            <assignToReference>CalculatedFirstQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FirstQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedSecondQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SecondQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedThirdQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ThirdQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CalculatedFourthQuarterDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FourthQuarterDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>accountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>companyId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_account_records.aed0n7__Company__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Compare_each_Calculated_Date_to_Today</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Assign_Flat_Rate_Tax_Period</name>
+        <label>Assign Flat Rate Tax Period</label>
+        <locationX>534</locationX>
+        <locationY>984</locationY>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_From_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FromDateSecondQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_To_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ToDateSecondQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Filing_Frequency__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Quarterly</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Period__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vatPeriodSecondQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Return_Deadline__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>VATReturnDeadlineSecondQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Company__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>companyId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_2_of_Assign_Flat_Rate_Tax_Period</name>
+        <label>Assign Flat Rate Tax Period</label>
+        <locationX>798</locationX>
+        <locationY>984</locationY>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_From_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FromDateThirdQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_To_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ToDateThirdQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Filing_Frequency__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Quarterly</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Period__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vatPeriodThirdQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Return_Deadline__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>VATReturnDeadlineThirdQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Company__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>companyId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_3_of_Assign_Flat_Rate_Tax_Period</name>
+        <label>Assign Flat Rate Tax Period</label>
+        <locationX>1062</locationX>
+        <locationY>984</locationY>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_From_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FromDateFourthQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_To_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ToDateFourthQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Filing_Frequency__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Quarterly</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Period__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vatPeriodFourthQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_VAT_Return_Deadline__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>VATReturnDeadlineFourthQuarter</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>taxPeriodRecord.aedCn7__CL_Company__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>companyId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_for_VAT_Quarter_Picklist</name>
+        <label>Check for  VAT Quarter Picklist</label>
+        <locationX>798</locationX>
+        <locationY>576</locationY>
+        <defaultConnector>
+            <targetReference>Compare_each_Calculated_Date_to_Today</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_VAT_quarter_is_Jan_Apr_Jul_Oct</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_account_records.aedCn7__VAT_Quarter__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Jan/Apr/Jul/Oct</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Jan_Apr_Jul_Oct_quarter_dates</targetReference>
+            </connector>
+            <label>Is VAT quarter is Jan/Apr/Jul/Oct</label>
+        </rules>
+        <rules>
+            <name>Is_VAT_quarter_is_Feb_May_Aug_Nov</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_account_records.aedCn7__VAT_Quarter__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Feb/May/Aug/Nov</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Feb_May_Aug_Nov_quarter_dates</targetReference>
+            </connector>
+            <label>Is VAT quarter is Feb/May/Aug/Nov</label>
+        </rules>
+        <rules>
+            <name>Is_VAT_quarter_is_Mar_Jun_Sep_Dec</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_account_records.aedCn7__VAT_Quarter__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mar/Jun/Sep/Dec</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Mar_Jun_Sep_Dec_quarter_dates</targetReference>
+            </connector>
+            <label>Is VAT quarter is Mar/Jun/Sep/Dec</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Compare_each_Calculated_Date_to_Today</name>
+        <label>Compare each Calculated Date to Today</label>
+        <locationX>798</locationX>
+        <locationY>876</locationY>
+        <defaultConnector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>First_Quarte_Date_Compare</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CalculatedFirstQuarterDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <dateValue>2025-02-26</dateValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Flat_Rate_Tax_Period</targetReference>
+            </connector>
+            <label>First Quarte Date Compare</label>
+        </rules>
+        <rules>
+            <name>Second_Quarter_Date_Compare</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CalculatedSecondQuarterDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>TodayDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Assign_Flat_Rate_Tax_Period</targetReference>
+            </connector>
+            <label>Second Quarter Date Compare</label>
+        </rules>
+        <rules>
+            <name>Third_Quarter_Date_Compare</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CalculatedThirdQuarterDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>TodayDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Assign_Flat_Rate_Tax_Period</targetReference>
+            </connector>
+            <label>Third Quarter Date Compare</label>
+        </rules>
+        <rules>
+            <name>Fourth_Quarter_Date_Compare</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CalculatedFourthQuarterDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <dateValue>2025-09-01</dateValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_3_of_Assign_Flat_Rate_Tax_Period</targetReference>
+            </connector>
+            <label>Fourth Quarter Date Compare</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>compare_tax_period_From_Date_year_and_FY_from_Date_Year</name>
+        <label>compare tax period From Date year and FY from Date Year</label>
+        <locationX>1018</locationX>
+        <locationY>1284</locationY>
+        <defaultConnector>
+            <targetReference>Loop_Financial_Year</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>if_equal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>taxPeriodFromDateYear</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>FYStartDateYear</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Financial_Year</targetReference>
+            </connector>
+            <label>if equal</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_flatRateTaxPeriodCollection_is_not_null</name>
+        <label>If flatRateTaxPeriodCollection is not null</label>
+        <locationX>182</locationX>
+        <locationY>1752</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>flatRateTaxPeriodCollection_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>flatRateTaxPeriodCollection</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Create_Flat_Rate_Tax_Period_Records</targetReference>
+            </connector>
+            <label>flatRateTaxPeriodCollection not null</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>calculatedDate</name>
+        <dataType>Date</dataType>
+        <expression>DATE(YEAR(TODAY()),2,15)</expression>
+    </formulas>
+    <formulas>
+        <name>FirstQuarterDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+    ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Mar/Jun/Sep/Dec&quot;),
+    DATE(YEAR(TODAY()), 2, 26),
+    IF(
+        ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Jan/Apr/Jul/Oct&quot;),
+        DATE(
+            YEAR(TODAY()) - IF(MONTH(TODAY()) &lt; 12, 1, 0), 
+            12, 
+            1
+        ),
+        IF(
+            ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Feb/May/Aug/Nov&quot;),
+            DATE(YEAR(TODAY()), 1, 1),
+            NULL
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FourthQuarterDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+    ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Mar/Jun/Sep/Dec&quot;),
+    DATE(YEAR(TODAY()),11, 1),
+    IF(
+        ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Jan/Apr/Jul/Oct&quot;),
+        DATE(YEAR(TODAY()), 9, 1),
+        IF(
+            ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Feb/May/Aug/Nov&quot;),
+            DATE(YEAR(TODAY()), 10, 1),
+            NULL
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FromDateFirstQuarter</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+    MONTH({!CalculatedFirstQuarterDate}) = 12, 
+    DATE(YEAR({!CalculatedFirstQuarterDate}) + 1, 1, 1), 
+    DATE(YEAR({!CalculatedFirstQuarterDate}), MONTH({!CalculatedFirstQuarterDate}) + 1, 1)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FromDateFourthQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedFourthQuarterDate}),
+    MONTH({!CalculatedFourthQuarterDate}) + 1,
+    1
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FromDateSecondQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedSecondQuarterDate}),
+    MONTH({!CalculatedSecondQuarterDate}) + 1,
+    1
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FromDateThirdQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedThirdQuarterDate}),
+    MONTH({!CalculatedThirdQuarterDate}) + 1,
+    1
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FYStartDateYear</name>
+        <dataType>Number</dataType>
+        <expression>YEAR({!Loop_Financial_Year.aed0n7__Start_Date__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>SecondQuarterDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+    ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Mar/Jun/Sep/Dec&quot;),
+    DATE(YEAR(TODAY()), 5, 1),
+    IF(
+        ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Jan/Apr/Jul/Oct&quot;),
+        DATE(YEAR(TODAY()), 3, 1),
+        IF(
+            ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Feb/May/Aug/Nov&quot;),
+            DATE(YEAR(TODAY()), 4, 1),
+            NULL
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>taxPeriodFromDateYear</name>
+        <dataType>Number</dataType>
+        <expression>YEAR({!taxPeriodRecord.aedCn7__CL_From_Date__c})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>ThirdQuarterDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+    ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Mar/Jun/Sep/Dec&quot;),
+    DATE(YEAR(TODAY()), 8, 1),
+    IF(
+        ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Jan/Apr/Jul/Oct&quot;),
+        DATE(YEAR(TODAY()), 6, 1),
+        IF(
+            ISPICKVAL({!Loop_account_records.aedCn7__VAT_Quarter__c}, &quot;Feb/May/Aug/Nov&quot;),
+            DATE(YEAR(TODAY()), 7, 1),
+            NULL
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ToDateFirstQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedFirstQuarterDate}) + IF(MONTH({!CalculatedFirstQuarterDate}) + 4 &gt; 12, 1, 0),
+    MOD(MONTH({!CalculatedFirstQuarterDate}) + 4 - 1, 12) + 1,
+    1
+) - 1</expression>
+    </formulas>
+    <formulas>
+        <name>ToDateFourthQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedFourthQuarterDate}) + IF(MONTH({!CalculatedFourthQuarterDate}) + 4 &gt; 12, 1, 0),
+    MOD(MONTH({!CalculatedFourthQuarterDate}) + 4 - 1, 12) + 1,
+    1
+) - 1</expression>
+    </formulas>
+    <formulas>
+        <name>ToDateSecondQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedSecondQuarterDate}) + IF(MONTH({!CalculatedSecondQuarterDate}) + 4 &gt; 12, 1, 0),
+    MOD(MONTH({!CalculatedSecondQuarterDate}) + 4 - 1, 12) + 1,
+    1
+) - 1</expression>
+    </formulas>
+    <formulas>
+        <name>ToDateThirdQuarter</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+    YEAR({!CalculatedThirdQuarterDate}) + IF(MONTH({!CalculatedThirdQuarterDate}) + 4 &gt; 12, 1, 0),
+    MOD(MONTH({!CalculatedThirdQuarterDate}) + 4 - 1, 12) + 1,
+    1
+) - 1</expression>
+    </formulas>
+    <formulas>
+        <name>TodayDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>TodayYear</name>
+        <dataType>Number</dataType>
+        <expression>YEAR(TODAY())</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>vatPeriodFirstQuarter</name>
+        <dataType>String</dataType>
+        <expression>CASE(MONTH({!FromDateFirstQuarter}),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>vatPeriodFourthQuarter</name>
+        <dataType>String</dataType>
+        <expression>CASE(MONTH({!FromDateFourthQuarter}),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>vatPeriodSecondQuarter</name>
+        <dataType>String</dataType>
+        <expression>CASE(MONTH({!FromDateSecondQuarter}),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>vatPeriodThirdQuarter</name>
+        <dataType>String</dataType>
+        <expression>CASE(MONTH({!FromDateThirdQuarter}),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>VATReturnDeadlineFirstQuarter</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!ToDateFirstQuarter}, 1) + 7</expression>
+    </formulas>
+    <formulas>
+        <name>VATReturnDeadlineFourthQuarter</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!ToDateFourthQuarter}, 1) + 7</expression>
+    </formulas>
+    <formulas>
+        <name>VATReturnDeadlineSecondQuarter</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!ToDateSecondQuarter}, 1) + 7</expression>
+    </formulas>
+    <formulas>
+        <name>VATReturnDeadlineThirdQuarter</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!ToDateThirdQuarter}, 1) + 7</expression>
+    </formulas>
+    <interviewLabel>Create Flat Rate Tax Period {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Create Flat Rate Tax Period</label>
+    <loops>
+        <name>Loop_account_records</name>
+        <label>Loop account records</label>
+        <locationX>182</locationX>
+        <locationY>468</locationY>
+        <collectionReference>Get_account_records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Check_for_VAT_Quarter_Picklist</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>If_flatRateTaxPeriodCollection_is_not_null</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Financial_Year</name>
+        <label>Loop Financial Year</label>
+        <locationX>798</locationX>
+        <locationY>1176</locationY>
+        <collectionReference>Get_Financial_Year_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>compare_tax_period_From_Date_year_and_FY_from_Date_Year</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Loop_account_records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Flat_Rate_Tax_Period_Records</name>
+        <label>Create Flat Rate Tax Period Records</label>
+        <locationX>50</locationX>
+        <locationY>1860</locationY>
+        <inputReference>flatRateTaxPeriodCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_account_records</name>
+        <label>Get account records</label>
+        <locationX>182</locationX>
+        <locationY>252</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Financial_Year_Records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>aedCn7__VAT_Registered__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>VAT Registered</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>aedCn7__Client_VAT_Number__c</field>
+            <operator>NotEqualTo</operator>
+        </filters>
+        <filters>
+            <field>aedCn7__VAT_Quarter__c</field>
+            <operator>NotEqualTo</operator>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Financial_Year_Records</name>
+        <label>Get Financial Year Records</label>
+        <locationX>182</locationX>
+        <locationY>360</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_account_records</targetReference>
+        </connector>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>aed0n7__Financial_Year__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_account_records</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2025-02-27</startDate>
+            <startTime>00:15:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>accountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>CalculatedFirstQuarterDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>CalculatedFourthQuarterDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>CalculatedSecondQuarterDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>CalculatedThirdQuarterDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>companyId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>currentItem_Financial_Year_Collection</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>aed0n7__Financial_Year__c</objectType>
+    </variables>
+    <variables>
+        <name>FinancialYearId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>flatRateTaxPeriodCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>aedCn7__Flat_Rate_VAT_Period_Config__c</objectType>
+    </variables>
+    <variables>
+        <name>FlatRateTaxPeriodCreateDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>taxPeriodRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>aedCn7__Flat_Rate_VAT_Period_Config__c</objectType>
+    </variables>
+</Flow>

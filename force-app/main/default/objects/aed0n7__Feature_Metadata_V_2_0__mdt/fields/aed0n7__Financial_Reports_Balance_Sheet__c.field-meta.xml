@@ -3,7 +3,6 @@
     <fullName>aed0n7__Financial_Reports_Balance_Sheet__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Financial Reports-Balance Sheet</label>
     <type>Checkbox</type>

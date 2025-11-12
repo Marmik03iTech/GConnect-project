@@ -3,7 +3,6 @@
     <fullName>aed0n7__Feature_CheckBox__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Feature CheckBox</label>
     <type>Checkbox</type>

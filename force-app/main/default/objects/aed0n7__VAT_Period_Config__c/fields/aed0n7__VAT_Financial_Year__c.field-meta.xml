@@ -3,7 +3,6 @@
     <fullName>aed0n7__VAT_Financial_Year__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Financial Year</inlineHelpText>
     <label>Financial Year</label>
     <referenceTo>aed0n7__Financial_Year__c</referenceTo>

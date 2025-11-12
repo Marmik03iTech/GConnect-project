@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Corbel';
+  src: url('/resource/CorbelFont/CORBEL.woff2?orgId=00DS9000002bWsb') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Corbel';
+  src: url('/resource/CorbelFont/CorbelBold.woff2?orgId=00DS9000002bWsb') format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'calibri';
+  src: url('/resource/CorbelFont/calibri.woff2?orgId=00DS9000002bWsb') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'calibri';
+  src: url('/resource/CorbelFont/calibribold.woff2?orgId=00DS9000002bWsb') format('woff2');
+  font-weight: 700;
+}

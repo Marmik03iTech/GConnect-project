@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__VAT_Effective_Date__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Enter the VAT&apos;s effective date.</inlineHelpText>
     <label>VAT Effective Date</label>
     <required>false</required>

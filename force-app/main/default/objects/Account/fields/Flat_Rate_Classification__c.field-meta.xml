@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Flat_Rate_Classification__c</fullName>
-    <externalId>false</externalId>
     <label>Flat Rate Classification</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -14,6 +13,11 @@
                 <fullName>Transport or storage, including couriers, freight, removals and taxis</fullName>
                 <default>false</default>
                 <label>Transport or storage, including couriers, freight, removals and taxis</label>
+            </value>
+            <value>
+                <fullName>Low Cost Trader</fullName>
+                <default>false</default>
+                <label>Low Cost Trader</label>
             </value>
             <value>
                 <fullName>Hairdressing or other beauty treatment services</fullName>

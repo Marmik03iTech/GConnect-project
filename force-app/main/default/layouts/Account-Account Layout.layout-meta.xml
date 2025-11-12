@@ -46,15 +46,19 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Pay_back_FRS_Income__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Pay_back_VAT_Liability__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
                 <field>Emergency_Contact_Relationship__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>UTR_Registration_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>VAT_Registration_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Generate_ID_Prod__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -97,6 +101,10 @@
                     <showTitle>true</showTitle>
                     <size>SMALL</size>
                 </reportChartComponent>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>HMRC_Comment_UTR__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -246,6 +254,10 @@
         </quickActionListItems>
     </quickActionList>
     <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>aedCn7__VAT_Only_Client_Sales_Invoice__c.aedCn7__CL_Account__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>FULL_NAME</fields>
         <fields>CONTACT.TITLE</fields>
         <fields>CONTACT.EMAIL</fields>
@@ -297,14 +309,6 @@
         <relatedList>RelatedAccountCampaignList</relatedList>
     </relatedLists>
     <relatedLists>
-        <fields>CAMPAIGN.NAME</fields>
-        <fields>OPPORTUNITY.NAME</fields>
-        <fields>OPPORTUNITY.AMOUNT</fields>
-        <fields>REVENUE_SHARE</fields>
-        <fields>CONTACT.NAME</fields>
-        <relatedList>RelatedCampaignInfluence2List</relatedList>
-    </relatedLists>
-    <relatedLists>
         <relatedList>RelatedContentNoteList</relatedList>
     </relatedLists>
     <relatedLists>
@@ -347,6 +351,10 @@
         <fields>Main_Contractor__c</fields>
         <fields>Docusign_Template_Id__c</fields>
         <relatedList>MainContractorEndUserAssociation__c.End_User__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>FRSI_Crystallisation__c.Account__c</relatedList>
     </relatedLists>
     <relatedObjects>ParentId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Urgent: Complete Your Verification to Activate Your Account</name>
+    <style>none</style>
+    <subject>Urgent: Please Complete Your Yoti Verification</subject>
+    <textOnly>Complete Your Yoti Registration Email Template
+
+Hi {!YotiIDV__IDV_Session__c.Account_First_Name__c},
+
+This is a friendly but urgent reminder that we need you to complete your AML and KYC checks with Yoti to activate your account. Please ensure you have your identification and proof of address ready before starting the process.
+
+Identity verification options:
+
+- Passport
+- Driving Licence
+- National ID
+
+Address verification options:
+
+- Council Tax Bill
+- Utility Bill
+- Phone Bill
+- Bank Statement
+
+Here’s the link to complete your registration:  {!YotiIDV__IDV_Session__c.YotiIDV__Session_URL__c}
+
+Let us know if there’s anything we can assist you with.
+
+Best regards,
+
+The Generate Connect Team
+
+Generate Connect
+
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

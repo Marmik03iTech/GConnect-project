@@ -3,7 +3,6 @@
     <fullName>aed0n7__Submitted_By__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Submitted By</label>
     <referenceTo>User</referenceTo>
     <relationshipName>VAT_Return</relationshipName>

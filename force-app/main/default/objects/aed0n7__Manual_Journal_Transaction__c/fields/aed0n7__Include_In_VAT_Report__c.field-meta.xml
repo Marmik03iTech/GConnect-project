@@ -3,7 +3,6 @@
     <fullName>aed0n7__Include_In_VAT_Report__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Include In VAT Report</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

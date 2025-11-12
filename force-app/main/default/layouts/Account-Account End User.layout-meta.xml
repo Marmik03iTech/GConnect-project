@@ -58,11 +58,15 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Pay_back_FRS_Income__c</field>
+                <field>UTR_Registration_Status__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Pay_back_VAT_Liability__c</field>
+                <field>VAT_Registration_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Generate_ID_Prod__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -121,6 +125,10 @@
                     <showTitle>true</showTitle>
                     <size>SMALL</size>
                 </reportChartComponent>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>HMRC_Comment_UTR__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -289,6 +297,13 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Application__c</fields>
+        <fields>Depot__c</fields>
+        <fields>SC_Status__c</fields>
+        <relatedList>Associate__c.End_User__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
         <fields>Main_Contractor__c</fields>
         <fields>aed0n7__Description__c</fields>
         <fields>CREATED_DATE</fields>
@@ -301,6 +316,10 @@
         <relatedList>MainContractorEndUserAssociation__c.End_User__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>aedCn7__VAT_Only_Client_Sales_Invoice__c.aedCn7__CL_Account__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>TASK.SUBJECT</fields>
         <fields>TASK.WHO_NAME</fields>
         <fields>ACTIVITY.TASK</fields>
@@ -309,6 +328,10 @@
         <fields>CORE.USERS.FULL_NAME</fields>
         <fields>TASK.WHAT_NAME</fields>
         <relatedList>RelatedHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>FRSI_Crystallisation__c.Account__c</relatedList>
     </relatedLists>
     <relatedObjects>ParentId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>

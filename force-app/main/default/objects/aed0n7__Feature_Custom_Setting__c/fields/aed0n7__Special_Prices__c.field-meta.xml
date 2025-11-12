@@ -3,7 +3,6 @@
     <fullName>aed0n7__Special_Prices__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Special Prices</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

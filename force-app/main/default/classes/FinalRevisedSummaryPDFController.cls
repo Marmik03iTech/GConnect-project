@@ -5,7 +5,7 @@ public class FinalRevisedSummaryPDFController {
     public Decimal grandTotalVat { get; private set; }
     public Decimal grandTotalAmount { get; private set; }
     
-    // Constructor
+    
     public FinalRevisedSummaryPDFController(ApexPages.StandardSetController controller) {
         
         aggregatedResults = new List<AggregatedResult>();
@@ -14,7 +14,7 @@ public class FinalRevisedSummaryPDFController {
         grandTotalAmount = 0;
         aggregateData();
     }
-    
+    // Wrapper class for end user aggregation
     public class AggregatedResult {
         public String endUserName { get; set; }
         public List<AnalysisWrapper> analysisList { get; set; }
@@ -39,6 +39,7 @@ public class FinalRevisedSummaryPDFController {
         }
     }
     
+    // Wrapper class for individual analysis lines
     public class AnalysisWrapper {
         public String analysisName { get; set; }
         public Decimal totalNetAmount { get; set; }
@@ -51,14 +52,14 @@ public class FinalRevisedSummaryPDFController {
             this.vat = vat;
             this.totalAmount = calculateTotalAmount(totalNetAmount, vat);
         }
-
+        
         private Decimal calculateTotalAmount(Decimal netAmount, Decimal vatAmount) {
             netAmount = (netAmount == null) ? 0 : netAmount; // Default netAmount to 0 if null
             vatAmount = (vatAmount == null) ? 0 : vatAmount; // Default VAT to 0 if null
             return netAmount + vatAmount;
         }
     }
-    
+    // Aggregate invoice data by End User and Analysis
     public void aggregateData() {
         
         
@@ -104,24 +105,25 @@ public class FinalRevisedSummaryPDFController {
             if (!found) {
                 aggregatedResult.analysisList.add(new AnalysisWrapper(analysisName, netAmount, vat));
             }
-
-            // Update the total sums
+            
+            // Update the aggregated totals for this end user
             aggregatedResult.totalNetAmount += netAmount;
             aggregatedResult.totalVat += vat;
             aggregatedResult.totalAmount += netAmount + vat;
         }
-        
+        // Update grand totals
         for (AggregatedResult result : aggregatedResultsMap.values()) {
             grandTotalNetAmount += result.totalNetAmount;
             grandTotalVat += result.totalVat;
             grandTotalAmount += result.totalAmount;
         }
-
+        
         aggregatedResults.addAll(aggregatedResultsMap.values());
     }
     
     
-     private String formatDate(Date formatdate) {
+    // Helper method to format dates
+    private String formatDate(Date formatdate) {
         if (formatdate == null) return '';
         DateTime dt = DateTime.newInstance(formatdate.year(), formatdate.month(), formatdate.day());
         

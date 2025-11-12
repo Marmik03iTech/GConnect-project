@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Holds the apex class which is used to handle list view processing. This class must be extended from ListViewCustomAbstract --></help>
+    <label><!-- Custom Apex Class --></label>
+    <name>simpli_lv__Custom_Apex_Class__c</name>
+</CustomFieldTranslation>

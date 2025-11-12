@@ -3,7 +3,6 @@
     <fullName>aed0n7__Reverse_Sign_in_Management_Reports__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Makes debit balances negative and credit balances positive in the Financial Reports</inlineHelpText>
     <label>Reverse Sign in Management Reports</label>
     <trackHistory>true</trackHistory>

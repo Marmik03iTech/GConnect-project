@@ -3,7 +3,6 @@
     <fullName>aed0n7__Balance_Sheet_Report_Job__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Balance Sheet Report Job</label>
     <referenceTo>aed0n7__Balance_Sheet_Report_Job__c</referenceTo>
     <relationshipLabel>Balance Sheet Report Detai</relationshipLabel>

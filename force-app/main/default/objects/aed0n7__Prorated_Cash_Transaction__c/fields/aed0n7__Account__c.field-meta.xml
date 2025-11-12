@@ -3,7 +3,6 @@
     <fullName>aed0n7__Account__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Prorated Cash Transactions</relationshipLabel>

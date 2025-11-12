@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__CL_Submit_VAT_Response__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Submit VAT Response</label>
     <length>100000</length>
     <trackHistory>false</trackHistory>

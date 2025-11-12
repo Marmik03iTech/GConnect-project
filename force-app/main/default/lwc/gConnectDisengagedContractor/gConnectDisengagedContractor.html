@@ -1,0 +1,322 @@
+<template>
+    <div class="overrideStyle"></div>
+    <div class="contractor-overview">
+        <!-- Header Section with Title and New Contractor Button -->
+        <div class="header-section">
+            <div class="title-section">
+                <span class="title">Contractor Overview </span><span class="title">&nbsp;/</span><span class="sub-title"> Disengaged Contractors</span>
+            </div>
+            <button class="new-contractor-button" onclick={handleAddContractor}>+ New Contractor</button>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <lightning-input placeholder="Search By Name" variant="label-hidden" name="SearchName" type="search"
+                onchange={onchangeSCDetails} style="width: 20%;"></lightning-input>
+            <lightning-combobox placeholder="Site" variant="label-hidden" name="selectDepot" value={selectedValueDepot}
+                options={relatedDepotOptions} onchange={onchangeSCDetails} style="width: 10%;"></lightning-combobox>
+            <lightning-combobox placeholder="Customer" variant="label-hidden" name="SelectEndUser" value={selectedValueEndUser}
+                options={depotOptions} onchange={onchangeSCDetails} style="width: 10%;"></lightning-combobox>
+            <lightning-combobox placeholder="Role" variant="label-hidden" name="role" value={selectedValueRole}
+                options={roleOptions} onchange={onchangeSCDetails} style="width: 10%;"></lightning-combobox>
+        </div>
+        <!-- <div class="search-section">
+            <lightning-input placeholder="Search By Name" name="SearchName" type="search" onchange={onchangeSCDetails}
+                variant="label-hidden" style="width: 20%;"></lightning-input>
+            <lightning-combobox placeholder="Site" name="selectDepot" value={selectDepot} options={relatedDepotOptions}
+                onchange={onchangeSCDetails} variant="label-hidden" style="width: 10%;"></lightning-combobox>
+            <lightning-combobox placeholder="Customer" name="SelectEndUser" value={SelectEndUser} options={depotOptions}
+                onchange={onchangeSCDetails} variant="label-hidden" style="width: 10%;"></lightning-combobox>
+            <lightning-combobox placeholder="Role" name="role" value={selectedRole} options={roleOptions}
+                onchange={onchangeSCDetails} variant="label-hidden" style="width: 10%;"></lightning-combobox>
+        </div> -->
+
+        <div class="tabData">
+            <div class="tab-section">
+                <div class="tabSectionInline">
+                    <ul class="tabs">
+                        <template for:each={tabs} for:item="tabItem">
+                            <li key={tabItem.id} class="tab" data-tab={tabItem.label} onclick={handleTabClick}>
+                                {tabItem.label}</li>
+                        </template>
+                    </ul>
+                </div>
+                <div class="tab-indicator">
+                    <template if:true={isDisengagedActive}>
+                        <div class="generalTable">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <div class="col" title="Driver Profile">Driver Profile <img src={ascDscIcon}
+                                                    data-field="Client_Name__c" class="centered-img" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Phone">Phone</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Email">Email</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Role">Role <img src={ascDscIcon}
+                                                    data-field="Role__c" class="centered-img"
+                                                    onclick={handleAscDscClick}></div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Site">Site  <img src={ascDscIcon}
+                                                    class="centered-img" data-field="Depot_Name__c" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Disengaged Date">Disengaged Date</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Length of Engagement">Length of Engagement</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Total Payments">Total Payments</div>
+                                        </th>
+                                        <th scope="col" style="width: 3%;">
+                                            <div class="col" ></div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={noRecordFound}>
+                                        <tr><td colspan="8" style="text-align: center;border-bottom: 1px solid #DCDFE3;">No Record Found</td></tr>
+                                    </template>
+                                    <template for:each={paginatedDataDisengaged} for:item="contractor" for:index="index">
+                                        <tr key={contractor.id}>
+                                            <td class="profile-cell">
+                                                <template if:true={contractor.hasProfilePic}>
+                                                    <img class="profilePic" src={contractor.ProfilePic_Base64}></img>
+                                                </template>
+                                                <template if:false={contractor.hasProfilePic}>
+                                                    <lightning-avatar variant="circle" size="small"
+                                                        fallback-icon-name="standard:user"></lightning-avatar>
+                                                </template>
+                                                <span onclick={handleDriverProfile} class="profileName"
+                                                    data-selected-id={contractor.Id}>{contractor.Driver_Name__c}</span>
+                                            </td>
+                                            <td>{contractor.Phone}</td>
+                                            <td>{contractor.Email__c}</td>
+                                            <td>{contractor.Role__c}</td>
+                                            <td>{contractor.Depot_Name__c}</td>
+                                            <td>{contractor.Disengaged_Date__c}</td>
+                                            <td>{contractor.lengthOfEngagement}</td>
+                                            <td>{contractor.totalPayements}</td>
+                                            <td style="padding:0px;">
+                                                <div class="record-menu-div">
+                                                    <div>
+                                                        <img class="record-menu" src={recordMenuIcon}
+                                                            onclick={handleRecordMenuClick}
+                                                            data-selected-id={contractor.Id}></img>
+                                                    </div>
+                                                    <template if:true={contractor.visibleRecordMenu}>
+                                                        <div class="dropdownMenu">
+                                                            <ul class="dropdownMenuList">
+                                                                <li class="dropdownMenuItem" onclick={handleProfile}>
+                                                                    <div
+                                                                        style="display: flex; align-items: center; justify-content: space-around;">
+                                                                        <div class="slds-m-around_xxx-small"
+                                                                            onclick={handleDriverProfile}
+                                                                            data-selected-id={contractor.Id}>View
+                                                                            Profile</div>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="Pagination_Contents">
+                            <template if:true={disablePreviousDisengagedButton}>
+                                <button class="previousButton" onclick={handlePreviousDisengagedPage} disabled>Previous</button>
+                            </template>
+                            <template if:false={disablePreviousDisengagedButton}>
+                                <button class="previousButton" onclick={handlePreviousDisengagedPage}>Previous</button>
+                            </template>
+                            
+                            <!-- <span class="currentPage"> Page {currentPageDisengaged} of {totalPagesDisengaged} </span> -->
+                            <div style="display: flex;">
+                                <span class="currentPage"> Page </span><lightning-input type="number" variant="label-hidden" style="width: 45px; " onchange={handleOnchangeInputDisengagedPage} value={currentPageDisengaged} min="1" max={totalPagesDisengaged} onkeydown={handleOnchangeInputDisengagedPage}></lightning-input><span class="currentPage">of {totalPagesDisengaged}</span>
+                            </div>
+
+                            <template if:true={disableNextDisengagedButton}>
+                                <button class="nextButton" onclick={handleNextDisengagedPage} disabled>Next</button>
+                            </template>
+                            <template if:false={disableNextDisengagedButton}>
+                                <button class="nextButton" onclick={handleNextDisengagedPage}>Next</button>
+                            </template>
+                        </div>
+                        <template if:true={isLoading}>
+                            <div class="loading-indicator">
+                                <!-- Show loading indicator here (spinner or message) -->
+                                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={isFailedInductionActive}>
+                        <div class="generalTable">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <div class="col" title="Driver Profile">Driver Profile <img src={ascDscIcon}
+                                                    data-field="Client_Name__c" class="centered-img" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Phone">Phone</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Email">Email</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Role">Role <img src={ascDscIcon}
+                                                    data-field="Role__c" class="centered-img"
+                                                    onclick={handleAscDscClick}></div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Site">Site  <img src={ascDscIcon}
+                                                    class="centered-img" data-field="Depot_Name__c" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Disengaged Date">Disengaged Date</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Length of Engagement">Length of Engagement</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Disengagement Reason">Disengaged Reason</div>
+                                        </th>
+                                        <th scope="col" style="width: 3%;">
+                                            <div class="col" ></div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={noRecordFound}>
+                                        <tr><td colspan="8" style="text-align: center;border-bottom: 1px solid #DCDFE3;">No Record Found</td></tr>
+                                    </template>
+                                    <template for:each={paginatedDataFailed} for:item="contractor" for:index="index">
+                                        <tr key={contractor.id}>
+                                            <td class="profile-cell">
+                                                <template if:true={contractor.hasProfilePic}>
+                                                    <img class="profilePic" src={contractor.ProfilePic_Base64}></img>
+                                                </template>
+                                                <template if:false={contractor.hasProfilePic}>
+                                                    <lightning-avatar variant="circle" size="small"
+                                                        fallback-icon-name="standard:user"></lightning-avatar>
+                                                </template>
+                                                <span onclick={handleDriverProfile} class="profileName"
+                                                    data-selected-id={contractor.Id}>{contractor.Driver_Name__c}</span>
+                                            </td>
+                                            <td>{contractor.Phone}</td>
+                                            <td>{contractor.Email__c}</td>
+                                            <td>{contractor.Role__c}</td>
+                                            <td>{contractor.Depot_Name__c}</td>
+                                            <td>{contractor.Disengaged_Date__c}</td>
+                                            <td>{contractor.lengthOfEngagement}</td>
+                                            <td>{contractor.disengagedReason}</td>
+                                            <td style="padding:0px;">
+                                                <div class="record-menu-div">
+                                                    <div>
+                                                        <img class="record-menu" src={recordMenuIcon}
+                                                            onclick={handleRecordMenuClick}
+                                                            data-selected-id={contractor.Id}></img>
+                                                    </div>
+                                                    <template if:true={contractor.visibleRecordMenu}>
+                                                        <div class="dropdownMenu">
+                                                            <ul class="dropdownMenuList">
+
+                                                                <li class="dropdownMenuItem" onclick={handleProfile}>
+                                                                    <div
+                                                                        style="display: flex; align-items: center; justify-content: space-around;">
+                                                                        <div class="slds-m-around_xxx-small"
+                                                                            onclick={handleDriverProfile}
+                                                                            data-selected-id={contractor.Id}>View
+                                                                            Profile</div>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="Pagination_Contents">
+                            <template if:true={disablePreviousFailedButton}>
+                                <button class="previousButton" onclick={handlePreviousFailedPage} disabled>Previous</button>
+                            </template>
+                            <template if:false={disablePreviousFailedButton}>
+                                <button class="previousButton" onclick={handlePreviousFailedPage}>Previous</button>
+                            </template>
+                            
+                            <!-- <span class="currentPage"> Page {currentPageFailed} of {totalPagesFailed} </span> -->
+                            <div style="display: flex;">
+                                <span class="currentPage"> Page </span><lightning-input type="number" variant="label-hidden" style="width: 45px; " onchange={handleOnchangeInputFailedPage} value={currentPageFailed} min="1" max={totalPagesFailed} onkeydown={handleOnchangeInputFailedPage}></lightning-input><span class="currentPage">of {totalPagesFailed}</span>
+                            </div>
+        
+                            <template if:true={disableNextFailedButton}>
+                                <button class="nextButton" onclick={handleNextFailedPage} disabled>Next</button>
+                            </template>
+                            <template if:false={disableNextFailedButton}>
+                                <button class="nextButton" onclick={handleNextFailedPage}>Next</button>
+                            </template>
+                        </div>
+                        <template if:true={isLoading}>
+                            <div class="loading-indicator">
+                                <!-- Show loading indicator here (spinner or message) -->
+                                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                            </div>
+                        </template>
+                    </template>
+
+                </div>
+            </div>
+        </div>
+        <template if:true={visibleNewContractorModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="max-width:100%">
+
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </header>
+                    <div class="slds-modal__content">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                                <c-new-contractor-modal recordid={contactId}
+                                    onfinished={handleFinished}></c-new-contractor-modal>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+
+
+    </div>
+</template>

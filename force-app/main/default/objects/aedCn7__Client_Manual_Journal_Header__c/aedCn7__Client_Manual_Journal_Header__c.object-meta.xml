@@ -170,6 +170,7 @@
         <excludedStandardButtons>MassAssignRecordLabel</excludedStandardButtons>
         <listViewButtons>aedCn7__Bulk_Post</listViewButtons>
         <listViewButtons>Bulk_Unpost</listViewButtons>
+        <listViewButtons>Delete</listViewButtons>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The list view config that this parameter is asociated with. --></help>
+    <label><!-- List View Config --></label>
+    <name>simpli_lv__List_View_Config__c</name>
+    <relationshipLabel><!-- List View Config Parameters --></relationshipLabel>
+</CustomFieldTranslation>

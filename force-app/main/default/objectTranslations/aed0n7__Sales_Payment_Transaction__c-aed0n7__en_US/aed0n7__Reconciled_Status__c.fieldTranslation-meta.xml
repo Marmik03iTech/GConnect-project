@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Reconciled Status --></label>
+    <name>aed0n7__Reconciled_Status__c</name>
+    <picklistValues>
+        <masterLabel>Not Applicable</masterLabel>
+        <translation><!-- Not Applicable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reconciled</masterLabel>
+        <translation><!-- Reconciled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unreconciled</masterLabel>
+        <translation><!-- Unreconciled --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

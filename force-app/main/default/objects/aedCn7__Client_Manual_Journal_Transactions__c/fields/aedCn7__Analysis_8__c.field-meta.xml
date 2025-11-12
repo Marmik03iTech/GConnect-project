@@ -3,7 +3,6 @@
     <fullName>aedCn7__Analysis_8__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Analysis8</label>
     <referenceTo>aed0n7__Analysis_8__c</referenceTo>
     <relationshipLabel>Client Manual Journal Transactions</relationshipLabel>

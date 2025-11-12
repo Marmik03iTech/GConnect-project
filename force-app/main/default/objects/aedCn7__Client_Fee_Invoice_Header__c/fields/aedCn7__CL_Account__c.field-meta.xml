@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_Account__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Client Fee Invoices</relationshipLabel>

@@ -47,12 +47,28 @@
         <translation><!-- KI --></translation>
     </picklistValues>
     <picklistValues>
+        <masterLabel>KL</masterLabel>
+        <translation><!-- KL --></translation>
+    </picklistValues>
+    <picklistValues>
         <masterLabel>KM</masterLabel>
         <translation><!-- KM --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>KP</masterLabel>
         <translation><!-- KP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KT</masterLabel>
+        <translation><!-- KT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KV</masterLabel>
+        <translation><!-- KV --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>KW</masterLabel>
+        <translation><!-- KW --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>MJ</masterLabel>
@@ -121,5 +137,9 @@
     <picklistValues>
         <masterLabel>SR</masterLabel>
         <translation><!-- SR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VI</masterLabel>
+        <translation><!-- VI --></translation>
     </picklistValues>
 </CustomFieldTranslation>

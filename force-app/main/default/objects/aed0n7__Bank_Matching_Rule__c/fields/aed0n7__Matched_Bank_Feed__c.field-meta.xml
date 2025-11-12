@@ -4,7 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
     <description>The ID for the bank feed where rule is matched but not created for that particular bank feed</description>
-    <externalId>false</externalId>
     <label>Matched Bank Feed</label>
     <referenceTo>aed0n7__Bank_Feed__c</referenceTo>
     <relationshipLabel>Bank Matching Rules (Matched Bank Feed)</relationshipLabel>

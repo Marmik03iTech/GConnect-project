@@ -15,7 +15,6 @@
             </value>
         </inputParameters>
         <nameSegment>Account.Send_email_account_SC_status_document_completed</nameSegment>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>send_email_invoicing_product</name>
@@ -32,9 +31,9 @@
             </value>
         </inputParameters>
         <nameSegment>Account.Send_email_account_SC_status_Engeged_and_Invoicing_Product</nameSegment>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>check_sc_status</name>
         <label>check sc status</label>

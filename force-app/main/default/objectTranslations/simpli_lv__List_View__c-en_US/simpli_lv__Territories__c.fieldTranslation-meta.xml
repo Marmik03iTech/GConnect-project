@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A list of territories with sharing access. --></help>
+    <label><!-- Territories --></label>
+    <name>simpli_lv__Territories__c</name>
+</CustomFieldTranslation>

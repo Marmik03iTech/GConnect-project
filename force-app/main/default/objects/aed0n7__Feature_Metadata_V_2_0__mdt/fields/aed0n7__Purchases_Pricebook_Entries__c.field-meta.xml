@@ -3,7 +3,6 @@
     <fullName>aed0n7__Purchases_Pricebook_Entries__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Purchases-Pricebook Entries</label>
     <type>Checkbox</type>

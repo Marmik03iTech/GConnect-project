@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Purchase Credit Header --></label>
+    <name>aed0n7__Purchase_Credit_Header__c</name>
+    <relationshipLabel><!-- Purchase Credit Transactions --></relationshipLabel>
+</CustomFieldTranslation>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__VAT_Period_Config__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>VAT Period Config</label>
     <referenceTo>aed0n7__VAT_Period_Config__c</referenceTo>
     <relationshipLabel>VAT Return</relationshipLabel>

@@ -20,8 +20,6 @@ public class createBankFileController {
                 selIdsSet.add(selId.Id);
             }
         }
-        
-        System.debug('selIdsSet-->' + selIdsSet);
     }
     
     /* For List View Button */
@@ -53,17 +51,13 @@ public class createBankFileController {
         if (selectedData == true) {
             if (!selIdsSet.isEmpty()) {
                 // Get the Selected Data of Pay Sheet Object
-                paySheetRecordList = [SELECT Id, Name, Net_Remittance_Amount__c, Client_Account__c, Client_Account__r.Name, Client_Account__r.Bank_Account_No__c, Client_Account__r.Sort_Code__c 
-                                      FROM Pay_Sheet__c WHERE Id IN :selIdsSet and Net_Remittance_Amount__c > 0];  
-                 for (Pay_Sheet__c selId : paySheetRecordList) {
-                    selId.Bank_File_created__c = true;
-            	}
-                paySheetRecordList = aed0n7.aedonAppExUtils.aedonUpdate(paySheetRecordList);
+                paySheetRecordList = [SELECT Id, Name, Net_Remittance_Amount__c, Client_Account__c, Client_Account__r.Name, Client_Account__r.Bank_Account_No__c, Client_Account__r.Sort_Code__c, Status__c 
+                                      FROM Pay_Sheet__c WHERE Id IN :selIdsSet and Net_Remittance_Amount__c >= 0]; 
             } 
         } else {
             // Get all Pay Sheet Object Data 
-            paySheetRecordList = [SELECT Id, Name, Net_Remittance_Amount__c, Client_Account__c, Client_Account__r.Name, Client_Account__r.Bank_Account_No__c, Client_Account__r.Sort_Code__c 
-                                  FROM Pay_Sheet__c where Net_Remittance_Amount__c > 0];
+            paySheetRecordList = [SELECT Id, Name, Net_Remittance_Amount__c, Client_Account__c, Client_Account__r.Name, Client_Account__r.Bank_Account_No__c, Client_Account__r.Sort_Code__c, Status__c 
+                                  FROM Pay_Sheet__c where Net_Remittance_Amount__c >= 0];
         }
         
         // Create file Content in String
@@ -74,21 +68,33 @@ public class createBankFileController {
         
         if (!paySheetRecordList.isEmpty()) {
             for (Pay_Sheet__c paySheetRec: paySheetRecordList) {
-                String sortCode;
-                if(paySheetRec.Client_Account__r.Sort_Code__c != null){
-                    sortCode = paySheetRec.Client_Account__r.Sort_Code__c.replaceAll('-', '');
+                if(paySheetRec.Client_Account__r.Sort_Code__c != null &&  paySheetRec.Client_Account__r.Bank_Account_No__c != null){
+                    paySheetRec.Bank_File_created__c = true;
+                    paySheetRec.Status__c = 'Bank File created';
+                    
+                    String sortCode = paySheetRec.Client_Account__r.Sort_Code__c.replaceAll('-', '');
+                    String amount = '';
+                    String clientName = paySheetRec.Client_Account__r.Name;
+                    if (clientName.length() > 18) { // If the length is greter than 18, trim it until it reaches 18 characters
+                        clientName = clientName.substring(0, 18);
+                    } 
+                    else if (clientName.length() < 18) { // If the length is less than 18, add spaces until it reaches 18 characters
+                        Integer spacesToAdd = 18 - clientName.length();
+                        clientName += String.valueOf(' ').repeat(spacesToAdd);
+                    }    
+                    if (paySheetRec.Net_Remittance_Amount__c != null) {
+                        amount = formatAmountTo11Chars(String.valueOf(paySheetRec.Net_Remittance_Amount__c));
+                    }
+
+                    //FORMAT: <6-A.Sort_Code__c><8-A.Bank_Account_No__c><1-Space><2-"99"><18-Space><11-P.Net_Remittance_Amount__c><36-"GENERATECONNECTLTDGENERATECONNECTLTD"><18- A.Name>[New Line] // TOTAL : 100 Char
+                    fileContent += sortCode + paySheetRec.Client_Account__r.Bank_Account_No__c + fixedValue1 + amount + fixedValue2 + clientName + '\n';
+                    
+                }else{
+                    paySheetRec.Bank_Data_Not_Available__c = true;
                 }
-                else{
-                    sortCode = '000000';
-                }
-                String amount = '';
-                String clientName = paySheetRec.Client_Account__r.Name.length() > 19 ? paySheetRec.Client_Account__r.Name.substring(0, 18) : paySheetRec.Client_Account__r.Name;
-                if (paySheetRec.Net_Remittance_Amount__c != null) {
-                    amount = formatAmountTo11Chars(String.valueOf(paySheetRec.Net_Remittance_Amount__c));
-                }
-                //FORMAT: <6-A.Sort_Code__c><8-A.Bank_Account_No__c><1-Space><2-"99"><18-Space><11-P.Net_Remittance_Amount__c><36-"GENERATECONNECTLTDGENERATECONNECTLTD"><18- A.Name>[New Line]
-                fileContent += sortCode + paySheetRec.Client_Account__r.Bank_Account_No__c + fixedValue1 + amount + fixedValue2 + clientName + '\n';
             }
+            
+            paySheetRecordList = aed0n7.aedonAppExUtils.aedonUpdate(paySheetRecordList);
         }
         
         if (fileContent != null && fileContent != '') {
@@ -102,7 +108,6 @@ public class createBankFileController {
             contentVersion.PathOnClient = fileName;
             contentVersion.VersionData = fileBlob;
             insert contentVersion;
-            System.debug('contentVersion-->' + contentVersion.Id);
             return contentVersion.Id;
         }
         

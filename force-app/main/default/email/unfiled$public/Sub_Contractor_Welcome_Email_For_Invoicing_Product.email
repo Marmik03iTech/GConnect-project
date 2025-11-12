@@ -17,7 +17,7 @@
                     <tr>
                         <td style=" font-weight: bold;">
                             <div>
-                                Dear {!Account.First_Name__c},
+                                Dear {!Application__c.First_Name__c},
                             </div>
 
                         </td>
@@ -31,7 +31,7 @@
                     <tr>
                         <td>
                             <div style="margin-top: 20px;margin-bottom: 15px;">For your reference, please note your Generate Connect reference number: <span
-                                    style="color:orange">{!Account.Generate_ID__c}<span>.
+                                    style="color:orange">{!Application__c.G_Number__c}<span>.
                             </div>
 
                         </td>
@@ -76,17 +76,12 @@
                         </td>
                     </tr>
 
-                    <tr>
-                        <td style="text-align: center;">
-                            <div style="margin-top: 30px;"> Powered by</div>
-
-                        </td>
-                    </tr>
+                    
                     <tr>
                         <td style="text-align: center; ">
                             <div style="margin-top: 20px;margin-bottom: 20px;"></div>
                             <img alt="Connect Logo"
-                                src="https://inspiration-customer-3409--dev.sandbox.my.salesforce.com/sfc/dist/version/download/?oid=00D26000000HyLd&ids=068260000032s5OAAQ&d=/a/26000000DpjO/67IZP73mPJ7XIThFJfvWYTjp.BxWkzFTKLkP6Hm1Yik&operationContext=DELIVERY&viewId=05H26000000FMOtEAO&dpt="
+                                src="https://generateconnect--rebranding.sandbox.my.salesforce.com/sfc/dist/version/download/?oid=00DQ1000006hVmf&ids=068Q1000007cIccIAE&d=/a/Q1000000CPU5/PfdhDGz8hmJSaGvwp8WHMkC9BhUAytSSrLEDndtk.2k&operationContext=DELIVERY&viewId=05HQ1000000L9TJMA0&dpt="
                                 width="200">
                         </td>
                     </tr>

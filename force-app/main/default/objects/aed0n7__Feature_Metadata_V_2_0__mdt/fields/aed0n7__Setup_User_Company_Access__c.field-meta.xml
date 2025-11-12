@@ -3,7 +3,6 @@
     <fullName>aed0n7__Setup_User_Company_Access__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Setup-User Company Access</label>
     <type>Checkbox</type>

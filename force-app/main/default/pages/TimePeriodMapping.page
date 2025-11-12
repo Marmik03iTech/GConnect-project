@@ -1,0 +1,95 @@
+<apex:page standardController="Pay_Sheet__c" recordSetVar="paySheets" extensions="TimePeriodMappingController">
+
+    <apex:form id="form">
+
+        <!-- Table of Groups -->
+        <apex:pageBlock title="Update Pay Sheets">
+            <apex:pageBlockTable value="{!groupList}" var="grp">
+                <apex:column value="{!grp.fromDateFormatted}" headerValue="From Date"/>
+                <apex:column value="{!grp.toDateFormatted}" headerValue="To Date"/>
+                <apex:column headerValue="Select Week Day">
+                    <apex:selectList value="{!grp.selectedWeekDay}" size="1">
+                        <apex:selectOptions value="{!weekDayOptions}"/>
+                    </apex:selectList>
+                </apex:column>
+            </apex:pageBlockTable>
+
+            <apex:commandButton value="Update Pay Sheets" 
+                                action="{!updatePaySheets}" 
+                                reRender="messages,scriptBlock"/>
+        </apex:pageBlock>
+
+        <!-- Toast Messages -->
+        <apex:outputPanel id="messages">
+            <apex:outputPanel rendered="{!isSuccessReturn}">
+                <div class="toast success">{!successMessageReturn}</div>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!isErrorReturn}">
+                <div class="toast error">{!errorMessageReturn}</div>
+            </apex:outputPanel>
+        </apex:outputPanel>
+
+        <!-- Redirect on Success -->
+        <apex:outputPanel id="scriptBlock">
+            <apex:outputPanel rendered="{!isSuccessReturn}">
+                <script>
+                    // Redirect to Pay Sheet List view after 2 seconds
+                    setTimeout(function(){
+                        window.location.href = '/lightning/o/Pay_Sheet__c/list';
+                    }, 1200);
+                </script>
+            </apex:outputPanel>
+        </apex:outputPanel>
+
+    </apex:form>
+
+    <!-- Toast Styling -->
+    <style>
+        .toast {
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: bold;
+            animation: fadeInOut 4s ease forwards;
+        }
+        .toast.success { background: #2ecc71; }
+        .toast.error { background: #e74c3c; }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-20px); }
+            10%, 90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+    
+   <!--  <apex:form >
+        <apex:pageBlock title="Pay Sheet - Time Period Mapping">
+
+            <apex:pageBlockTable value="{!groupList}" var="grp">
+                
+                <apex:column headerValue="Start Week">
+                    {!grp.fromDateFormatted}
+                </apex:column>
+                
+                <apex:column headerValue="End Week">
+                    {!grp.toDateFormatted}
+                </apex:column>
+                
+                <apex:column headerValue="Week Day">
+                    <apex:selectList value="{!grp.selectedWeekDay}" size="1">
+                        <apex:selectOptions value="{!weekDayOptions}" />
+                    </apex:selectList>
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Update" action="{!updatePaySheets}" rerender="msgs"/>
+                <apex:commandButton value="Cancel" action="{!cancel}" immediate="true"/>
+            </apex:pageBlockButtons>
+
+            <apex:messages id="msgs" />
+
+        </apex:pageBlock>
+    </apex:form>-->
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Income 19 --></label>
+    <name>Income_19__c</name>
+    <relationshipLabel><!-- Pay Sheet (Income 19) --></relationshipLabel>
+</CustomFieldTranslation>

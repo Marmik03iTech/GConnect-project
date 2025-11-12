@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__Client_Fee_Invoice_Header__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Fee Invoice</label>
     <referenceTo>aedCn7__Client_Fee_Invoice_Header__c</referenceTo>
     <relationshipLabel>Client Fee Invoice Transactions</relationshipLabel>

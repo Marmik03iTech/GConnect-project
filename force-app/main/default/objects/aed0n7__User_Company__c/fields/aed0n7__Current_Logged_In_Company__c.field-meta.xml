@@ -3,7 +3,6 @@
     <fullName>aed0n7__Current_Logged_In_Company__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Current Logged In Company</label>
     <referenceTo>aed0n7__Company__c</referenceTo>
     <relationshipLabel>User Companies (Current Logged In Company)</relationshipLabel>

@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__CL_VAT_Period_covered_by_the_return__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>VAT Period covered by the return</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

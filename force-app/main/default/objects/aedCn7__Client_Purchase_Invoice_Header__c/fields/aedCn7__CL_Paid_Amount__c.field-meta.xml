@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__CL_Paid_Amount__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Paid Amount</label>
     <summarizedField>aedCn7__Client_Purchase_Invoice_Transactions__c.aedCn7__CL_Paid_Amount__c</summarizedField>
     <summaryForeignKey>aedCn7__Client_Purchase_Invoice_Transactions__c.aedCn7__Client_Purchase_Invoice_Header__c</summaryForeignKey>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Simpli List View lightning component name that this configuration is associated with. --></help>
+    <label><!-- Ltn Component Name --></label>
+    <name>simpli_lv__Ltn_Component_Name__c</name>
+</CustomFieldTranslation>

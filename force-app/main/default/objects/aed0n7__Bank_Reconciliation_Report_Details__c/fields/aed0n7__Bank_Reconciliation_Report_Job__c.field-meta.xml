@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Reconciliation_Report_Job__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Bank Reconciliation Report Job</label>
     <referenceTo>aed0n7__Bank_Reconciliation_Report_Job__c</referenceTo>
     <relationshipLabel>Bank Reconciliation Report Details</relationshipLabel>

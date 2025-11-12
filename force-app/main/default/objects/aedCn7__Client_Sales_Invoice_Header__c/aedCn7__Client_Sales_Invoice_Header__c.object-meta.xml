@@ -168,13 +168,12 @@
         <excludedStandardButtons>MassChangeOwner</excludedStandardButtons>
         <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <excludedStandardButtons>MassAssignRecordLabel</excludedStandardButtons>
-        <listViewButtons>Draft_Invoice</listViewButtons>
-        <listViewButtons>Actual_Invoice</listViewButtons>
-        <listViewButtons>Revised_Summary</listViewButtons>
-        <listViewButtons>Final_Revised_Summary</listViewButtons>
         <listViewButtons>aedCn7__Bulk_Post</listViewButtons>
         <listViewButtons>aedCn7__Bulk_Pay</listViewButtons>
         <listViewButtons>aedCn7__Unpost_KI</listViewButtons>
+        <listViewButtons>aedCn7__VAT_Payment</listViewButtons>
+        <listViewButtons>Client_KT</listViewButtons>
+        <listViewButtons>Delete</listViewButtons>
         <searchResultsCustomButtons>aedCn7__Bulk_Post</searchResultsCustomButtons>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>

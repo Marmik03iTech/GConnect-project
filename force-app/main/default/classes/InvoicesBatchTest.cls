@@ -3,18 +3,25 @@ public class InvoicesBatchTest {
     
     private static List<aedCn7__Client_Sales_Invoice_Header__c> createTestData() {
         // Create RecordType for End User
-        RecordType recType = [SELECT Id FROM RecordType WHERE NamespacePrefix = 'aedCn7' AND Name = 'End User' LIMIT 1];
-        
-        RecordType recTypeClient = [SELECT Id FROM RecordType WHERE NamespacePrefix = 'aedCn7' AND Name = 'Client' LIMIT 1];
+        RecordType recType = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'End_User' AND IsActive = true LIMIT 1];
+       RecordType recMCType = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Main_Contractor' AND IsActive = true LIMIT 1];
+        RecordType recTypeClient =[SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Client' AND IsActive = true LIMIT 1];
+        RecordType recTypeAedon = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Aedon_Customer_Or_Supplier' AND IsActive = true LIMIT 1];
         
         // Create Accounts
-        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, Email__c = 'main1@exampleEU.com',aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsEndUser;
         
-        Account accountsMC = new Account(Name = 'Main Contractor rec type', RecordTypeId = Schema.sObjectType.Account.getRecordTypeInfosByName().get('Aedon Customer Or Supplier').getRecordTypeId(), aed0n7__Email__c = 'main1@example.com');
+        Account accountsMC = new Account(Name = 'Main Contractor rec type', RecordTypeId =recTypeAedon.Id, Email__c = 'main1@exampleMC.com',aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsMC;
         
-        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, Email__c = 'main1@example.com',aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsClient;
         
         // Create Tax Legislation

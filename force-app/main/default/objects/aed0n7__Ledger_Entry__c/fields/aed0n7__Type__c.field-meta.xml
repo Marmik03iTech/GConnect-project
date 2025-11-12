@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Type__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Type</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
@@ -161,6 +160,31 @@
                 <fullName>CP</fullName>
                 <default>false</default>
                 <label>CP</label>
+            </value>
+            <value>
+                <fullName>VI</fullName>
+                <default>false</default>
+                <label>VI</label>
+            </value>
+            <value>
+                <fullName>KT</fullName>
+                <default>false</default>
+                <label>KT</label>
+            </value>
+            <value>
+                <fullName>KV</fullName>
+                <default>false</default>
+                <label>KV</label>
+            </value>
+            <value>
+                <fullName>KW</fullName>
+                <default>false</default>
+                <label>KW</label>
+            </value>
+            <value>
+                <fullName>KL</fullName>
+                <default>false</default>
+                <label>KL</label>
             </value>
         </valueSetDefinition>
     </valueSet>

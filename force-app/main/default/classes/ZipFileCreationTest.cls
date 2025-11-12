@@ -3,7 +3,9 @@ public class ZipFileCreationTest {
     @IsTest
     static void testGetDocIdviaRecordId() {
         // Create a test Account record
-        Account testAccount = new Account(Name = 'Test Account');
+        Account testAccount = new Account(Name = 'Test Account',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert testAccount;
 
         // Create a test ContentVersion and link it to the Account record

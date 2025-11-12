@@ -3,7 +3,6 @@
     <fullName>aedCn7__Flat_Rate_Reclaim__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Check this box for Flat rate VAT reclaim for Capital Purchases greater than £ 2,000</inlineHelpText>
     <label>Flat Rate Reclaim</label>
     <trackHistory>false</trackHistory>

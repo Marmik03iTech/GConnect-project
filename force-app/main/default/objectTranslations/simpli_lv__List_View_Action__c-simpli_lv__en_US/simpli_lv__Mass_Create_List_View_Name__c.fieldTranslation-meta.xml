@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If this action is a Mass Create action then this field holds the list view containing the fields that will be presented to the user. This field is not required. If no value is used the list view the user is currently using will be used. --></help>
+    <label><!-- Mass Create List View Name --></label>
+    <name>simpli_lv__Mass_Create_List_View_Name__c</name>
+</CustomFieldTranslation>

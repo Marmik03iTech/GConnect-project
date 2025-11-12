@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Analysis 5 --></label>
+    <name>aed0n7__Analysis_5__c</name>
+    <relationshipLabel><!-- Bank Receipt Transactions --></relationshipLabel>
+</CustomFieldTranslation>

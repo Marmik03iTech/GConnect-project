@@ -1,0 +1,220 @@
+<template>
+    <div class="overrideStyle"></div>
+
+    <div class="deduction-logs" style="position:relative;">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" style="background: transparent;"></lightning-spinner>
+        </template>
+        <div class="header-section">
+            <div class="section-title">Deductions.</div>
+            <div style="justify-content: end; width:40% ; display: flex;">
+                <!-- <div class="search-section">
+                    <lightning-input placeholder="Search By Ref." class="search_btn" variant="label-hidden"
+                        name="SearchName" type="search" onchange={handleSearchDeduction} style="width: 100%;"
+                        value={searchValue}></lightning-input>
+                </div> -->
+                <template if:true={driverDetails.isStatusEngaged}>
+                    <div class="create_btn">
+                        <button onclick={handleNewDeduction}>+ New Deduction</button>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="table-section">
+            <div class="incident-log-data">
+                <div class="incident-log-div" style="overflow-x:auto">
+                    <table class="incident-log-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 10%;">
+                                    <div class="col" title="Deduction Type">Ref.
+                                        <img src={ascDscIcon} data-field="Name" class="centered-img"
+                                            onclick={handleAscDscClick}>
+                                    </div>
+                                </th>
+                                <th scope="table-col" style="width: 6%;">Linked Incident</th>
+                                <th scope="col" style="width: 10%;">
+                                    <div class="col" title="End User">End User
+                                        <img src={ascDscIcon} data-field="End_User__c" class="centered-img"
+                                            onclick={handleAscDscClick}>
+                                    </div>
+                                </th>
+                                <th scope="col" style="width: 10%;">
+                                    <div class="col" title="Depot">Depot
+                                        <img src={ascDscIcon} data-field="Depot__c" class="centered-img"
+                                            onclick={handleAscDscClick}>
+                                    </div>
+                                </th>
+                                <th scope="table-col" style="width: 10%;">Deduction Type</th>
+                                <!-- <th scope="table-col" style="width: 5%;">Requested Date</th> -->
+                                <th scope="table-col" style="width: 8%;">Date</th>
+                                <th scope="table-col" style="width: 9%;">Net Amt.</th>
+                                <th scope="table-col" style="width: 8%;">VAT %</th>
+                                <th scope="table-col" style="width: 10%;">Total Deduction Amt.</th>
+                                <th scope="col" style="width: 10%;">
+                                    <div class="col" title="Deduction Type">Status
+                                        <img src={ascDscIcon} data-field="Status__c" class="centered-img"
+                                            onclick={handleAscDscClick}>
+                                    </div>
+                                </th>
+                                <th scope="table-col" style="width: 9%;">Balance Remaining</th>
+                                <th scope="table-col" style="width: 5%;">Deduct all Outstanding</th>
+                                <th scope="table-col" style="width: 5%;">Pause</th>
+                                <th scope="table-col" style="width: 3%;">
+                                    <div class="table-col"></div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="incident-record-data">
+                            <template if:true={deductionLogsAvailiable}>
+                                <template for:each={paginatedData} for:item="record" for:index="index">
+                                    <tr key={record.Id}>
+                                        <td>{record.Name}</td>
+                                        <td>{record.IncidentName}</td>
+                                        <td>{record.End_User__r.Name}</td>
+                                        <td>{record.Depot__r.Name}</td>
+                                        <td>{record.Deduction_Type__c}</td>
+                                        <!-- <td>{record.RequestedDate}</td> -->
+                                        <td>{record.IncidentDate}</td>
+                                        <td>£ {record.frmtDedAmount}</td>
+                                        <td>{record.VAT__c} %</td>
+                                        <td>£ {record.frmtTotalAmount}</td>
+                                        <td>{record.Status__c}</td>
+                                        <td>
+                                            <label class="linkView" onclick={handlePaymentPlan}
+                                                data-selected-id={record.Id} data-index={index}>£
+                                                {record.frmtBalanceAmount}</label>
+                                        </td>
+                                        <td>
+                                            <div style="width:50px">
+                                                <lightning-input type="toggle" class="toggleButton"
+                                                    name="isAllOutstanding" variant="label-hidden"
+                                                    onchange={handleTableAction}
+                                                    checked={record.Deduct_All_Outstanding__c} data-index={index}
+                                                    data-selected-id={record.Id}
+                                                    disabled={record.isAllOutstandingDisabled}>
+                                                </lightning-input>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style="width:50px">
+                                                <lightning-input type="toggle" class="toggleButton" name="isPause"
+                                                    variant="label-hidden" onchange={handleTableAction}
+                                                    checked={record.Pause__c} data-index={index}
+                                                    data-selected-id={record.Id} disabled={record.isPausedDisabled}>
+                                                </lightning-input>
+                                            </div>
+                                        </td>
+                                        <td style="padding: 0px">
+                                            <div class="record-menu-div">
+                                                <div>
+                                                    <img class="record-menu" src={recordMenuIcon}
+                                                        onclick={handleDeductionSubMenu} data-selected-id={record.Id}
+                                                        data-index={index}></img>
+                                                </div>
+                                                <template if:true={record.visibleRecordMenu}>
+                                                    <div class="dropdownMenuIncident">
+                                                        <ul class="dropdownMenuList">
+                                                            <li class="dropdownMenuItem"
+                                                                onclick={handleViewEditDeductionClick}
+                                                                data-selected-id={record.Id} data-action-type="view">
+                                                                <div class="menu-item">
+                                                                    <img src={viewIcon} alt="View Icon"
+                                                                        class="menu-icon" />
+                                                                    <span>View Deduction </span>
+                                                                </div>
+                                                            </li>
+                                                            <li class="dropdownMenuItem"
+                                                                onclick={handleViewEditDeductionClick}
+                                                                data-selected-id={record.Id} data-action-type="edit">
+                                                                <div class="menu-item">
+                                                                    <img src={editIcon} alt="Edit Icon"
+                                                                        class="menu-icon" />
+                                                                    <span>Edit Deduction </span>
+                                                                </div>
+                                                            </li>
+                                                            <li class="dropdownMenuItem" onclick={handlePaymentPlan}
+                                                                data-selected-id={record.Id} data-index={index}>
+                                                                <div class="menu-item">
+                                                                    <img src={documentsIcon} alt="Report Icon"
+                                                                        class="menu-icon" />
+                                                                    <span>View Payment </span>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </template>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+                            <template if:false={deductionLogsAvailiable}>
+                                <tr>
+                                    <td colspan="6"
+                                        style="font-weight: bold;color: var(--color-primary);font-family: sans-serif;">
+                                        No deduction logs available.</td>
+                                </tr>
+                            </template>
+                            <template if:true={searchResultNotFound}>
+                                <tr>
+                                    <td colspan="14" style="font-weight: bold;color: red;font-family: sans-serif;">No
+                                        matching record found.</td>
+                                </tr>
+                            </template>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="Pagination_Contents">
+                    <template if:true={disablePreviousButton}>
+                        <button class="previousButton" onclick={handlePreviousPage} disabled>Previous</button>
+                    </template>
+                    <template if:false={disablePreviousButton}>
+                        <button class="previousButton" onclick={handlePreviousPage}>Previous</button>
+                    </template>
+                    <div style="display: flex;">
+                        <span class="currentPage"> Page </span>
+                        <lightning-input type="number" variant="label-hidden" style="width: 45px; "
+                            onchange={handleOnchangeInput} value={currentPage} min="1" max={totalPages}
+                            onkeydown={handleOnchangeInput}></lightning-input><span class="currentPage">of
+                            {totalPages}</span>
+                    </div>
+                    <template if:true={disableNextButton}>
+                        <button class="nextButton" onclick={handleNextPage} disabled>Next</button>
+                    </template>
+                    <template if:false={disableNextButton}>
+                        <button class="nextButton" onclick={handleNextPage}>Next</button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <template if:true={openNewDeduction}>
+        <c-g-connect-driver-deduction-create record-id={recordId} contact-id={contactId} with-incident={withIncident}
+            oncallclosemethod={handleCloseNewDeduction}>
+        </c-g-connect-driver-deduction-create>
+    </template>
+    <template if:true={showViewDeductiontModal}>
+        <c-g-connect-deduction-view-edit record-id={recordId} contact-id={contactId} deduction-id={selectedDeductionId}
+            deduction-data={selectedRecord} is-view-deduction={showViewDeductiontModal}
+            is-edit-deduction={showEditDeductionModal} oncallclosevieweditmethod={handleCloseDeductionViewEdit}>
+        </c-g-connect-deduction-view-edit>
+    </template>
+    <template if:true={showEditDeductionModal}>
+        <c-g-connect-deduction-view-edit record-id={recordId} contact-id={contactId} deduction-id={selectedDeductionId}
+            deduction-data={selectedRecord} is-view-deduction={showViewDeductiontModal}
+            is-edit-deduction={showEditDeductionModal} oncallclosevieweditmethod={handleCloseDeductionViewEdit}>
+        </c-g-connect-deduction-view-edit>
+    </template>
+    <template if:true={showDeductionPaymentDetail}>
+        <c-g-connect-deduction-payment-view record-id={recordId} contact-id={contactId}
+            deduction-id={selectedDeductionId} deduction-data={selectedRecord}
+            oncallcloseviewpaymentmethod={handleClosePaymentView}>
+        </c-g-connect-deduction-payment-view>
+    </template>
+
+</template>

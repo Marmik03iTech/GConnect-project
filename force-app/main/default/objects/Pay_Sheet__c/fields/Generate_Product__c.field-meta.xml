@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Generate_Product__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <externalId>false</externalId>
     <label>Generate Product</label>
     <referenceTo>Product2</referenceTo>
     <relationshipLabel>Pay Sheet (Generate Product)</relationshipLabel>

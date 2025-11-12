@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Invoice_Header__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Sales Invoice Header</label>
     <referenceTo>aed0n7__Sales_Invoice_Header__c</referenceTo>
     <relationshipLabel>Scheduled Journals</relationshipLabel>

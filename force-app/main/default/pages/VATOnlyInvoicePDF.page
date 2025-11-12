@@ -1,0 +1,158 @@
+<apex:page renderAs="pdf"  controller="VatSalesInvoiceController" action="{!sendMail}" sidebar="false" standardStylesheets="false" showHeader="false" applyHtmlTag="false">
+    <head>
+        <style type="text/css">
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            .invoice-header {
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 20px;
+            	text-align: right;
+            }
+            .sub_header {
+            	display: flex;
+    			justify-content: space-between;
+            }
+            .invoice-from-to {
+                margin-bottom: 20px;
+            }
+            .invoice-from-to div {
+                margin-bottom: 10px;
+            }
+            .invoice-details {
+                margin-bottom: 20px;
+            }
+            .invoice-details table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .invoice-details table td {
+                padding: 5px;
+            }
+            .invoice-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 35px;
+            }
+            .invoice-table th, .invoice-table td {
+                padding: 8px;
+                 text-align: left;
+            }
+            .invoice-total {
+                margin-bottom: 40px;
+            	background-color: lightgrey;	
+            }
+            .invoice-total table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .invoice-total table td {
+                padding: 5px;
+            }
+            .payment-info {
+                margin-bottom: 35px;
+                background: lightgray;
+                width: fit-content;
+                padding: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="invoice-header">VAT Only Invoice</div>
+        
+		<div class="sub_header">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:30%">
+                    	<div class="invoice-from-to">
+                            <div><strong>Invoice From</strong></div>
+                            <div><apex:outputText value="{!reportDataList[0].fromAccountName}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].fromAddressLine1}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].fromAddressLine2}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].fromAddressCity}" /></div>
+                        </div>
+                    </td>
+                    <td style="width:30%">
+                    	<div class="invoice-from-to">
+                            <div><strong>Invoice To</strong></div>
+                            <div><apex:outputText value="{!reportDataList[0].toAccountName}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].toAddressLine1}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].toAddressLine2}" /></div>
+                            <div><apex:outputText value="{!reportDataList[0].toAddressCity}" /></div>
+                        </div>
+                    </td>
+                    <td>
+                    	<div class="invoice-details">
+                            <table>
+                                <tr>
+                                    <td><strong>Invoice Date:</strong><apex:outputText value="{!currentDate}" /></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Invoice Number:</strong> VO-<apex:outputText value="{!reportDataList[0].gNumber}" /></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="background: lightgrey;"><strong>Payment Due Date: </strong> <apex:outputText value="{!reportDataList[0].dueDate}" /></td>
+                                </tr>
+                            </table>
+            			</div>
+                    </td>
+                </tr>
+            </table>
+    		    
+            
+    
+            
+
+        </div>
+        
+        <table class="invoice-table">
+            <tr>
+                <th>VAT Number:</th>
+                <td><apex:outputText value="{!reportDataList[0].vatNumber}" /></td>
+                <th>G-Number:</th>
+                <td><apex:outputText value="{!reportDataList[0].gNumber}" /></td>
+                <th></th>
+                <td></td>
+            </tr>
+        </table>
+
+        <table class="invoice-table">
+            <tr style="background: lightgrey;">
+                <th>Description</th>
+                <th>VAT Rate</th>
+                <th>Net</th>
+                <th>VAT</th>
+                <th>Gross</th>
+            </tr>
+            <apex:repeat value="{!reportDataList[0].incomeProductList}" var="product">
+                <tr>
+                    <td>VAT on Invoice </td>
+                    <td>20%</td>
+                    <td><apex:outputText value="{!product.netAmount}" /></td>
+                    <td><apex:outputText value="{!product.vatRate}" /></td>
+                    <td><apex:outputText value="{!product.grossAmount}" /></td>
+                </tr>
+            </apex:repeat>
+        </table>
+
+        <div class="invoice-total">
+            <table>
+                <tr>
+                    <td style="width:54%"></td>
+                    <td ><apex:outputText value="{!reportDataList[0].totalNet}" /></td>
+                    <td><apex:outputText value="{!reportDataList[0].totalVat}" /></td>
+                    <td><apex:outputText value="{!reportDataList[0].totalGross}" /></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="payment-info">
+            <div><strong>Payment Information:</strong></div>
+            <div>Account Name: Generate Connect Ltd</div>
+            <div>Sort Code: 200615</div>
+            <div>Account No: 60276782</div>
+        </div>
+    </body>
+</apex:page>

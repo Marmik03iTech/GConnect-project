@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Credit_Header__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Sales Credit Header</label>
     <referenceTo>aed0n7__Sales_Credit_Header__c</referenceTo>
     <relationshipLabel>Sales Ledger</relationshipLabel>

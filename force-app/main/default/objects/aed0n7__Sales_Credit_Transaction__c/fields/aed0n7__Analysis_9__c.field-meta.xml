@@ -3,7 +3,6 @@
     <fullName>aed0n7__Analysis_9__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Analysis 9</label>
     <referenceTo>aed0n7__Analysis_9__c</referenceTo>
     <relationshipLabel>Sales Credit Transactions</relationshipLabel>

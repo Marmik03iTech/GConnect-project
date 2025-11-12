@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Debit__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Debit</label>
     <summarizedField>aed0n7__Scheduled_Journals_Transaction__c.aed0n7__Debit__c</summarizedField>
     <summaryForeignKey>aed0n7__Scheduled_Journals_Transaction__c.aed0n7__Scheduled_Journals_Header__c</summaryForeignKey>

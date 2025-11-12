@@ -10,7 +10,13 @@
                 <div class="header">
                     <div class="container">
                         <div class="header_info">
-                            <div><img src={DSPNavbarLogo} alt="Loading..."></div>
+                            <template if:true={signUpButtonVisible}>
+                                <div><img src={DSPNavbarLogo} alt={mainContractorName}></div>
+                            </template>
+                            <template if:false={signUpButtonVisible}>
+                                <div><h3>{mainContractorName}</h3></div>
+                            </template>
+                            
                             <template if:true={signUpButtonVisible}>
                                 <div class="signUp_btn" onclick={callSignUp}>Sign Up</div>
                             </template>
@@ -90,8 +96,8 @@
                             </div>
                             <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12">
                                 <div class="img_section_right">
-                                    <h2 class="primaryContent">
-                                        <span style="color: #DB4237;"><b>Elevating</b>  </span>  Your Financial Management
+                                    <h2 class="primaryContent" >
+                                        <span style="color: #1DC079;"><b>Elevating</b>  </span>  Your Financial Management
                                     </h2>
                                     <div class="img_section_right_para secondaryContent">
                                         At Generate Connect, we're committed to helping you keep on top of managing your finances. Our expert team offers comprehensive services to handle your self-assessment, manage invoices, and ensure timely weekly payments.  Stay tax-savvy year-round and streamline your paperwork effortlessly, ensuring compliance and peace of mind for your business operations.

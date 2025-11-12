@@ -34,8 +34,41 @@ public class SendContractDocumentBatchTest {
         acc.SubContractor_URL__c = 'https://example.com';
         acc.SC_Status__c = 'Contracts Pending';
         insert acc;
+        aed0n7__Tax_Legislation__c   taxleg = new aed0n7__Tax_Legislation__c();
+        taxleg.Name = 'test tax';
+        taxleg.aed0n7__Short_Code__c = 'test';
         
+        insert taxleg;
         
+         aed0n7__Company__c   company = new aed0n7__Company__c  ();
+        company.Name = 'test company';
+        company.aed0n7__Financial_Year_Start_Date__c = Date.today();
+        company.aed0n7__Financial_Year_End_Date__c = Date.today().addDays(10);
+        company.aed0n7__VAT_Registration_Number__c = 'test111';
+        company.aed0n7__VAT_Period_covered_by_the_return__c = 'Monthly';
+        company.aed0n7__Tax_Legislation__c = taxleg.Id;
+        insert company;
+        
+        // Create a depot record
+        aed0n7__Analysis_1__c depot = new aed0n7__Analysis_1__c(Name = 'Depot 1', Main_Contractor__c = acc1.Id,aed0n7__Company__c = company.Id);
+        insert depot;
+        
+        Application__c app = new Application__c();
+        app.Last_Confirmed_Stage__c = 'Sign Up';
+        app.First_Name__c = 'test';
+        app.Last_Name__c = 'testing';
+        app.Phone__c = '+442345643245';
+        app.Email__c = 'test@gmail.com';
+        app.SC_Status__c = 'Engaged';
+        app.Main_Contractor__c = acc1.Id;
+        insert app;
+        
+        Associate__c ass = new Associate__c();
+        ass.Application__c = app.Id;
+        ass.Depot__c = depot.Id;
+        ass.End_User__c = acc2.Id;
+        ass.SC_Status__c = 'Contracts Pending';
+        insert ass;
         
         
         Account testAccount = new Account(Name = 'Test Account', 

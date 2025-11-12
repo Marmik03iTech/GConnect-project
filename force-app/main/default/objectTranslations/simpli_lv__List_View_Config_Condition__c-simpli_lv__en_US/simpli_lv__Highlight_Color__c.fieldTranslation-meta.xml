@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The color the row should be highlighted in. This value should correspond to an HTML formatted color code. i.e. #FFFFFF = white, #000000 = black, #D43230 = red etc. If no color is set a default lightning color is used. --></help>
+    <label><!-- Highlight Color --></label>
+    <name>simpli_lv__Highlight_Color__c</name>
+</CustomFieldTranslation>

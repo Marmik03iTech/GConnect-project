@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Total_Income__c</fullName>
     <externalId>false</externalId>
-    <formula>Income_1_Net_Amount__c  +  Income_2_Net_Amount__c  + Income_3_Net_Amount__c  +  Income_4_Net_Amount__c + Income_5_Net_Amount__c  +  Income_6_Net_Amount__c +  Income_7_Net_Amount__c</formula>
+    <formula>Income_1_Net_Amount__c  +  Income_2_Net_Amount__c  + Income_3_Net_Amount__c  +  Income_4_Net_Amount__c + Income_5_Net_Amount__c  +  Income_6_Net_Amount__c +  Income_7_Net_Amount__c + Income_8_Net_Amount__c + Income_9_Net_Amount__c + Income_10_Net_Amount__c + Income_11_Net_Amount__c + Income_12_Net_Amount__c + Income_13_Net_Amount__c  +  Income_14_Net_Amount__c  + Income_15_Net_Amount__c  +  Income_16_Net_Amount__c + Income_17_Net_Amount__c  +  Income_18_Net_Amount__c +  Income_19_Net_Amount__c + Income_20_Net_Amount__c + Income_21_Net_Amount__c + Income_22_Net_Amount__c + Income_23_Net_Amount__c + Income_24_Net_Amount__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Total Income</label>
     <precision>18</precision>

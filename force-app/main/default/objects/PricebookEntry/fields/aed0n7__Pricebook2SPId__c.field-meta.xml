@@ -3,7 +3,6 @@
     <fullName>aed0n7__Pricebook2SPId__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Pricebook2SPId</label>
     <referenceTo>Pricebook2</referenceTo>
     <relationshipLabel>Price Book Entries</relationshipLabel>

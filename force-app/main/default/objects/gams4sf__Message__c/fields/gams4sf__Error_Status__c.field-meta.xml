@@ -3,7 +3,6 @@
     <fullName>gams4sf__Error_Status__c</fullName>
     <deprecated>false</deprecated>
     <description>The error status returned by Messente in the delivery report</description>
-    <externalId>false</externalId>
     <inlineHelpText>The error status returned by Messente in the delivery report</inlineHelpText>
     <label>Error Status</label>
     <required>false</required>

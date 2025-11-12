@@ -1,0 +1,259 @@
+<template>
+    <div class="overrideStyle"></div>
+    <div class="contractor-overview">
+        <!-- Header Section with Title and New Contractor Button -->
+        <div class="header-section">
+            <div class="title-section">
+                <span class="title">Vehicle Overview </span><span class="title">
+                    <!-- &nbsp;/</span><span class="sub-title"> Onboarding Tracker-->
+
+                </span> 
+            </div>
+            <button class="new-contractor-button" onclick={handleAddVehicle}>+ Onboard New Vehicle</button>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <lightning-input placeholder="Search By Vehicle Registration Number" variant="label-hidden" name="SearchName" type="search"
+                onchange={onchangeFilter} style="width: 20%;"></lightning-input>
+            <lightning-combobox placeholder="Site" variant="label-hidden" name="selectDepot" value={filteredEndUser}
+                options={depotOptions} onchange={onchangeFilter} style="width: 10%;"></lightning-combobox>
+            <lightning-combobox placeholder="Status" variant="label-hidden" name="selectStatus" value={filteredStatus}
+                options={status_Options} onchange={onchangeFilter} style="width: 10%;"></lightning-combobox>    
+        </div>
+
+        <div class="tabData">
+            <div class="tab-section">
+                <div class="tabSectionInline">
+                    <ul class="tabs">
+                        <template for:each={tabs} for:item="tabItem">
+                            <li key={tabItem.id} class="tab" data-tab={tabItem.label} onclick={handleTabClick}>
+                                {tabItem.label}</li>
+                        </template>
+                    </ul>
+                </div>
+                <div class="tab-indicator">
+                    <template if:true={isVehicleDetailsActive}>
+                        <div class="generalTable">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col"> 
+                                            <div class="col" title="Vehicle Name">Vehicle Name <img src={ascDscIcon}
+                                                    class="centered-img" data-field="Name" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="VI Number">Vehicle Registration Number</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Site">Depot Location   <img src={ascDscIcon}
+                                                    class="centered-img" data-field="Depot_Location__c" onclick={handleAscDscClick}>
+                                            </div>
+                                        </th>
+                                        <th scope="col" style="width: 15%;">
+                                            <div class="col" title="Onboarded Date">On-boarded Date</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="col" title="Status">Fleet Status</div>
+                                        </th>
+                                        <th scope="col" style="width: 10%;">
+                                            <div class="col" title="Status">Action</div>
+                                        </th>
+                                        <th scope="col" style="width: 10%;">
+                                            <div class="col" title="Status">Depot History</div>
+                                        </th>
+                                        <th scope="col" style="width: 3%;">
+                                            <div class="col" ></div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="onboarding-tracker-data">
+                                    <template if:true={noRecordFound}>
+                                        <tr><td colspan="10" style="text-align: center;border-bottom: 1px solid #DCDFE3;">No Record Found</td></tr>
+                                    </template>
+                                    <template if:false={noRecordFound}>
+                                        <template for:each={paginatedData} for:item="record" for:index="index">
+                                            <tr key={record.Id}>
+                                                <td>{record.Name}</td>
+                                                <td>{record.VIN__c}</td>
+                                                <td>{record.Depot_Location__r.Name}</td>
+                                                <td>{record.frmtOnboardDate}</td>
+                                                <td>{record.Fleet_Status__c}</td>
+                                                <td>
+                                                    <div onclick={handleViewHistory}
+                                                        data-selected-id={record.Id} data-index={index}>
+                                                        <label class="linkView" onclick={handleViewHistory}
+                                                            data-selected-id={record.Id} data-index={index}>View History</label>
+                                                    </div>
+                                                    
+                                                </td>
+                                                <td>
+                                                    <div onclick={handleViewHistory}
+                                                        data-selected-id={record.Id} data-index={index}>
+                                                        <label class="linkView" onclick={handleViewHistory}
+                                                            data-selected-id={record.Id} data-index={index}>Depot History</label>
+                                                    </div>
+                                                    
+                                                </td>
+                                                <td style="padding:0px;">
+                                                    <div class="record-menu-div">
+                                                        <div>
+                                                            <img class="record-menu" src={recordMenuIcon}
+                                                                onclick={handleRecordMenuClick}
+                                                                data-selected-id={record.Id}></img>
+                                                        </div>
+                                                        <template if:true={record.visibleRecordMenu}>
+                                                            <div class="dropdownMenu">
+                                                                <ul class="dropdownMenuList">
+                                                                    <li class="dropdownMenuItem" >
+                                                                        <div
+                                                                            style="display: flex; align-items: center; justify-content: space-around;">
+                                                                            <div class="slds-m-around_xxx-small"
+                                                                                onclick={handleEditvehicleMenu}
+                                                                                data-selected-id={record.Id}>View/Edit Vehicle
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                    <template if:true={record.enableOffBoardMenu}>
+                                                                        <li class="dropdownMenuItem">
+                                                                             <div
+                                                                                style="display: flex; align-items: center; justify-content: space-around;">
+                                                                                <div class="slds-m-around_xxx-small"
+                                                                                    onclick={handleStatusChange}
+                                                                                    data-selected-id={record.Id} 
+                                                                                    data-current-status={record.Fleet_Status__c}>Offboard Vehicle</div>
+                                                                            </div>
+                                                                        </li>
+                                                                    </template>
+                                                                    <template if:true={record.enableOnBoardMenu}>
+                                                                        <li class="dropdownMenuItem">
+                                                                            <div
+                                                                                style="display: flex; align-items: center; justify-content: space-around;">
+                                                                                <div class="slds-m-around_xxx-small"
+                                                                                    onclick={handleStatusChange}
+                                                                                    data-selected-id={record.Id} 
+                                                                                    data-current-status={record.Fleet_Status__c}>Onboard Vehicle</div>
+                                                                            </div>
+                                                                        </li>
+                                                                    </template>
+                                                                </ul>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="Pagination_Contents">
+                            <template if:true={disablePreviousButton}>
+                                <button class="previousButton" onclick={handlePreviousPage} disabled>Previous</button>
+                            </template>
+                            <template if:false={disablePreviousButton}>
+                                <button class="previousButton" onclick={handlePreviousPage}>Previous</button>
+                            </template>
+                            
+                            
+                            <div style="display: flex;">
+                                <span class="currentPage"> Page </span><lightning-input type="number" variant="label-hidden" style="width: 45px; " onchange={handleOnchangeInput} value={currentPage} min="1" max={totalPages} onkeydown={handleOnchangeInput}></lightning-input><span class="currentPage">of {totalPages}</span>
+                            </div>
+                            <template if:true={disableNextButton}>
+                                <button class="nextButton" onclick={handleNextPage} disabled>Next</button>
+                            </template>
+                            <template if:false={disableNextButton}>
+                                <button class="nextButton" onclick={handleNextPage}>Next</button>
+                            </template>
+                        </div>
+                        <template if:true={isLoading}>
+                            <div class="loading-indicator" style="background: transparent;">
+                                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                            </div>
+                        </template>
+                    </template>
+                    
+                </div>
+                
+            </div>
+        </div>
+
+        <template if:true={isAddVehicleModalOpen}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="max-width:100%">
+
+                    <header class="slds-modal__header" style="padding: 1px;">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={handleClose}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </header>
+                    <div class="slds-modal__content">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                                <c-g-connect-add-new-vehicle main-contractor-id={mainContractorId} depot-options={depotOptions}
+                                    onfinished={handleClose}></c-g-connect-add-new-vehicle>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <template if:true={openOnboardConfirmation}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal confirmModal">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header dialogueHeader">
+                        <button class="close-button" onclick={handleClose}>×</button>
+                        <h2 class="slds-text-heading_medium custom-header">Confirm</h2>
+                    </header>
+                    <div class="slds-modal__content modal-content slds-p-around_medium">
+                        <div class="slds-col slds-align_absolute-center">
+                            
+                            <p>Are you sure you would like to onboard this vehicle?</p>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer dialogueFooter">
+                        <div class="custom-button-group file-upload-footer">
+                            <button name="closeModal" class="custom-button cancel-button"
+                                onclick={handleClose}>No</button>
+                            <button name="confirmDelete" class="custom-button validate-button"
+                                onclick={handleOnBoardConfirm}>Yes</button>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template> 
+
+        <template if:true={showEditVehicleModal}>
+            <c-g-connect-view-edit-vehicle record-id={selectedId} vehicle-data={selectedVehicleData} 
+                                            main-contractor-id={mainContractorId} depot-options={depotOptions}
+                                            oncallclosevieweditmethod={handleCloseEditVehicle}>
+            </c-g-connect-view-edit-vehicle>
+        </template>
+
+        <template if:true={openOffboardConfirmation}>
+            <c-g-connect-view-edit-vehicle record-id={selectedId} vehicle-data={selectedVehicleData} is-offboard-process=true
+                                            main-contractor-id={mainContractorId} depot-options={depotOptions}
+                                            oncallclosevieweditmethod={handleCloseEditVehicle}>
+            </c-g-connect-view-edit-vehicle>
+        </template>
+
+        <template if:true={openVehicleHistoryModal}>
+            <c-g-connect-vehicle-history record-id={selectedId} vehicle-data={selectedVehicleData} 
+                                            main-contractor-id={mainContractorId} 
+                                            history-type={historyType}
+                                            oncallclosevieweditmethod={handleCloseEditVehicle}>
+            </c-g-connect-vehicle-history>
+        </template>
+
+    </div>
+</template>

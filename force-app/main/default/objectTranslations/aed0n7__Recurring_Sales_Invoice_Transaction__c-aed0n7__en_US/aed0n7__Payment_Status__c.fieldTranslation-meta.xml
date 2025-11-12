@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Payment Status --></label>
+    <name>aed0n7__Payment_Status__c</name>
+    <picklistValues>
+        <masterLabel>Awaiting Payment</masterLabel>
+        <translation><!-- Awaiting Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fully Paid</masterLabel>
+        <translation><!-- Fully Paid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partially Paid</masterLabel>
+        <translation><!-- Partially Paid --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

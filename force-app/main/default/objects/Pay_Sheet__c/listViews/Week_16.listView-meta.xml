@@ -19,7 +19,12 @@
     <filters>
         <field>Time_Period__c</field>
         <operation>equals</operation>
-        <value>Week 16</value>
+        <value>Wk 14</value>
+    </filters>
+    <filters>
+        <field>Main_Contractor__c</field>
+        <operation>equals</operation>
+        <value>Pioneering Logistics</value>
     </filters>
     <label>Week 16</label>
 </ListView>

@@ -58,6 +58,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Background_Check_Status__c</picklist>
+        <values>
+            <fullName>Fail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Biometric_Evidence__c</picklist>
         <values>
             <fullName>No</fullName>
@@ -333,6 +344,10 @@
         </values>
         <values>
             <fullName>Library%2C archive%2C museum or other cultural activity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low Cost Trader</fullName>
             <default>false</default>
         </values>
         <values>
@@ -822,6 +837,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>British</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>British Virgin Islander</fullName>
             <default>false</default>
         </values>
@@ -1099,6 +1118,10 @@
         </values>
         <values>
             <fullName>Icelandic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indian</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1698,6 +1721,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Failed Onboarding</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Onboarding</fullName>
             <default>true</default>
         </values>
@@ -1741,6 +1768,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Toxicology_Status__c</picklist>
+        <values>
+            <fullName>Fail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Other</fullName>
@@ -1758,10 +1796,6 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Full UK Licence %E2%80%93 Additional Categories</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Full UK Licence %E2%80%93 Automatic</fullName>
             <default>false</default>
         </values>
@@ -1771,6 +1805,25 @@
         </values>
         <values>
             <fullName>International</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>UTR_Registration_Status__c</picklist>
+        <values>
+            <fullName>Not Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending %28Info Req%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -1820,6 +1873,56 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>VAT_Registration_Status__c</picklist>
+        <values>
+            <fullName>De-Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HMRC Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VAT_Registration__c</picklist>
+        <values>
+            <fullName>De-registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HMRC Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qualified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>VAT_Scheme__c</picklist>
         <values>
             <fullName>Accruals</fullName>
@@ -1857,6 +1960,21 @@
         </values>
         <values>
             <fullName>Not Applicable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Yoti_Email_Sent__c</picklist>
+        <values>
+            <fullName>Email Not Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -2797,6 +2915,37 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>aedCn7__Agent_Authorisation_Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deauthorised</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partialauth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>aedCn7__Flat_Rate_Type_of_Business__c</picklist>
         <values>
             <fullName>Accountancy or book-keeping %2814%2E5%25%29</fullName>
@@ -3033,8 +3182,20 @@
     <picklistValues>
         <picklist>aedCn7__VAT_Registered__c</picklist>
         <values>
-            <fullName>Non - VAT Registered</fullName>
+            <fullName>De-Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HMRC Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Registered</fullName>
             <default>true</default>
+        </values>
+        <values>
+            <fullName>Registration Pending</fullName>
+            <default>false</default>
         </values>
         <values>
             <fullName>VAT Registered</fullName>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Determines grouping in the Financial Reports --></help>
+    <label><!-- Reporting Class Number --></label>
+    <name>aed0n7__Class_Number__c</name>
+</CustomFieldTranslation>

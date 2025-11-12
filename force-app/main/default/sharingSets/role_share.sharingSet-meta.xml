@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>Role__c</object>
+        <objectField>Main_Contractor__c</objectField>
+        <userField>Contact.Account</userField>
+    </accessMappings>
+    <name>role share</name>
+</SharingSet>

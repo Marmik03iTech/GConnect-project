@@ -1,0 +1,50 @@
+<apex:page docType="html-5.0" standardController="aedCn7__VAT_Only_Client_Sales_Invoice__c" extensions="clientVatOnlyInvoiceReportController" recordSetVar="accList">
+    <apex:form >
+        <apex:pageBlock title="Selected Accounts for VAT Only Invoice">
+            <apex:pageBlockTable value="{!accListWrap}" var="accWrap">
+                <apex:column headerValue="Account Name">
+                    <apex:outputText value="{!accWrap.acc.Name}"/>
+                </apex:column>
+                 <apex:column headerValue="G-Number">
+                    <apex:outputText value="{!accWrap.acc.Generate_ID__c}"/>
+                </apex:column>
+                <apex:column headerValue="VAT Registered">
+                    <apex:outputText value="{!accWrap.acc.aedCn7__VAT_Registered__c}"/>
+                </apex:column>
+                <apex:column headerValue="From Date">
+                    <apex:input type="date" value="{!accWrap.fromDate}" required="true"/>
+                </apex:column>
+                <apex:column headerValue="To Date">
+                    <apex:input type="date" value="{!accWrap.toDate}" required="true"/>
+                </apex:column>
+            </apex:pageBlockTable>
+
+            <div align="center">
+                <apex:commandButton value="Create" action="{!bulkCalcFRSI}" oncomplete="showToast()"/>
+            </div>
+
+            <script>
+                function showToast() {
+                    sforce.one.showToast({
+                        "title": "Success!",
+                        "message": "VAT only invoices created.",
+                        "type": "success"
+                    });
+                    window.history.back();
+                }
+            </script>
+
+            <apex:outputPanel rendered="{!isErrorReturn}">
+                <script>
+                    function showToast() {
+                        sforce.one.showToast({
+                            "title": "Error!",
+                            "message": '{!errorMessageReturn}',
+                            "type": "error"
+                        });
+                    }
+                </script>
+            </apex:outputPanel>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

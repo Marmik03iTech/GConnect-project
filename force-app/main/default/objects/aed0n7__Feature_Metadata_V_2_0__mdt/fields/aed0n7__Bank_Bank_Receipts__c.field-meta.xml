@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Bank_Receipts__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Bank-Bank Receipts</label>
     <type>Checkbox</type>

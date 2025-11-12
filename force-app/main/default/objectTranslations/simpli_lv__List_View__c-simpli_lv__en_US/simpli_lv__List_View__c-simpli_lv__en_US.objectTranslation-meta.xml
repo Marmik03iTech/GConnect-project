@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>List View</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>List Views</value>
+    </caseValues>
+    <recordTypes>
+        <description><!-- Holds core SFDC list views. This type should only be created by internal batch processes --></description>
+        <label><!-- Core --></label>
+        <name>simpli_lv__Core</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- For all custom list views created outside of the internal processes. --></description>
+        <label><!-- Custom --></label>
+        <name>simpli_lv__Custom</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

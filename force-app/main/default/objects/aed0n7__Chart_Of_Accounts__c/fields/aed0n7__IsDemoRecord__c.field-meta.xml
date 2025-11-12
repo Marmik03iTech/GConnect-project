@@ -4,7 +4,6 @@
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
     <description>This should be checked if this record is part of demo record setup.</description>
-    <externalId>false</externalId>
     <inlineHelpText>This should be checked if this record is part of demo record setup.</inlineHelpText>
     <label>IsDemoRecord</label>
     <trackHistory>true</trackHistory>

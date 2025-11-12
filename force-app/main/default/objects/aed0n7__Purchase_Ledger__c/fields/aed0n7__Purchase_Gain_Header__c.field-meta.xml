@@ -3,7 +3,6 @@
     <fullName>aed0n7__Purchase_Gain_Header__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Purchase Gain Header</label>
     <referenceTo>aed0n7__Purchase_Gain_Header__c</referenceTo>
     <relationshipLabel>Purchase Ledger</relationshipLabel>

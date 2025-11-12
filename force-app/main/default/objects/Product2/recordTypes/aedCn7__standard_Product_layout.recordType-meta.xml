@@ -6,7 +6,19 @@
     <picklistValues>
         <picklist>Family</picklist>
         <values>
+            <fullName>Daily</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monthly</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Weekly</fullName>
             <default>false</default>
         </values>
     </picklistValues>

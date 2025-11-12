@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Bank_Accounts__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Bank-Bank Accounts</label>
     <type>Checkbox</type>

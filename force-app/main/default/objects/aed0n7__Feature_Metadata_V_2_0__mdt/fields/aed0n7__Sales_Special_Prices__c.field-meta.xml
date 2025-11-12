@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Special_Prices__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Sales-Special Prices</label>
     <type>Checkbox</type>

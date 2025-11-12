@@ -3,7 +3,6 @@
     <fullName>aed0n7__Admin_Periods__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Admin-Periods</label>
     <type>Checkbox</type>

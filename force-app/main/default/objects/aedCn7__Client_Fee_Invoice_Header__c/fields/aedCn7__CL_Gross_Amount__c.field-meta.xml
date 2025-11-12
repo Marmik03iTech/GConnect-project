@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__CL_Gross_Amount__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Gross Amount</label>
     <summarizedField>aedCn7__Client_Fee_Invoice_Transactions__c.aedCn7__CL_Amount__c</summarizedField>
     <summaryForeignKey>aedCn7__Client_Fee_Invoice_Transactions__c.aedCn7__Client_Fee_Invoice_Header__c</summaryForeignKey>

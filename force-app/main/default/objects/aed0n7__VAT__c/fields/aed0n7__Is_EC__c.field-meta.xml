@@ -4,7 +4,6 @@
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
     <description>To Recognize that the Tax Code Applies to EC Sales</description>
-    <externalId>false</externalId>
     <inlineHelpText>Applies to EC VAT Treatments</inlineHelpText>
     <label>Is EC</label>
     <trackHistory>false</trackHistory>

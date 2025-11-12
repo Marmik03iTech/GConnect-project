@@ -4,18 +4,30 @@ private class FinalRevisedSummaryControllerTest {
     @testSetup
     static void setup() {
         
-       RecordType recType = [SELECT Id FROM RecordType WHERE NamespacePrefix = 'aedCn7' AND Name = 'End User' LIMIT 1];
-        
-        RecordType recTypeClient = [SELECT Id FROM RecordType WHERE NamespacePrefix = 'aedCn7' AND Name = 'Client' LIMIT 1];
+       RecordType recType = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'End_User' AND IsActive = true LIMIT 1];
+       RecordType recMCType = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Main_Contractor' AND IsActive = true LIMIT 1];
+        RecordType recTypeClient =[SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Client' AND IsActive = true LIMIT 1];
+        RecordType recTypeAedon = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'Aedon_Customer_Or_Supplier' AND IsActive = true LIMIT 1];
         
         // Create Accounts
-        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsEndUser = new Account(Name = 'Main Contractor 1', RecordTypeId = recType.Id, aed0n7__Email__c = 'main1@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsEndUser;
         
-        Account accountsMC = new Account(Name = 'Main Contractor rec type', RecordTypeId = Schema.sObjectType.Account.getRecordTypeInfosByName().get('Aedon Customer Or Supplier').getRecordTypeId(), aed0n7__Email__c = 'main1@example.com');
+        Account accountsMC = new Account(Name = 'Main Contractor rec type', RecordTypeId = recTypeAedon.Id, aed0n7__Email__c = 'main123@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsMC;
         
-        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, aed0n7__Email__c = 'main1@example.com');
+        Account accountsmainContra = new Account(Name = 'MC acc1', RecordTypeId = recMCType.Id, aed0n7__Email__c = 'main21@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
+        insert accountsmainContra;
+        
+        Account accountsClient = new Account(Name = 'Client acc1', RecordTypeId = recTypeClient.Id, aed0n7__Email__c = 'main10@example.com',Bank_Account_No__c= '12345678',
+        	Emergency_Contract_Telephone_Number__c= '01234567891',
+            Sort_Code__c = '123456');
         insert accountsClient;
         
         aed0n7__Tax_Legislation__c taxLegi = new aed0n7__Tax_Legislation__c();
@@ -54,13 +66,30 @@ private class FinalRevisedSummaryControllerTest {
         Test.stopTest();
     }
     
+     @isTest
+    static void testFetchMainContractor1() {
+        
+        Account mc = [SELECT id,Name from Account where Name =: 'MC acc1'];
+        ApexPages.StandardSetController controller = new ApexPages.StandardSetController(new List<Account>());
+        FinalRevisedSummaryController finalRevisedSummaryController = new FinalRevisedSummaryController(controller);
+        
+        finalRevisedSummaryController.selectedMainContractorEmail = mc.Id+':: main21@example.com';
+        Test.startTest();
+        finalRevisedSummaryController.sendEmail();
+        Test.stopTest();
+        System.assertEquals('MC acc1', mc.Name);
+    }
+    
     // Testing send mail method
     @isTest
     static void testSendEmail() {
+		
+        Account mc = [SELECT id,Name from Account where Name =: 'Main Contractor rec type'];
+
         ApexPages.StandardSetController controller = new ApexPages.StandardSetController(new List<aedCn7__Client_Sales_Invoice_Header__c>());
         FinalRevisedSummaryController finalRevisedSummaryController = new FinalRevisedSummaryController(controller);
         
-        finalRevisedSummaryController.selectedMainContractorEmail = 'main1@example.com';
+        finalRevisedSummaryController.selectedMainContractorEmail = mc.Id+':: main21@example.com';
         Test.startTest();
         PageReference result = FinalRevisedSummaryController.sendEmail();
         Test.stopTest();

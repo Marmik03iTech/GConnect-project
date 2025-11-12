@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aedCn7__Client_Sales_Payment_Header__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Sales Payment Header</label>
     <referenceTo>aedCn7__Client_Sales_Payment_Header__c</referenceTo>
     <relationshipLabel>Client Sales Payment Transactions</relationshipLabel>

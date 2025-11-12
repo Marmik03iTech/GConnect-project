@@ -38,6 +38,10 @@
             <label><!-- Overview --></label>
             <section>Overview</section>
         </sections>
+        <sections>
+            <label><!-- Summary --></label>
+            <section>Summary</section>
+        </sections>
     </layouts>
     <startsWith>Consonant</startsWith>
     <webLinks>
@@ -47,6 +51,26 @@
     <webLinks>
         <label><!-- CI --></label>
         <name>CI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Draft_Remittances --></label>
+        <name>Email_Draft_Remittances</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Invoice_Summary --></label>
+        <name>Email_Invoice_Summary</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Remittance_Bundle --></label>
+        <name>Email_Remittance_Bundle</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Sales_Invoices --></label>
+        <name>Email_Sales_Invoices</name>
     </webLinks>
     <webLinks>
         <label><!-- FI --></label>

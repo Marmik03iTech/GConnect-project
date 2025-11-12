@@ -1,7 +1,8 @@
 import { LightningElement,track,wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import verifyAccount from '@salesforce/apex/ConnectAppController.verifyAccount';
-import 	connectWhitelogo from '@salesforce/resourceUrl/connectWhitelogo';
+// import 	connectWhitelogo from '@salesforce/resourceUrl/connectWhitelogo';
+import GConnectLogo from '@salesforce/resourceUrl/GconnectLogo';
 import 	pageNotFound from '@salesforce/resourceUrl/pageNotFound';
 //import 	DSPLogo from '@salesforce/resourceUrl/DSPLogo';
 import carouselImages from '@salesforce/resourceUrl/carouselImages';
@@ -9,12 +10,15 @@ import { loadScript,loadStyle  } from 'lightning/platformResourceLoader';
 //import swiperfiles from '@salesforce/resourceUrl/swiperfiles';
 import swiperJs from '@salesforce/resourceUrl/swiperJsUpdated';
 import swiperCss from '@salesforce/resourceUrl/swiperCss';
+import globalStyle from '@salesforce/resourceUrl/globalStyle';
 const DELAY = 3000;
 export default class ConnectSignUp extends LightningElement {
     encryptedKey;
     spinner = false;
+    globalStyleLoaded = false;
    
-    connectWhitelogo = connectWhitelogo;
+    // connectWhitelogo = connectWhitelogo;
+    @track connectWhitelogo = `${GConnectLogo}/Connect-Wordmark-Whiteout.png`;
     pageNotFound = pageNotFound;
 
     carousel1Url = carouselImages + '/carousel1.png';
@@ -38,7 +42,6 @@ export default class ConnectSignUp extends LightningElement {
     landingPage = true;  
     mainContractorName;
     carouselContent;
-
 
     @track fontSizeHeroTitle
 
@@ -70,7 +73,6 @@ export default class ConnectSignUp extends LightningElement {
                     this.carouselContent = row.Carousel_Content__c;
 
                 }
-                
                 this.landingPage = true;
                 this.mainPage = true;   
             }
@@ -158,18 +160,20 @@ export default class ConnectSignUp extends LightningElement {
             
             loadScript(this, swiperJs + '/Swiper/swiper-bundle-updated.js'),
             loadStyle(this, swiperCss),
+            loadStyle(this, `${globalStyle}/global.css`)
             // loadStyle(this, globalConnectCss)
        
         ])
         .then(() => {
-             
+                
                setTimeout(function(){this.initializeSlickSlider(); }.bind(this),1000)    
          
         })
         .catch(error => {
             console.error('Error loading Swiper.js', error);
         });
-        
+       
+
     }
 
 

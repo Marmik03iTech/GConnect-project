@@ -3,7 +3,6 @@
     <fullName>aed0n7__Matched__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Matched</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

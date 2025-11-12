@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Have Tax Reference(UTR) Number --></label>
+    <name>Have_Tax_Reference_UTR_Number__c</name>
+</CustomFieldTranslation>

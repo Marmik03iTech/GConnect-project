@@ -2,25 +2,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #FAF7F5;
+    background-color:var(--color-page-bg);
 }
 .confirmDetails2 {
     padding: 30px 15px;
     background-color: unset;
     border-radius: unset;
+    width: 100%;
+}
+
+.confirmDetails2 .slds-col{
+    padding-top: 0px;
 }
 
 .title {
     line-height: 40px;
     font-size: 40px;
     font-weight: 600;
-    color: #0C101F;
+    color:var(--color-primary);
     cursor: pointer;
     text-align: center;
     display: grid;
 }
 .redText {
-    color: #DB4237;
+    color: var(--color-page-subtitle-font);
 }
 .subtitle{
     color: #B2B4C3;
@@ -37,7 +42,7 @@
 .conDetailBox{
     background-color: #FFFFFF;
     border-radius: 25px;
-    width: 600px;
+    /* width: 600px; */
 }
 
 .confirmbtn2 {
@@ -46,14 +51,18 @@
 }
 .confirmButton2 {
     border-radius: 8px;
-    background-color:#1A98D5;
+    background-color: var(--color-Active-button-bg);
+    color: var(--color-Active-button-font);
     padding: 10px 0px;
     width: 100%;
     border: 0px;
-    color: white;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 5px 0px;
     max-width: 200px;
     cursor: pointer;
     font-size: 16px;
+}
+
+.driver-name{
+
+    color: var(--color-page-subtitle-font);
 }

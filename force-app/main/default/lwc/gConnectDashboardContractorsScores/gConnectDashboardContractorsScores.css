@@ -1,0 +1,76 @@
+.metrics-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0px;
+    width: 100%;
+    font-family:var(--color-font-secondary);
+}
+
+.metric-box {
+    background-color:var(--color-score-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 7px;
+    margin-right: 20px;
+    width: 20%;
+}
+.metric-box:last-child {
+    margin-right: 0px;
+} 
+
+
+
+.metric-value {
+    font-family: var(--color-font-secondary);
+    font-size: 75px;
+    font-weight: 700;
+    line-height: 73.14px;
+    text-align: left;
+    color: var(--color-secondary);
+}  
+
+
+
+.metric-label {
+    
+    font-family: var(--color-font-primary);
+    /* font-size: 22px; */
+    font-size: clamp(15px, 4vw, 18px);
+    font-weight: 600;
+    line-height: 26.82px;
+    letter-spacing: 0.01em;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--color-primary);
+
+}
+
+
+
+
+
+/* .metric-group {
+    width: 245px;
+    height: 73px;
+    top: 407px;
+    left: 150px;
+    gap: 0px;
+    opacity: 0px;
+
+
+} */
+
+.total-routeslabel{
+    font-family:  var(--color-font-primary);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 31.69px;
+    text-align: left;
+}
+.total-routesvalue{
+    font-family:  var(--color-font-primary);
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 73.14px;
+    text-align: left;
+}

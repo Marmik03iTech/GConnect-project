@@ -3,7 +3,6 @@
     <fullName>aed0n7__Period_Financial_Year__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Financial Year</label>
     <referenceTo>aed0n7__Financial_Year__c</referenceTo>
     <relationshipLabel>Periods</relationshipLabel>

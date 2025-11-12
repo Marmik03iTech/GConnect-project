@@ -3,7 +3,6 @@
     <fullName>aed0n7__Tax_Ireland_VAT_Return__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Tax-Ireland VAT Return</label>
     <type>Checkbox</type>

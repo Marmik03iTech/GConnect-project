@@ -1,0 +1,188 @@
+<apex:page renderAs="pdf" applyBodyTag="false" standardController="Account" extensions="clientVATOnlyInvoicePDFController"  sidebar="false" standardStylesheets="false" showHeader="false" applyHtmlTag="false">
+   <head>
+        <style type="text/css" media="print">
+             
+             
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            font-size:16px
+            }
+            .invoice-header {
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 20px;
+            	text-align: right;
+            }
+            .sub_header {
+            	display: flex;
+    			justify-content: space-between;
+            }
+            .invoice-details {
+                margin-bottom: 20px;
+            text-align:end;
+            }
+            .invoice-details table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .invoice-details table td {
+                padding: 5px;
+            }
+            .invoice-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 35px;
+            }
+            .invoice-table th, .invoice-table td {
+                padding: 4px;
+                 text-align: left;
+            }
+            .invoice-total {
+                margin-bottom: 40px;
+            	background-color: lightgrey;	
+            }
+            .invoice-total table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .invoice-total table td {
+                padding: 5px;
+            }
+            .payment-info {
+                margin-bottom: 35px;
+                background: lightgray;
+                width: fit-content;
+                padding: 10px;
+            }
+        </style>
+    </head> 
+    <body>
+        <table style="border: none;margin-bottom:50px">
+        	<tr>
+            	<td style="color: white ;background-color: #494E63;width: 90%;font-size: 30px;font-weight: bolder;padding: 10px"><div class="invoice-header">VAT Only Invoice</div></td>
+                <td style="color: white ;background-color: #0097B2;font-size: 30px;text-align: left,font-weight: bolder;"></td>
+            </tr>
+        </table>
+        
+        
+		<div class="sub_header">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:30%;vertical-align: top;">
+                    	<div class="invoice-from-to">
+                            <div><strong>Invoice From</strong></div>
+                            <div style='margin-top:20px;'>
+                                <div><apex:outputText value="{!accRec.Name}" /></div>
+                                <div><apex:outputText value="{!accRec.Address_Line_1__c}" /></div>
+                                <div><apex:outputText value="{!accRec.Address_Line_2__c}" /></div>
+                                <div><apex:outputText value="{!accRec.Postcode__c}" /></div>
+                            </div>
+                            
+                        </div>
+                    </td>
+                    <td style="width:30%;vertical-align: top;">
+                    	<div class="invoice-from-to">
+                            <div><strong>Invoice To</strong></div>
+                            <div style='margin-top:20px;'>
+                                <div><apex:outputText value="{!accRec.Main_Contractor__r.Name}" /></div>
+                                <div><apex:outputText value="{!accRec.Main_Contractor__r.Address_Line_1__c}" /></div>
+                                <div><apex:outputText value="{!accRec.Main_Contractor__r.Address_Line_2__c}" /></div>
+                                <div><apex:outputText value="{!accRec.Main_Contractor__r.Postcode__c}" /></div>
+                            </div>
+                            
+                        </div>
+                    </td>
+                    <td style="vertical-align: top;">
+                    	<div class="invoice-details;" style='text-align:right;'>
+                            <div style="margin-bottom:2px;">
+                                <strong> Invoice Date:</strong> <apex:outputText value="{!currentDate}"></apex:outputText>
+                            </div>
+                            <div>
+                                <strong> Invoice Number: </strong> VO-<apex:outputText value="{!accRec.Generate_ID__c}" />
+                            </div>
+                            <div  style="background-color: #45C2D8;margin-top:20px;padding:2px;color:#FFFFFF">
+                                
+                                <strong>Payment Due Date:  <apex:outputText value="{!currentDate}"></apex:outputText></strong>
+                            </div>
+                            
+            			</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+           
+        <table class="invoice-table" style="margin-top:40px;background-color: #0097B2;width:100%; color:#FFFFFF; height:30px;">
+            <tr>
+                <th style='width:20%;'>VAT Number:</th>
+                <td style='width:30%;'><apex:outputText value="{!accRec.VAT_Number_Entry__c}" /></td>
+                <th style='width:10%;'>G-Number:</th>
+                <td style='width:10%;'><apex:outputText value="{!accRec.Generate_ID__c}" /></td>
+                <th style='width:10%;'></th>
+                <td style='width:10%;'></td>
+            </tr>
+        </table>
+
+        <table class="invoice-table" style="width:100%;">
+            <tr style=" color:#45C2D8;">
+                <th style='width:44%;border-top: 1px solid #45C2D8;border-bottom: 1px solid #45C2D8;'>Description</th>
+                <th style='width:12%;text-align:right;border-top: 1px solid #45C2D8;border-bottom: 1px solid #45C2D8;'>VAT Rate</th>
+                <th style='width:12%;text-align:right;border-top: 1px solid #45C2D8;border-bottom: 1px solid #45C2D8;'>Net</th>
+                <th style='width:12%;text-align:right;border-top: 1px solid #45C2D8;border-bottom: 1px solid #45C2D8;'>VAT</th>
+                <th style='width:12%;text-align:right;border-top: 1px solid #45C2D8;border-bottom: 1px solid #45C2D8;'>Gross</th>
+            </tr>
+            
+            <apex:repeat value="{!descList}" var="product">
+                <tr style="height:20px;">
+                    <td style='width:44%;border-bottom: 1px solid #45C2D8;'>VAT on Invoice dated {!product.invoiceDate}</td>
+                    <td style='width:15%;text-align:right;border-bottom: 1px solid #45C2D8;'>20%</td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;'>
+                    	<apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!product.netAmount}" />
+                        </apex:outputText>
+                    </td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;'>
+                    <apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!product.vatAmount}" />
+                        </apex:outputText>
+                    </td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;'>
+                    <apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!product.grossAmount}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+           </apex:repeat>
+            <tr style="height:50px;"></tr>
+            <tr style="height:20px;">
+                    <td style='width:44%;border-bottom: 1px solid #45C2D8;border-top: 1px solid #45C2D8;'>Total</td>
+                    <td style='width:15%;text-align:right;border-bottom: 1px solid #45C2D8;border-top: 1px solid #45C2D8;'></td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;border-top: 1px solid #45C2D8;'>£
+                        
+                        <apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!totalNet}" />
+                        </apex:outputText>
+
+                	</td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;border-top: 1px solid #45C2D8;'>£
+                        <apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!totalVat}" />
+                        </apex:outputText></td>
+                    <td style='width:12%;text-align:right;border-bottom: 1px solid #45C2D8;border-top: 1px solid #45C2D8;'>£
+                        <apex:outputText value="{0, number, #,##0.00}">
+                            <apex:param value="{!totalGross}" />
+                        </apex:outputText>
+                	</td>
+                </tr>
+        </table>
+
+        
+
+        <div class="payment-info" style="width:50%;background-color: #45C2D8;margin-top:30px; color: #FFFFFF; page-break-inside: avoid">
+            <div style="margin-bottom:18px;color: #FFFFFF"><strong>Payment Information:</strong></div>
+            <div style="color: #FFFFFF">Account Name: Generate Connect Ltd</div>
+            <div style="color: #FFFFFF">Sort Code: 20 06 15</div>
+            <div style="color: #FFFFFF">Account No: 60276782</div>
+        </div>
+    </body>
+</apex:page>

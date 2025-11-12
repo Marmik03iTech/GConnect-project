@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_Included_In_VAT_Return__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Included In VAT Return</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

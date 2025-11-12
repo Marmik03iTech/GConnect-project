@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Generate Product Type --></label>
+    <name>Generate_Product_Type__c</name>
+    <picklistValues>
+        <masterLabel>Essential</masterLabel>
+        <translation><!-- Essential --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full Accountancy with VAT</masterLabel>
+        <translation><!-- Full Accountancy with VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full Accountancy without VAT</masterLabel>
+        <translation><!-- Full Accountancy without VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invoice &amp; Payments</masterLabel>
+        <translation><!-- Invoice &amp; Payments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Plus</masterLabel>
+        <translation><!-- Plus --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

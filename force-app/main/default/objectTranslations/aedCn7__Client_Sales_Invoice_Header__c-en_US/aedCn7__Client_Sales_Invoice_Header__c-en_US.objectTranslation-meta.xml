@@ -9,6 +9,18 @@
         <name>Actual_Invoice</name>
     </webLinks>
     <webLinks>
+        <label><!-- Calculate_FRSI --></label>
+        <name>Calculate_FRSI</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Client_KT --></label>
+        <name>Client_KT</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
         <label><!-- Draft_Invoice --></label>
         <name>Draft_Invoice</name>
     </webLinks>
@@ -33,6 +45,14 @@
         <name>aedCn7__Bulk_Post</name>
     </webLinks>
     <webLinks>
+        <label><!-- Client_Bank_Transfer --></label>
+        <name>aedCn7__Client_Bank_Transfer</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Company_Account_Withdrawal --></label>
+        <name>aedCn7__Company_Account_Withdrawal</name>
+    </webLinks>
+    <webLinks>
         <label><!-- Post --></label>
         <name>aedCn7__Post</name>
     </webLinks>
@@ -47,5 +67,9 @@
     <webLinks>
         <label><!-- Unpost_with_Payments --></label>
         <name>aedCn7__Unpost_with_Payments</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- VAT_Payment --></label>
+        <name>aedCn7__VAT_Payment</name>
     </webLinks>
 </CustomObjectTranslation>

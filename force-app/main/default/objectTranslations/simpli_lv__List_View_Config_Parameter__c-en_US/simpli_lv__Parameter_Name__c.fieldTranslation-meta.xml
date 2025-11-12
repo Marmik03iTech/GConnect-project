@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The unique name of the parameter for this config. --></help>
+    <label><!-- Parameter Name --></label>
+    <name>simpli_lv__Parameter_Name__c</name>
+</CustomFieldTranslation>

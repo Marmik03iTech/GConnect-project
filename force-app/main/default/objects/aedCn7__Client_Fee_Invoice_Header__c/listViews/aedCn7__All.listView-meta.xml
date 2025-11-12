@@ -4,6 +4,7 @@
     <columns>NAME</columns>
     <columns>Pay_Sheet__c</columns>
     <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>G_Number__c</columns>
     <columns>aedCn7__CL_Account__c</columns>
     <columns>aedCn7__CL_Analysis_1__c</columns>
     <columns>aedCn7__CL_Analysis_2__c</columns>

@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Integrated_Payment_Header__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Integrated Payment Header</label>
     <referenceTo>aed0n7__Integrated_Payment_Header__c</referenceTo>
     <relationshipLabel>Integrated Payment Transactions</relationshipLabel>

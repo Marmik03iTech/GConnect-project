@@ -3,7 +3,6 @@
     <fullName>aedCn7__Client_Account__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Ledger Entries (Client Account)</relationshipLabel>

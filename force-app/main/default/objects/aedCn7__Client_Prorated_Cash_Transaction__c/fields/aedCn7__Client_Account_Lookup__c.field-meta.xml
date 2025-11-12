@@ -3,7 +3,6 @@
     <fullName>aedCn7__Client_Account_Lookup__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Client Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Client Prorated Cash Transactions (Client Account)</relationshipLabel>

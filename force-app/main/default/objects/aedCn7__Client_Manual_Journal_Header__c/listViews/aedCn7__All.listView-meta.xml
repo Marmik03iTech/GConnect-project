@@ -3,6 +3,7 @@
     <fullName>aedCn7__All</fullName>
     <columns>NAME</columns>
     <columns>Pay_Sheet__c</columns>
+    <columns>G_Number__c</columns>
     <columns>aedCn7__CL_Posting_Status__c</columns>
     <columns>aedCn7__CL_Date__c</columns>
     <columns>aedCn7__Journal_Description__c</columns>
@@ -10,5 +11,10 @@
     <columns>aedCn7__Debit__c</columns>
     <columns>aedCn7__Credit__c</columns>
     <filterScope>Everything</filterScope>
+    <filters>
+        <field>aedCn7__CL_Activation_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft</value>
+    </filters>
     <label>All</label>
 </ListView>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>aed0n7__Type__c</name>
+    <picklistValues>
+        <masterLabel>PAI</masterLabel>
+        <translation><!-- PAI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PUI</masterLabel>
+        <translation><!-- PUI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SAI</masterLabel>
+        <translation><!-- SAI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SUI</masterLabel>
+        <translation><!-- SUI --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

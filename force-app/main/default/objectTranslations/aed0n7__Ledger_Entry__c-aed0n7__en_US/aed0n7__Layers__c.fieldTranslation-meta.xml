@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Layers --></label>
+    <name>aed0n7__Layers__c</name>
+    <picklistValues>
+        <masterLabel>Actual</masterLabel>
+        <translation><!-- Actual --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Budget</masterLabel>
+        <translation><!-- Budget --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Correction</masterLabel>
+        <translation><!-- Correction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deleted</masterLabel>
+        <translation><!-- Deleted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Forecast</masterLabel>
+        <translation><!-- Forecast --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Goal</masterLabel>
+        <translation><!-- Goal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Plan</masterLabel>
+        <translation><!-- Plan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Budget</masterLabel>
+        <translation><!-- Revised Budget --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Forecast</masterLabel>
+        <translation><!-- Revised Forecast --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Goal</masterLabel>
+        <translation><!-- Revised Goal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Plan</masterLabel>
+        <translation><!-- Revised Plan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Target</masterLabel>
+        <translation><!-- Revised Target --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Target</masterLabel>
+        <translation><!-- Target --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

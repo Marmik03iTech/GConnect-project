@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Deduction_10__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <externalId>false</externalId>
     <label>Deduction 10</label>
     <referenceTo>Product2</referenceTo>
     <relationshipLabel>Pay Sheet (Deduction 10)</relationshipLabel>

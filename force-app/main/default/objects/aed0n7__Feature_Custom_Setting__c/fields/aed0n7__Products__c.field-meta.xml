@@ -3,7 +3,6 @@
     <fullName>aed0n7__Products__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Products</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

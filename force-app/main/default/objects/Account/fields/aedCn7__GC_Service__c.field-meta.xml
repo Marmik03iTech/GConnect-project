@@ -3,7 +3,6 @@
     <fullName>aedCn7__GC_Service__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Generate Service</label>
     <referenceTo>Product2</referenceTo>
     <relationshipLabel>Accounts</relationshipLabel>

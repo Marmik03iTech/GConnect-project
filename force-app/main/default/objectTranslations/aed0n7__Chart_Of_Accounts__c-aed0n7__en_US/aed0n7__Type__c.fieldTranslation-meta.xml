@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Balance Sheet or Profit &amp; Loss (Cannot be changed) --></help>
+    <label><!-- Type --></label>
+    <name>aed0n7__Type__c</name>
+    <picklistValues>
+        <masterLabel>Balance Sheet</masterLabel>
+        <translation><!-- Balance Sheet --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Profit &amp; Loss</masterLabel>
+        <translation><!-- Profit &amp; Loss --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Type__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Balance Sheet or Profit &amp; Loss (Cannot be changed)</inlineHelpText>
     <label>Type</label>
     <required>false</required>

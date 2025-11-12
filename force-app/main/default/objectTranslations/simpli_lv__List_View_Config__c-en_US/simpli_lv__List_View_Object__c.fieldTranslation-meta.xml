@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates the list view SFDC object that this list view config is associated with. --></help>
+    <label><!-- List View Object --></label>
+    <name>simpli_lv__List_View_Object__c</name>
+</CustomFieldTranslation>

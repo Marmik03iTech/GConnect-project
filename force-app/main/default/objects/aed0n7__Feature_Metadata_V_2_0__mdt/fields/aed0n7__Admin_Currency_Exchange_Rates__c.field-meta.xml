@@ -3,7 +3,6 @@
     <fullName>aed0n7__Admin_Currency_Exchange_Rates__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Admin-Currency Exchange Rates</label>
     <type>Checkbox</type>

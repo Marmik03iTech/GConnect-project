@@ -11,8 +11,10 @@
     <columns>aedCn7__CL_Analysis_2__c</columns>
     <columns>aedCn7__CL_Invoice_Date__c</columns>
     <columns>aedCn7__CL_Total_Net_Amount__c</columns>
+    <columns>aedCn7__CL_Total_Tax_Payable__c</columns>
     <columns>aedCn7__CL_Total_Gross__c</columns>
     <columns>aedCn7__CL_Amount_Due__c</columns>
+    <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>

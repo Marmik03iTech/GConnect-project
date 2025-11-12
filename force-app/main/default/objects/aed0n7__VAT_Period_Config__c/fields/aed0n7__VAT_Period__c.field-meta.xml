@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__VAT_Period__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Choose your VAT Period from the calendar months</inlineHelpText>
     <label>VAT Period</label>
     <required>true</required>

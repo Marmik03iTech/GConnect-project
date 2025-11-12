@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type of licence --></label>
+    <name>Type_of_licence__c</name>
+    <picklistValues>
+        <masterLabel>Full European (EEC)</masterLabel>
+        <translation><!-- Full European (EEC) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full UK Licence – Automatic</masterLabel>
+        <translation><!-- Full UK Licence – Automatic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full UK Licence – Manual</masterLabel>
+        <translation><!-- Full UK Licence – Manual --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>International</masterLabel>
+        <translation><!-- International --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

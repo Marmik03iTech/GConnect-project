@@ -3,7 +3,6 @@
     <fullName>aed0n7__Type__c</fullName>
     <defaultValue>&quot;Sales&quot;</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Please choose a type from below list</inlineHelpText>
     <label>Type</label>
     <required>true</required>

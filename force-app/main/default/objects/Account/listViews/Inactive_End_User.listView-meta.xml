@@ -10,7 +10,7 @@
     <filters>
         <field>ACCOUNT.RECORDTYPE</field>
         <operation>equals</operation>
-        <value>Account.End_User</value>
+        <value>Account.aedCn7__End_User</value>
     </filters>
     <filters>
         <field>isActive__c</field>

@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__VAT_Only__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <formula>aed0n7__Recurring_Sales_Invoice_Header__r.aed0n7__VAT_Only__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>VAT Only</label>

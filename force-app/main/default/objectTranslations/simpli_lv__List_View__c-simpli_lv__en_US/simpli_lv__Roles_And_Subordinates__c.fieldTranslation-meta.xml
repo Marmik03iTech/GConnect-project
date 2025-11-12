@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- List of roles with sharing access. All roles below these roles in the role hierarchy also have sharing access. If portal accounts are enabled, then all roles and portal accounts below each of these roles in the role hierarchy also have sharing access. --></help>
+    <label><!-- Roles And Subordinates --></label>
+    <name>simpli_lv__Roles_And_Subordinates__c</name>
+</CustomFieldTranslation>

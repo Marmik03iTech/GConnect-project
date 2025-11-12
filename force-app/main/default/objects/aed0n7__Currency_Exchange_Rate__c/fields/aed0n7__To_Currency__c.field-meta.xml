@@ -3,7 +3,6 @@
     <fullName>aed0n7__To_Currency__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Target currency</inlineHelpText>
     <label>To Currency</label>
     <lookupFilter>

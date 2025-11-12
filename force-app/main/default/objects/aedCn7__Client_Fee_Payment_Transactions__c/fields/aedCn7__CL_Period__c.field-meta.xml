@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_Period__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Period</label>
     <referenceTo>aed0n7__Period__c</referenceTo>
     <relationshipLabel>Client Fee Payment Transactions</relationshipLabel>

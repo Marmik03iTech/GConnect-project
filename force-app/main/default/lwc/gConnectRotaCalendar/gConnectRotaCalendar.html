@@ -1,0 +1,626 @@
+<template>
+   <div>
+      <!-- Mask / Style Override -->
+      <div class="overrideStyle"></div>
+
+      <!-- Main Wrapper -->
+      <div class="wrap" style="position: relative;">
+         <div class="card">
+
+            <!-- Locked Week Mask -->
+            <div class={maskClass} title="Week paid & locked"></div>
+
+            <!-- Page Header -->
+            <div class="header no-print">
+               <div>
+                  <h1 class="font_primary_color">ROTA Management</h1>
+                  <div class="subhead">{monthLabel}</div>
+                  <div class="muted">{weekLabel}</div>
+               </div>
+            </div>
+
+            <!-- Search + Filters -->
+            <div class="search-section slds-p-around_medium inputbold">
+               <div class="filter_box">
+                  <!-- End User Filter -->
+                  <div style="padding: 5px 10px 0px 10px;">
+                     <lightning-combobox 
+                        label="Select End User" 
+                        style="width: 200px;"
+                        name="endUser"
+                        placeholder="Select End User"
+                        value={selectedEndUser}
+                        options={endUserOptions}
+                        onchange={handleFilterChange}
+                        >
+                     </lightning-combobox>
+                  </div>
+
+                  <!-- Depot Filter -->
+                  <div style="padding: 5px 10px 0px 10px;">
+                     <lightning-combobox 
+                        label="Select Depot"
+                        style="width: 200px;"
+                        name="depot"
+                        placeholder="Select Depot"
+                        value={selectedDepot}
+                        options={depotOptions}
+                        onchange={handleFilterChange}
+                        >
+                     </lightning-combobox>
+                  </div>
+
+                  <!-- Driver Filter -->
+                  <div style="padding: 5px 10px 0px 10px;">
+                     <lightning-input 
+                        label="Search By Driver"
+                        style="width: 200px;"
+                        name="driver"
+                        type="search"
+                        placeholder="Search By Driver"
+                        value={searchedDriver}
+                        onchange={handleFilterChange}
+                        disabled={isInputDisabled}
+                        >
+                     </lightning-input>
+                  </div>
+
+               </div>
+
+               <!-- Controls / Actions -->
+               <div class="controls">
+                  <button class="btn" onclick={handlePrevWeek} disabled={isPrevWeekDisabled}>◀︎ Prev</button>
+                  <button class="btn" onclick={handleCurrentWeek}>This Week</button>
+                  <button class="btn" onclick={handleNextWeek} disabled={isNextWeekDisabled}>Next ▶︎</button>
+                  <button class="btn" onclick={handleGeneratePaysheet} disabled={isPayDisabled}>Generate Pay Sheet</button>
+                  <button class="btn" onclick={handleWeeklyReport}>Download Weekly ROTA</button>
+               </div>
+            </div>
+
+            <!-- Grid Section (Scrollable) -->
+            <div class="grid grid-scroll" data-scroller>
+
+               <!-- Grid Headers -->
+               <template for:each={headers} for:item="head">
+                  <div key={head.key} class={head.class}>
+                     <!-- Driver Header -->
+                     <template if:true={head.isDriver}>
+                        <span>{head.label}</span>
+                     </template>
+
+                     <!-- Day Header -->
+                     <template if:true={head.isDay}>
+                        <span class="date">{head.label}</span>
+                        <span class="dow">{head.dow}</span>
+                        <div class="confirm-day-wrap no-print">
+                           <button class="btn small" data-date={head.date} onclick={handleConfirmDay}>
+                              Confirm Entire Day
+                           </button>
+                        </div>
+                     </template>
+
+                     <!-- Payment Header -->
+                     <template if:true={head.isPayment}>
+                        <span>{head.label}</span>
+                     </template>
+
+                     <!-- Action Header -->
+                     <template if:true={head.isAction}>
+                        <span>{head.label}</span>
+                     </template>
+                  </div>
+               </template>
+
+               <!-- Grid Rows -->
+               <template if:false={noDriversFound}>
+               <template for:each={visibleRows} for:item="row">
+
+                  <!-- Driver Name Column -->
+                  <div key={row.key} class="rowhead">
+                     <strong>{row.driver}</strong>
+                  </div>
+
+                  <!-- Daily Cells for Driver -->
+                  <template for:each={row.cells} for:item="cell">
+                     <div
+                        key={cell.key}
+                        class={cell.class}
+                        data-driver={row.driver}
+                        data-driver-id={row.key}
+                        data-date={cell.date}>
+
+                        <!-- Top border for cell -->
+                        <div style="height:30px;border-bottom: 1px dashed var(--border);"></div>
+
+                        <!-- Segments & Actions -->
+                        <div class={cell.segmentStyleClass} style="position:relative">
+
+                           <!-- Spinner when loading -->
+                           <template if:true={cell.isSegmentSpinner}>
+                              <div class="overlay">
+                                 <lightning-spinner alternative-text="Uploading" size="small"></lightning-spinner>
+                              </div>
+                           </template>
+
+                           <ul>
+                              <!-- Actionable Cells -->
+                              <template if:true={cell.actionable}>
+
+                                 <!-- Show Segments if exist -->
+                                 <template if:true={cell.showCreateROTABtn}>
+                                    <template if:true={cell.hasSegments}>
+                                       <template for:each={cell.segments} for:item="seg" for:index="idx">
+                                          <li key={seg.key} class="segment" style={seg.cssStyle}
+                                             data-driver={row.driver} data-driver-id={row.key}
+                                             data-date={cell.date} data-seg-index={idx}>
+
+                                             <!-- Segment Actions -->
+                                             <div class="seg-actions">
+                                                <!-- Edit Button -->
+                                                <template if:true={seg.showEditButton}>
+                                                   <button class="btn tiny"
+                                                      data-driver={row.driver}
+                                                      data-driver-id={row.key}
+                                                      data-date={cell.date}
+                                                      data-seg-index={idx}
+                                                      data-action="edit-seg"
+                                                      onclick={handleSegActionClick}>
+                                                      Edit
+                                                   </button>
+                                                </template>
+
+                                                <!-- Confirm Button -->
+                                                <template if:true={seg.showConfirmButton}>
+                                                   <button class="btn tiny"
+                                                      style="color: white;background: var(--color-secondary);border-color: var(--color-primary);"
+                                                      data-driver={row.driver}
+                                                      data-driver-id={row.key}
+                                                      data-date={cell.date}
+                                                      data-seg-index={idx}
+                                                      data-action="confirm-seg"
+                                                      onclick={handleSegActionClick}>
+                                                      Confirm
+                                                   </button>
+                                                </template>
+                                             </div>
+
+                                             <!-- Segment Badges -->
+                                             <div style="display: flex;flex-wrap: wrap;width: 100%">
+                                                <template if:true={seg.vehicleName}>
+                                                   <div class="badge">{seg.vehicleName}</div>
+                                                </template>
+                                                <div class="badge">{seg.routeCode}</div>
+                                                <template if:true={seg.fuelLast4}>
+                                                   <div class="badge">{seg.fuelLast4}</div>
+                                                </template>
+                                             </div>
+                                          </li>
+                                       </template>
+                                    </template>
+                                 </template>
+
+                                 <!-- Create New ROTA -->
+                                 <template if:true={cell.showCreateROTABtn}>
+                                    <li class="create_rota_btn" onclick={handleCellClick}>
+                                       <div class="empty add" style="color: var(--color-primary) !important;"
+                                          data-driver={row.driver} data-driver-id={row.key}
+                                          data-date={cell.date} data-action="add-seg">
+                                          + Create ROTA
+                                       </div>
+                                    </li>
+                                 </template>
+
+                                 <!-- Stand By Driver -->
+                                 <template if:true={cell.showStandByDriver}>
+                                    <li class="create_rota_btn">
+                                       <div class="slds-form-element">
+                                          <lightning-input class="slds-m-bottom_medium empty"
+                                             type="checkbox"
+                                             label="Stand By"
+                                             name="standby"
+                                             data-field="standby"
+                                             checked={cell.stnadByValue}
+                                             data-driver={row.driver}
+                                             data-date={cell.date}
+                                             data-driver-id={row.key}
+                                             data-action="standby-seg"
+                                             onchange={handleStandBy}>
+                                          </lightning-input>
+                                       </div>
+                                    </li>
+                                 </template>
+                              </template>
+
+                              <!-- Non-actionable Cell (Conflict / Unavailable) -->
+                              <template if:false={cell.actionable}>
+                                 <div class="slds-grid slds-grid_vertical">
+                                    <div class="slds-col">
+                                       <template if:true={cell.hasConflict}>
+                                          <span>{cell.conflictReason}</span>
+                                       </template> 
+                                       <template if:false={cell.hasConflict}> 
+                                          <span>{cell.unavailableType}</span>
+                                        </template>
+                                    </div>
+                                 </div>
+                              </template>
+                           </ul>
+                        </div>
+                     </div>
+                  </template>
+
+                  <!-- Payments Section -->
+                  <div key={row.payKey} style="border-left: 3px solid var(--border); border-bottom: 1px solid var(--border);">
+                     <div style="height: 28px; border-bottom: 1px dashed var(--border);"></div>
+                     <div style="position:relative;display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 23.78px); padding: 5px;">
+
+                        <template if:true={row.isPaymentSpinner}>
+                           <div class="overlay">
+                              <lightning-spinner alternative-text="Refreshing" size="small"></lightning-spinner>
+                           </div>
+                        </template>
+
+                        <!-- Show Existing Payments/Deductions -->
+                        <template if:true={row.payments}>
+                           <ul style="width:100%">
+                              <template for:each={row.payments} for:item="paymentData">
+                                 <!-- Spinner -->
+                                 <template if:true={paymentData.isPaymentSpinner}>
+                                    <div key={paymentData.Id} class="overlay">
+                                       <lightning-spinner alternative-text="Uploading" size="small"></lightning-spinner>
+                                    </div>
+                                 </template>
+
+                                 <!-- Payment Item -->
+                                 <li key={paymentData.Id} class="pay_section" style={paymentData.paySegStyle}>
+                                    <!-- Edit + Delete Actions -->
+                                    <div style="display: flex; gap: 10px;justify-content: end;">
+                                       <template if:true={paymentData.showEditButton}>
+                                          <button class="btn_Edit_Payment" data-id={paymentData.Id} onclick={handleEditPayment}>Edit</button>
+                                       </template>
+                                       <template if:true={paymentData.showDeleteButton}>
+                                          <button class="btn_Delete_Payment" data-id={paymentData.Id} onclick={handleDeletePayment}>Delete</button>
+                                       </template>
+                                    </div>
+
+                                    <!-- Payment Content -->
+                                    <div style="border: 1px solid var(--color-primary);background: white" class="pay_segment">
+                                       <b>{paymentData.Product__r.Name} :</b> <br>£ {paymentData.AdditionalPaymentAmount}
+                                    </div>
+                                 </li>
+                              </template>
+                           </ul>
+                        </template>
+
+                        <!-- Add New Payment/Deduction -->
+                        <div style="margin-top: 10px; text-align: center;">
+                           <template if:true={row.canAddPayment}>
+                              <div style="cursor: pointer;" onclick={row.addPayHandler}>+ Add Additional Payment</div>
+                           </template>
+                           <template if:true={row.canAddDeduction}>
+                              <div style="cursor: pointer; margin-top: 5px;" onclick={row.addDeductionHandler}>+ Add Additional Deduction</div>
+                           </template>
+                           
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- Row Actions -->
+                  <div key={row.actionsKey} class="row-actions">
+                     <button class="btn small" onclick={row.confirmHandler}>Confirm Week</button>
+                  </div>
+               </template>
+               </template>
+               
+
+               <!-- Infinite Scroll Sentinel -->
+               <div class="io-sentinel" data-sentinel></div>
+
+               <!-- Loading Spinner -->
+               <template if:true={isLoading}>
+                  <div class="loading-indicator" style="background: transparent;">
+                     <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                  </div>
+               </template>
+
+               <!-- No Drivers Found Message -->
+               <template if:true={noDriversFound}>
+                  <template if:false={isLoading}>
+                     <div style="padding: 20px; text-align: center; color: var(--color-danger); font-weight: 600; grid-column: 1 / -1;color: red;">
+                        No drivers found.
+                     </div>
+                  </template>
+               </template>
+
+            </div>
+
+            <!-- Legend Section -->
+            <div class="legend no-print">
+               <span class="footer_badge">Vehicle: V-XXXXX</span>
+               <span class="footer_badge">Fuel Card: F-XXXX</span>
+               <span class="pill pill_Draft">Gray = Draft</span>
+               <span class="pill pill_Amber">Amber = Planned</span>
+               <span class="pill pill_Green">Green = Confirmed</span>
+               <span class="pill pill_Blue">Blue = Paid</span>
+               <span class="pill pill_Red">Red = Vehicle Expired</span>
+               <span class="pill pill_Orange">Orange = Stand By</span>
+            </div>
+         </div>
+      </div>
+
+      <!-- Create/Edit ROTA Modal -->
+      <template if:true={isROTAInputModalOpen}>
+         <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open create_rota_modal">
+            <div class="slds-modal__container">
+               <!-- Header -->
+               <header class="slds-modal__header dialogueHeader">
+                  <div class="create_rota_modal_header">
+                     <div class="create_title_header"><strong>{modalTitle}</strong></div>
+                     <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close" onclick={closeModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                     </button>
+                  </div>
+               </header>
+               <!-- Content --><!-- (Modal structure remains same – with vehicle, route, fuel, device inputs etc.) -->
+               <div class="slds-modal__content slds-p-around_medium inputbold">
+                  <div class="slds-grid slds-grid_vertical">
+                     <div class="body">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element slds-m-bottom_medium" >
+                                 <lightning-input type="search"
+                                                   label="Vehicle Registration Number"
+                                                   value={rotaInputForm.vehicleReg}
+                                                   data-field="vehicleReg"
+                                                   name="vehicleReg"
+                                                   onchange={handleVehicleInput}
+                                                   onfocus={handleVehicleFocus}
+                                                   onblur={handleVehicleBlur}
+                                                   message-when-value-missing="Please add the vehicle"
+                                                   placeholder="Search by Registration Number"
+                                                   autocomplete="off"
+                                                   >
+                                                   <!-- required -->
+                                 </lightning-input>
+                                 <template if:true={showVehicleMenu}>
+                                    <div class="lookup-menu" role="listbox">
+                                       <template if:true={vehicleLoading}>
+                                             <div class="lookup-item">Loading…</div>
+                                       </template>
+
+                                       <template if:false={vehicleLoading}>
+                                             <template if:true={vehicleOptions.length}>
+                                             <template for:each={vehicleOptions} for:item="opt">
+                                                <div
+                                                key={opt.value}
+                                                class="lookup-item"
+                                                data-value={opt.value}
+                                                data-label={opt.label}
+                                                data-name={opt.name}
+                                                onclick={selectVehicleOption}>
+                                                {opt.label}
+                                                </div>
+                                             </template>
+                                             </template>
+                                             <template if:false={vehicleOptions.length}>
+                                             <div class="lookup-item muted">No matches</div>
+                                             </template>
+                                       </template>
+                                    </div>
+                                 </template>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element slds-m-bottom_medium">
+                                 <lightning-input class="slds-m-bottom_medium" 
+                                          type="time" 
+                                          label="Start Time"
+                                          name="startTime" 
+                                          data-field="startTime" 
+                                          step="3600" 
+                                          placeholder="Enter Start Time (24 Hours)"
+                                          onchange={handleInputChange}
+                                          value={rotaInputForm.startTime}
+                                          >
+                                 </lightning-input>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                 <lightning-input type="search"
+                                                   label="Route"
+                                                   value={rotaInputForm.routeCode}
+                                                   data-field="routeCode"
+                                                   name="routeCode"
+                                                   onchange={handleRouteInput}
+                                                   onfocus={handleRouteFocus}
+                                                   onblur={handleRouteBlur}
+                                                   placeholder="Search Route"
+                                                   autocomplete="off"
+                                                   >
+                                 </lightning-input>
+                                 <template if:true={showRouteMenu}>
+                                    <div class="lookup-menu" role="listbox">
+                                       <template if:true={routeLoading}>
+                                             <div class="lookup-item">Loading…</div>
+                                       </template>
+
+                                       <template if:false={routeLoading}>
+                                             <template if:true={routeOptions.length}>
+                                             <template for:each={routeOptions} for:item="opt">
+                                                <div
+                                                key={opt.value}
+                                                class="lookup-item"
+                                                data-value={opt.value}
+                                                data-label={opt.label}
+                                                onclick={selectRouteOption}>
+                                                {opt.label}
+                                                </div>
+                                             </template>
+                                             </template>
+                                             <template if:false={routeOptions.length}>
+                                             <div class="lookup-item muted">No matches</div>
+                                             </template>
+                                       </template>
+                                    </div>
+                                 </template>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                 <lightning-input class="slds-m-bottom_medium" 
+                                          type="time" 
+                                          label="End Time"
+                                          name="endTime" 
+                                          data-field="endTime" 
+                                          step="3600" 
+                                          placeholder="Enter End Time (24 Hours)"
+                                          onchange={handleInputChange}
+                                          value={rotaInputForm.endTime}>
+                                 </lightning-input>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                    <lightning-input class="slds-m-bottom_medium" 
+                                                     type="checkbox" 
+                                                     label="Fuel card given?"
+                                                     name="fuelCard" 
+                                                     data-field="fuelCard" 
+                                                     checked={rotaInputForm.fuelCard}
+                                                     onchange={handleInputChange}>
+                                    </lightning-input>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                 <template if:true={isFuelCard}>
+                                    <lightning-input type="text"
+                                                   label="Fuel Card (F-XXXX)"
+                                                   placeholder="Enter Fuel Card Number"
+                                                   maxlength="6"
+                                                   value={rotaInputForm.fuelLast4}
+                                                   onchange={handleInputChange}
+                                                   data-field="fuelLast4"
+                                                   name="fuelLast4"
+                                                   required={isFuelCard} 
+                                                   pattern="^F-[A-Za-z0-9]{4}$"
+                                                   message-when-value-missing="Please enter the Fuel Card Number"
+                                                   message-when-pattern-mismatch="Please enter a valid Fuel Card Number (F-XXXX)"
+                                                   class="slds-m-bottom_medium" >
+                                    </lightning-input>
+                                 </template>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                    <lightning-input class="slds-m-bottom_medium" 
+                                                     type="checkbox" 
+                                                     label="Is Device Allocated?"
+                                                     name="deviceAllocated" 
+                                                     data-field="deviceAllocated" 
+                                                     checked={rotaInputForm.deviceAllocated}
+                                                     onchange={handleInputChange}>
+                                    </lightning-input>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                                 <template if:true={isDeviceAllocated}>
+                                    <lightning-input type="text"
+                                                   label="Device Number"
+                                                   placeholder="Enter Device Number"
+                                                   value={rotaInputForm.deviceNumber}
+                                                   onchange={handleInputChange}
+                                                   data-field="deviceNumber"
+                                                   name="deviceNumber"
+                                                   required={isDeviceAllocated} 
+                                                   message-when-value-missing="Please enter the Device Number"
+                                                   class="slds-m-bottom_medium" >
+                                    </lightning-input>
+                                 </template>
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                              </div>
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                              <div class="slds-form-element">
+                              </div>
+                           </div>
+                        </div>
+                        
+                     </div>
+                  </div>
+               </div>
+               <!-- Footer -->
+               <!-- Footer Buttons: Cancel/Save OR Delete/Save for edit mode -->
+               <footer class="slds-modal__footer centered-footer dialogueFooter">
+                  <div class="slds-grid slds-wrap" style="justify-content:center;">
+                     <template if:true={isEditingExistingSeg}>
+                        <button class="slds-button slds-button_neutral Delete_Day" onclick={handleDeleteSegment}>
+                        Delete
+                        </button>
+                        <button class="slds-button slds-button_brand SubmitPayment_button" onclick={updateSaveDay}>
+                        Save
+                        </button>
+                     </template>
+                     <template if:false={isEditingExistingSeg}>
+                        <button class="slds-button slds-button_neutral cancel_button" onclick={closeModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand SubmitPayment_button" onclick={saveDay}>
+                        Save 
+                        </button>
+                     </template>
+                  </div>
+               </footer>
+            </div>
+         </section>
+         <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+
+      <!-- Additional Payment Modal -->
+      <template if:true={openAdditionalpaymentModal}>
+         <c-g-connect-rota-additional-payment
+            payment-type={selectedPaymentType}
+            payment-record={selectedPaymentRecord}
+            driver-id={selectedDriverId}
+            main-contractor-id={mcAccountId}
+            week-start-date={currentWeekStartDate}
+            week-end-date={currentWeekEndDate}
+            end-user-id={selectedEndUser}
+            depot-id={selectedDepot}
+            onrefreshpayments={handleRefreshPayments}
+            onclose={handleCloseModalpaymentModal}
+            oncancel={handleCancelAdditionalModal}>
+         </c-g-connect-rota-additional-payment>
+      </template>
+
+      <!-- Weekly Report Modal -->
+      <template if:true={openWeeklyReportModal}>
+         <c-g-connect-weekly-rota-report
+            rota-record-list={rotaAssignmentList}
+            main-contractor-id={mcAccountId}
+            week-start-date={currentWeekStartDate}
+            week-end-date={currentWeekEndDate}
+            driver-details={originalData}
+            end-user-id={selectedEndUser}
+            depot-id={selectedDepot}
+            onclose={handleCloseModal}>
+         </c-g-connect-weekly-rota-report>
+      </template>
+
+      <!-- Pay Sheet Modal -->
+      <template if:true={openPaysheetModal}>
+         <c-g-connect-rota-pay-sheet-generate
+            main-contractor-id={mcAccountId}
+            week-start-date={currentWeekStartDate}
+            week-end-date={currentWeekEndDate}
+            end-user-id={selectedEndUser}
+            depot-id={selectedDepot}
+            onclose={handleCloseModal}
+            oncancel={handleCancelPaySheetModal}>
+         </c-g-connect-rota-pay-sheet-generate>
+      </template>
+   </div>
+</template>

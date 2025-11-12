@@ -1,0 +1,43 @@
+<apex:page docType="html-5.0" standardController="Account" extensions="clientBulkCalculateFRSIController" recordSetVar="accList">
+    <apex:form >
+	
+        <div align="center">
+          
+                <table>
+                    <tr>
+                        <td>
+                            <center>From Date: &nbsp; &nbsp; <apex:input type="date" value="{!fromDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                               		To Date: &nbsp; &nbsp; <apex:input type="date" value="{!toDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+        					<br/>
+                           	<apex:commandButton value="Create" action="{!bulkCalcFRSI}" oncomplete="showToast()"/>
+                           </center>
+                            <script>
+                               function showToast(){
+                                    sforce.one.showToast({
+                                    "title": "Success!",
+                                    "message":  "{!invoicesCount} FRS Income report generated.",
+                                    "type": "Success"
+                                    });
+                                    window.history.back();
+                               }
+                                </script>	
+                             <apex:outputPanel rendered="{!isErrorReturn}">
+                                <script>
+                                    function showToast(){
+                                        sforce.one.showToast({
+                                            "title": "Error!",
+                                            "message":   '{!errorMessageReturn}',
+                                            "type": "Error"
+                                        });
+                                    }
+                                 //window.history.back();
+                                </script>
+                            </apex:outputPanel>
+                        </td>
+                    </tr>
+                </table>
+           
+        </div>
+        </apex:form>
+    
+</apex:page>

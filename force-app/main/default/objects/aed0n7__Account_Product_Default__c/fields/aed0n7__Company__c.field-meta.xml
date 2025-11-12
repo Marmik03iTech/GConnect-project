@@ -3,7 +3,6 @@
     <fullName>aed0n7__Company__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Company</label>
     <referenceTo>aed0n7__Company__c</referenceTo>
     <relationshipName>Account_Product_Defaults</relationshipName>

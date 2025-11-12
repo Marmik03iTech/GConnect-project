@@ -1,0 +1,73 @@
+<template>
+    <div class="container">
+        <div class="label_div">
+            <label class="label">Evidence:</label>
+        </div>
+        <div class="upload_div">
+            <div class="file-upload-box">
+                <div class="upload_icon">
+                    <img src={evidenceUploadIcon} alt="Upload Icon" class="upload-icon" />
+                </div>
+                <div class="upload_text">
+                    <span class="text_main">Choose a file </span><br/>
+                    <span class="text_seconad">JPEG, PNG, PDF and JPG Formats</span>
+                </div>
+                <div class="upload_btn">
+                    <input type="file" id="evidence" accept=".jpg, .png, .jpeg, .pdf" onchange={handleFileUploadChange} disabled={setFrontUploadDisable} multiple/>
+                    <label for="evidence">Choose a file</label>
+                </div>
+            </div>
+        </div>
+        <div class="preview_div"></div>
+    </div>
+    <div class="preview_div">
+        <div class="image_container_right">
+            <!-- <div class="image_container_right slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12"></div> -->
+            <div class="image_container_right_data" style="display: flex;flex-wrap: wrap;width: 100%;">
+                
+                <template for:each={evidenceFiles} for:item="file">
+                    <div key={file.id} class="items">
+                        <template if:true={file.isImage}>
+                            <img src={file.preview} class="preview_image" />
+                        </template>
+                        <!-- <img src={file.preview} class="preview_image" /> -->
+                        <template if:false={file.isImage}>
+                            <!-- <p style="text-overflow: ellipsis; overflow: hidden;">{file.name}</p> -->
+                            <img src={pdfIcon} class="preview_image" />
+                        </template>
+                        <lightning-icon icon-name="action:close" class="close_icon" size="xx-small"
+                            onclick={handleRemoveFile} data-index={file.id} alternative-text="Delete"
+                            title="Delete"></lightning-icon>
+                    </div>
+
+                </template>
+
+                
+            </div>
+        </div>
+    </div>    
+        <!-- 
+        
+        <template if:true={uploadedFiles.length}>
+            <div class="file-preview-container slds-p-top_small">
+                <template for:each={uploadedFiles} for:item="file">
+                    <div key={file.contentVersionId} class="file-preview-item slds-m-around_x-small">
+                        <template if:true={file.isImage}>
+                            <img src={file.previewUrl} alt="Uploaded File Preview"
+                                class="file-preview-image" />
+                        </template>
+                        <template if:false={file.isImage}>
+                            <lightning-icon icon-name="doctype:attachment"
+                                size="small"></lightning-icon>
+                        </template>
+                        <button class="remove-btn slds-button slds-button_icon"
+                            data-id={file.contentVersionId} onclick={handleRemoveFile}>
+                            <lightning-icon icon-name="utility:close" alternative-text="Remove"
+                                size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </template> -->
+
+</template>

@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Manual_Journal_Header__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Manual Journal Header</label>
     <referenceTo>aed0n7__Manual_Journal_Header__c</referenceTo>
     <relationshipLabel>Manual Journal Transaction</relationshipLabel>

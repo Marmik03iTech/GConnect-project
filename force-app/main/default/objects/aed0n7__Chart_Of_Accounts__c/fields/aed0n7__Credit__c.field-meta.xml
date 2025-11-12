@@ -4,7 +4,6 @@
     <defaultValue>0.00</defaultValue>
     <deprecated>false</deprecated>
     <description>Field to capture the total Credit</description>
-    <externalId>false</externalId>
     <label>Credit</label>
     <precision>18</precision>
     <required>false</required>

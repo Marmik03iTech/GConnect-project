@@ -5,6 +5,10 @@
         <name>aedCn7__Due_On_greater_than_Invoice_Date</name>
     </validationRules>
     <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
         <label><!-- Add_Payment --></label>
         <name>aedCn7__Add_Payment</name>
     </webLinks>

@@ -3,7 +3,6 @@
     <fullName>aed0n7__Category__c</fullName>
     <defaultValue>&apos;Sales&apos;</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <inlineHelpText>Category defines where the Nominal Code can be used. Sales can be used for all Sales Transactions and Bank Receipts; Purchases can be used for all Purchases Transactions and Bank Payments; VAT is reserved for Input and Output VAT (Do not use); Bank is for used for those Nominal Codes which will accept Receipts and Payments; General can be used anywhere.</inlineHelpText>
     <label>Category</label>
     <required>false</required>

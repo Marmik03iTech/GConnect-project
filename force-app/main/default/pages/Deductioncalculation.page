@@ -1,0 +1,48 @@
+<apex:page standardController="Pay_Sheet__c" recordSetVar="records" extensions="DeductionCalculation"  action="{!runOutstandingBatch}">
+    <apex:outputPanel rendered="{!RecordcreateSuccess}">
+        <script>
+            window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Success!",
+                    "message":  "Paysheet processed succesfully.",
+                    "type": "Success"
+                });
+                
+                if('{!alreadyProcessMessage}' != '' && '{!alreadyProcessMessage}' != null ) {
+                    sforce.one.showToast({
+                        "title": "Warning!",
+                        "message":  '{!alreadyProcessMessage}',
+                        "type": "warning"
+                    });
+                }
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!NOT(RecordcreateSuccess)}">
+        <script>
+        
+            window.onload = showToast();
+            function showToast(){
+                
+                if('{!alreadyProcessMessage}' != '' && '{!alreadyProcessMessage}' != null ) {
+                    sforce.one.showToast({
+                        "title": "Warning!",
+                        "message":  '{!alreadyProcessMessage}',
+                        "type": "warning"
+                    });
+                    
+                }
+                if('{!errorMessage}' != '' && '{!errorMessage}' != null ) {
+                    sforce.one.showToast({
+                        "title": "Error!",
+                        "message":  '{!errorMessage}',
+                        "type": "error"
+                    });
+                }
+            }
+           window.history.back();	
+        </script>
+    </apex:outputPanel>
+</apex:page>

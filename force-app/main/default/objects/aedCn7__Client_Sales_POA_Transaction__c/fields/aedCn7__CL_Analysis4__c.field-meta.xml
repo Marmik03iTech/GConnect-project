@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_Analysis4__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Analysis4</label>
+    <referenceTo>aed0n7__Analysis_4__c</referenceTo>
+    <relationshipLabel>Client Sales POA Transaction</relationshipLabel>
+    <relationshipName>Client_Sales_POA_Transaction</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

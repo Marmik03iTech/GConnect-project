@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__Expense_Recognition_Schedule__c</fullName>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Expense Recognition Schedule</label>
     <referenceTo>aed0n7__Expense_Recognition_Schedule__c</referenceTo>
     <relationshipLabel>Expense Scheduled Journals</relationshipLabel>

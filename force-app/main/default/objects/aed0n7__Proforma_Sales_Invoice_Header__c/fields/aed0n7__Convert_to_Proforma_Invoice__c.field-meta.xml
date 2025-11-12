@@ -3,7 +3,6 @@
     <fullName>aed0n7__Convert_to_Proforma_Invoice__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Convert to Invoice</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

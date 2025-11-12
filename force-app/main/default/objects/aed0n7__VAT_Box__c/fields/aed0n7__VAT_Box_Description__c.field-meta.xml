@@ -3,7 +3,6 @@
     <fullName>aed0n7__VAT_Box_Description__c</fullName>
     <defaultValue>&apos;Sample Description&apos;</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>VAT Box Description</label>
     <length>500</length>
     <trackTrending>false</trackTrending>

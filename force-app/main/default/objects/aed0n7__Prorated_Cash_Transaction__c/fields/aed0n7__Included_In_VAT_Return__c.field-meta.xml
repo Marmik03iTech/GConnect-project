@@ -3,7 +3,6 @@
     <fullName>aed0n7__Included_In_VAT_Return__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Included In VAT Return</label>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>

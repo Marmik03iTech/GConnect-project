@@ -3,7 +3,6 @@
     <fullName>aed0n7__Purchases_Purchase_Credits__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Purchases-Purchase Credits</label>
     <type>Checkbox</type>

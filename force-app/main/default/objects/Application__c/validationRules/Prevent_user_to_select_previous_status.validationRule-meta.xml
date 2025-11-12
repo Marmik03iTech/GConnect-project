@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_user_to_select_previous_status</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(
+ISPICKVAL(PRIORVALUE(SC_Status__c), &apos;Documents Completed&apos;),
+ISPICKVAL(PRIORVALUE(SC_Status__c), &apos;Engaged&apos;),
+ISPICKVAL(PRIORVALUE(SC_Status__c), &apos;Disengaged&apos;)
+),
+OR(
+ISPICKVAL(SC_Status__c, &apos;Onboarding&apos;),
+ISPICKVAL(SC_Status__c, &apos;Onboarding Initiated&apos;),
+ISPICKVAL(SC_Status__c, &apos;Contracts Pending&apos;),
+ISPICKVAL(SC_Status__c, &apos;Contracts Sent&apos;)
+),
+$Profile.Name = &apos;Partner Community User&apos;
+)</errorConditionFormula>
+    <errorDisplayField>SC_Status__c</errorDisplayField>
+    <errorMessage>Once Document Completed then you can only update &apos;Documents Completed&apos; , &apos;Engaged&apos; , &apos;Disengaged&apos; status.</errorMessage>
+</ValidationRule>

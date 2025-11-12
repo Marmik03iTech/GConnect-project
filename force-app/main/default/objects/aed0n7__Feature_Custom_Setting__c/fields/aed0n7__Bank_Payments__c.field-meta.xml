@@ -3,7 +3,6 @@
     <fullName>aed0n7__Bank_Payments__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Bank Payments</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

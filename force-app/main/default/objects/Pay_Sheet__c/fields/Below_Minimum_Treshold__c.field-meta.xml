@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Below_Minimum_Treshold__c</fullName>
-    <externalId>false</externalId>
-    <formula>IF(Net_Remittance_Amount__c &lt; 40 , TRUE, FALSE)</formula>
+    <formula>IF(Net_Pay_Before_Fees__c &lt; 50 , TRUE, FALSE)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Below Minimum Treshold</label>
     <trackHistory>false</trackHistory>

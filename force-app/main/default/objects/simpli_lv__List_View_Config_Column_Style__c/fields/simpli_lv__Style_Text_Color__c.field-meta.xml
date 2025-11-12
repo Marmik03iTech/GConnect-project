@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__Style_Text_Color__c</fullName>
+    <defaultValue>&quot;#000000&quot;</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Hex value of text color to use for the column. Defaults to #000000.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Hex value of text color to use for the column. Defaults to #000000.</inlineHelpText>
+    <label>Style Text Color</label>
+    <length>7</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

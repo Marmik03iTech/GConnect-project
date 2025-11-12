@@ -150,6 +150,10 @@ public without sharing class MainContractorController
             createSC.SC_depot__c = String.Valueof(SCDetailsMap.get('selectedDepot'));
             createSC.Preffered_Language__c = String.Valueof(SCDetailsMap.get('preferredLanguage'));
             createSC.End_User__c = String.Valueof(SCDetailsMap.get('SelectEndUser'));
+            if(SCDetailsMap.containsKey('role')){
+                createSC.Role__c = String.valueOf(SCDetailsMap.get('role'));
+            }
+            
             if (SCDetailsMap.containsKey('existingDriver')) {
                 createSC.Is_Existing_Driver__c = Boolean.Valueof(SCDetailsMap.get('existingDriver')); 
             } else {

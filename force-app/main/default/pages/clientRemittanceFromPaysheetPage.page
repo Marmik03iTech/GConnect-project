@@ -8,7 +8,6 @@
             <apex:column value="{!trans.Main_Contractor__c}"/>
             <apex:column value="{!trans.Depot_Code__c}"/>
             <apex:column value="{!trans.Time_Period__c}"/>
-            <apex:column value="{!trans.Net_Remittance_Amount__c}"/>
     	</apex:pageBlockTable>
         <br/><br/>
         <div align="center">

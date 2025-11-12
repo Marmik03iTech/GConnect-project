@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Invoice Currency --></label>
+    <name>aedCn7__Invoice_Currency__c</name>
+    <relationshipLabel><!-- Pay Sheets --></relationshipLabel>
+</CustomFieldTranslation>

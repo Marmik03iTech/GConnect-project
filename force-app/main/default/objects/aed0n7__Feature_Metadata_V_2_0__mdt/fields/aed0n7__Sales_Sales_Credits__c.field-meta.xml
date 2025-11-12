@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Sales_Credits__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Sales-Sales Credits</label>
     <type>Checkbox</type>

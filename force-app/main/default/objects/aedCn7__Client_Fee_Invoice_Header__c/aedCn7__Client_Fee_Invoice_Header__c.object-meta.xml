@@ -164,13 +164,13 @@
     <pluralLabel>Client Fee Invoices</pluralLabel>
     <searchLayouts>
         <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
-        <excludedStandardButtons>Import</excludedStandardButtons>
         <excludedStandardButtons>MassChangeOwner</excludedStandardButtons>
         <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <excludedStandardButtons>MassAssignRecordLabel</excludedStandardButtons>
         <listViewButtons>aedCn7__Bulk_Post</listViewButtons>
         <listViewButtons>aedCn7__Bulk_Pay</listViewButtons>
         <listViewButtons>aedCn7__Unpost_FI</listViewButtons>
+        <listViewButtons>Delete</listViewButtons>
     </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>

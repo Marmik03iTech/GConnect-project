@@ -88,6 +88,36 @@
                 <identifier>RecordPhoneField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.UTR_Registration_Status__c</fieldItem>
+                <identifier>RecordUTR_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HMRC_Comment_UTR__c</fieldItem>
+                <identifier>RecordHMRC_Comment_UTR__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.VAT_Registration_Status__c</fieldItem>
+                <identifier>RecordVAT_Registration_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-96d746c0-5221-4508-a0d6-1367f89ec27e</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,5 +1,12 @@
-import { LightningElement, track, wire, api } from 'lwc';
-import { CurrentPageReference } from 'lightning/navigation';
+import {
+    LightningElement,
+    track,
+    wire,
+    api
+} from 'lwc';
+import {
+    CurrentPageReference
+} from 'lightning/navigation';
 import verifyAccount from '@salesforce/apex/ConnectAppController.verifyAccount';
 import getSubContractorDetails from '@salesforce/apex/ConnectAppController.getSubContractorDetails';
 import prefferLanguage from '@salesforce/apex/ConnectAppController.prefferLanguage';
@@ -7,29 +14,32 @@ import nationality from '@salesforce/apex/ConnectAppController.nationality';
 import updateDetails from '@salesforce/apex/ConnectAppController.updateDetails';
 import fetchAddress from '@salesforce/apex/AddressAPIController.fetchAddress';
 import fetchFullAddress from '@salesforce/apex/AddressAPIController.fetchFullAddress';
-import 	CongratulationsImage from '@salesforce/resourceUrl/CongratulationsImage';
-import 	existingDriverCongratulationImage from '@salesforce/resourceUrl/existingDriverCongratulation';
-import 	powerByLogo from '@salesforce/resourceUrl/powerByLogo';
-import { loadScript,loadStyle  } from 'lightning/platformResourceLoader';
+import CongratulationsImage from '@salesforce/resourceUrl/CongratulationsImage';
+import existingDriverCongratulationImage from '@salesforce/resourceUrl/existingDriverCongratulation';
+// import powerByLogo from '@salesforce/resourceUrl/powerByLogo';
+import PoweredByLogo from '@salesforce/resourceUrl/PoweredByLogo';
 
 import getMultiplePicklistValues from '@salesforce/apex/ConnectAppController.getMultiplePicklistValues';
-import uploadImages from '@salesforce/apex/ImageUploaderController.saveCapturedImages';
 import uploadFile from '@salesforce/apex/ImageUploaderController.saveUplodededFiles';
 import saveProfilePhoto from '@salesforce/apex/ImageUploaderController.saveProfilePhoto';
-import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import searchExistingAccounts from '@salesforce/apex/AccountDuplicateChecker.searchExistingAccounts';
+import inserAccount from '@salesforce/apex/ScFlowFinishProcess.createAccount';
+import updateAssociation from '@salesforce/apex/ScFlowFinishProcess.updateAssociation';
+import GConnectLogo from '@salesforce/resourceUrl/GconnectLogo';
 
-// import datajs from '@salesforce/resourceUrl/data8js';
-import TCpdf from '@salesforce/resourceUrl/TCpdf';
-// import vimeo from '@salesforce/resourceUrl/vimeo';
+import {
+    ShowToastEvent
+} from 'lightning/platformShowToastEvent';
+
 export default class ConnectDetails extends LightningElement {
 
-    powerByLogo = powerByLogo;
+    powerByLogo = `${PoweredByLogo}/Powered_by_Main_Colour.png`;
     buttonBackGroundColor = '#1A98D5';
     buttonFontColor = '#000000';
     primaryColor = 'black';
     secondaryColor = 'blue';
-    MAX_FILE_SIZE = 2048000; // 2 MB //5242880; // 5 MB in bytes
-
+    MAX_FILE_SIZE = 5242880; // 5 MB in bytes //2048000; // 2 MB //
+    connectLogo = `${GConnectLogo}/Connect-Wordmark-Whiteout.png`;
     spinner = false;
     errorMessage;
     editMode = true;
@@ -50,8 +60,14 @@ export default class ConnectDetails extends LightningElement {
     confirmForm64Page = false;
     confirmDrivingLicensePage = false;
     congratulationsPage = false;
+    confirmRTWUploadPage = false;
+    confirmDLUploadPage = false;
+    confirmNationalInsurancePageconfirmNationalInsurancePage = false;
 
-    isButtonDisabled = false;
+
+    isButtonDisabled = true;
+
+    @track applyLicenseNumberValidation = true;
 
     isUTREntryDisabled = true;
     isVATEntryDisabled = true;
@@ -67,7 +83,10 @@ export default class ConnectDetails extends LightningElement {
     isRTWDoc = false;
     citizenshipIsEEU = false;
     showRTWExpiryDate = false;
-    
+    disabledTermBtn = false;
+
+    @track showDrivingValidationMessage; // for Displaying the Validation related error message || 09-09-2025
+    @track showDrivingValidation = false; // For check the Validation Error message is available or not || 09-09-2025
 
 
     @track encryptedKey;
@@ -77,8 +96,8 @@ export default class ConnectDetails extends LightningElement {
     firstName;
     lastName;
     email;
-    phone = '+44';
-    preferredLanguage = 'English'; 
+    phone;
+    preferredLanguage = 'English';
 
     previosAddressVisible = true;
     addressLine1;
@@ -97,7 +116,22 @@ export default class ConnectDetails extends LightningElement {
     nationality;
     EmergencyContactName;
     EmergencyContactRelation;
-    EmergencyContactNumber = '+44';
+    EmergencyContactNumber;
+
+    typeOfLicense;
+    licenseNumber;
+    pointOfLicense;
+    licenseExpiryDate;
+
+    biometricEvidence;
+    accessCode;
+    expiryDate;
+    dateOfEntry;
+    settledStatus;
+    rtwDoc;
+    citi_Immi_status;
+
+
 
     uniqueTaxRefNumber = 'No';
     URTNumberEntry;
@@ -111,9 +145,10 @@ export default class ConnectDetails extends LightningElement {
     bankAccountName;
     bankAccountNo;
     sortCode;
+    bankWithName;
 
     videoSrc;
-   @track videoId;
+    @track videoId;
 
     @track existingSCDetails = [];
     @track productList = [];
@@ -131,7 +166,7 @@ export default class ConnectDetails extends LightningElement {
     @track collectLicenseDetails = {};
     @track collectBankDetails = {};
 
-    
+
 
     @track activeTab = 'tab-default-1';
     @track tab1Selected = true;
@@ -145,6 +180,7 @@ export default class ConnectDetails extends LightningElement {
     @track showVideo = false;
 
     @track maxDate;
+    // @track maxDateofBirth;
     @track CongratulationsImage;
     @track existingDriverCongratulationImage;
     @track accountId;
@@ -156,10 +192,10 @@ export default class ConnectDetails extends LightningElement {
     @track endUser;
     @track selectedDepot;
 
-    @track currentAddressOptions  = [];
+    @track currentAddressOptions = [];
     showCurrentAddress = false;
     selectedCurrentAddress = '';
-    @track previousAddressOptions  = [];
+    @track previousAddressOptions = [];
     showPreviousAddress = false;
     selectedPreviousAddress = '';
 
@@ -178,7 +214,7 @@ export default class ConnectDetails extends LightningElement {
 
     @track frontDocFiles = [];
     @track backDocFiles = [];
-    @api fileModuleError='';
+    @api fileModuleError = '';
     @api isFileModuleError = false;
 
     @track recordId;
@@ -199,157 +235,180 @@ export default class ConnectDetails extends LightningElement {
 
     @track uploadType = 'None'
 
+    @track profileFileUploded = false;
+    @track rtwFilesUploded = false;
+    @track licenseFilesUploded = false;
+
+    @track currentNINumber;
+    @track currentLicenceNumber;
+    @track currentLicenceType; // New Variable for getting the type || 09-09-25
+    @track associationId;
+
+    @track isApplicationDuplicate = 'NA';
+    @track showProductScreen = true;
+    @track existingAccounts;
+
     updateErrorMessage = '';
     isError = false;
 
+    @track showFrontBackRadioBtn;
+    @track documentUploadType;
+    @track frontDLFiles = [];
+    @track backDLFiles = [];
+    @track RTWFiles = [];
+
+    @track isProfilePicError = false;
+    @track isDlDocError = false;
+    @track isRtwDocError = false;
+    @track showWelcomeScreen1 = false;
+    @track showWelcomeScreen2 = false;
+
+    @track GDPRStatementError = false;
+    @track showCortexNumber = false;
+
     get questions() {
-        return [
-            { label: "Yes", value: "Yes" },
-            { label: "No", value: "No" },
-            { label: "Yes but I will provide it later", value: "Yes but I will provide it later" }
+        return [{
+                label: "Yes",
+                value: "Yes"
+            },
+            {
+                label: "No",
+                value: "No"
+            },
+            {
+                label: "Yes but I will provide it later",
+                value: "Yes but I will provide it later"
+            }
         ];
     }
 
     get fileUploadType() {
-        return [
-            { label: "--None--", value: 'None' },
-            { label: "Upload File", value: "Upload File" },
-            { label: "Capture Image", value: "Capture Image" }
+        return [{
+                label: "--None--",
+                value: 'None'
+            },
+            {
+                label: "Upload File",
+                value: "Upload File"
+            },
+            {
+                label: "Capture Image",
+                value: "Capture Image"
+            }
             //{ label: "Upload Profile", value: "Upload Profile" }
         ];
     }
 
     get fileUploadTypeDL() {
-        return [
-            { label: "--None--", value: 'None' },
-            { label: "Upload File", value: "Upload File" },
-            { label: "Capture Image", value: "Capture Image" }
+        return [{
+                label: "--None--",
+                value: 'None'
+            },
+            {
+                label: "Upload File",
+                value: "Upload File"
+            },
+            {
+                label: "Capture Image",
+                value: "Capture Image"
+            }
         ];
     }
 
     @track allowedRTWOptions = {
-        'British passport/UK National': [   {"label": "British passport","value": "British passport"},
-                                            {"label": "British Birth or Adoption Certificate","value": "British Birth or Adoption Certificate"},
-                                            {"label": "Naturalisation","value": "Naturalisation"}
-                            ],
-        'Rest Of The World': [  
-                                { "label": "Work Visa", "value": "Work Visa"},
-                                { "label": "Work Permit","value": "Work Permit"},
-                                { "label": "Other","value": "Other"}
-                            ],
+        'British passport/UK National': [{
+                "label": "British passport",
+                "value": "British passport"
+            },
+            {
+                "label": "British Birth or Adoption Certificate",
+                "value": "British Birth or Adoption Certificate"
+            },
+            {
+                "label": "Naturalisation",
+                "value": "Naturalisation"
+            }
+        ],
+        'Rest Of The World': [{
+                "label": "Work Visa",
+                "value": "Work Visa"
+            },
+            {
+                "label": "Work Permit",
+                "value": "Work Permit"
+            },
+            {
+                "label": "Other",
+                "value": "Other"
+            }
+        ],
     };
 
-    /*get optionBioEvi() {
-        return [
-            { label: "Yes", value: "Yes" },
-            { label: "No", value: "No" }
-        ];
-    }*/
 
-
-
-
-
-
-    handleTabClick1(event) {
-        const selectedTabId = event.target.id.split('__item')[0];
-        
-        this.tabs = this.productList.map(tab => {
-            if (tab.tabId.split('__item')[0] === selectedTabId) {
-                 //console.log('tab.tabId',tab.tabId);
-                 //console.log('selectedTabId',selectedTabId);
-                tab.isSelected = true;
-                tab.tabClass = 'slds-tabs_default__item slds-is-active';
-                tab.contentClass = 'slds-tabs_default__content slds-show';
-            } else {
-                 //console.log('tab.tabId else',tab.tabId);
-                 //console.log('selectedTabId else',selectedTabId);
-                tab.isSelected = false;
-                tab.tabClass = 'slds-tabs_default__item';
-                tab.contentClass = 'slds-tabs_default__content slds-hide';
-            }
-            return tab;
-        });
-
-        this.tabs = this.vatRegisteredProducts.map(tab => {
-            if (tab.tabId.split('__item')[0] === selectedTabId) {
-                 //console.log('tab.tabId',tab.tabId);
-                 //console.log('selectedTabId',selectedTabId);
-                tab.isSelected = true;
-                tab.tabClass = 'slds-tabs_default__item slds-is-active';
-                tab.contentClass = 'slds-tabs_default__content slds-show';
-            } else {
-                 //console.log('tab.tabId else',tab.tabId);
-                 //console.log('selectedTabId else',selectedTabId);
-                tab.isSelected = false;
-                tab.tabClass = 'slds-tabs_default__item';
-                tab.contentClass = 'slds-tabs_default__content slds-hide';
-            }
-            return tab;
-        });
-    }
-
-    callConfirmServicePlan(event) {
-        const selectedPlan = event.target.dataset.id;
-        // Add your logic for confirming service plan
-    }
-
-
-    opelGDPRModal(){
-        this.opelGDPRModalSection = true;
-    }
-    closeGDPRModal(){
-        this.opelGDPRModalSection = false;
-    }
 
 
     // For Getting the PickList Values from the Account object for listed fields 
-        @wire(getMultiplePicklistValues, { objectName: 'Account', fieldNames: ['Biometric_Evidence__c', 'Right_to_work_document__c', 'Settled_Status__c', 'Citizenship_Immigration_status__c', 'Type_of_licence__c', 'Additional_licence_categories__c'] })
-        wiredPicklistOptions({error, data}){
-            if(data){
-                 //console.log('Error in getting Picklist Values:', data);
-                if(data.Citizenship_Immigration_status__c){
-                    this.cIStatus_option = data.Citizenship_Immigration_status__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                if(data.Settled_Status__c){
-                    this.settledStatus_option = data.Settled_Status__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                if(data.Right_to_work_document__c){
-                    this.rtw_option = data.Right_to_work_document__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                if(data.Biometric_Evidence__c){
-                    this.bioEvi_option = data.Biometric_Evidence__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                if(data.Type_of_licence__c){
-                    this.licenseTypes_option = data.Type_of_licence__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                if(data.Additional_licence_categories__c){
-                    this.licenseCategory_option = data.Additional_licence_categories__c.map(value => {
-                        return { label: value, value: value };
-                    });
-                }
-                 //console.log('this.rtw_option:-->>>', this.rtw_option);
-                 //console.log('this.cIStatus_option:-->>>', this.cIStatus_option);
-            }else if (error) {
-                console.error('Error in getting Picklist Values:', error);
+    @wire(getMultiplePicklistValues, {
+        objectName: 'Account',
+        fieldNames: ['Biometric_Evidence__c', 'Right_to_work_document__c', 'Settled_Status__c', 'Citizenship_Immigration_status__c', 'Type_of_licence__c', 'Additional_licence_categories__c']
+    })
+    wiredPicklistOptions({
+        error,
+        data
+    }) {
+        if (data) {
+            if (data.Citizenship_Immigration_status__c) {
+                this.cIStatus_option = data.Citizenship_Immigration_status__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
             }
+            if (data.Settled_Status__c) {
+                this.settledStatus_option = data.Settled_Status__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
+            }
+            if (data.Right_to_work_document__c) {
+                this.rtw_option = data.Right_to_work_document__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
+            }
+            if (data.Biometric_Evidence__c) {
+                this.bioEvi_option = data.Biometric_Evidence__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
+            }
+            if (data.Type_of_licence__c) {
+                this.licenseTypes_option = data.Type_of_licence__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
+            }
+            if (data.Additional_licence_categories__c) {
+                this.licenseCategory_option = data.Additional_licence_categories__c.map(value => {
+                    return {
+                        label: value,
+                        value: value
+                    };
+                });
+            }
+        } else if (error) {
+            console.error('Error in getting Picklist Values:', error);
         }
-
-
-
-
-
-
+    }
 
     @wire(CurrentPageReference)
     getStateParameters(currentPageReference) {
@@ -359,89 +418,51 @@ export default class ConnectDetails extends LightningElement {
         }
     }
 
-    handleTabClick(event) {
-        const tabId = event.target.id.split('__item')[0];
-        this.activeTab = tabId;
-        this.updateTabSelection(tabId);
-    }
+    connectedCallback() {
 
-    updateTabSelection(tabId) {
-         //console.log('tabId',tabId);
-        if (tabId ===  'tab-default-1') {
-            this.tab1Selected = true;
-            this.tab1Class = 'slds-is-active';
-            this.tab2Class = '';
-            this.tab3Class = '';
-            this.tab2Selected = false;
-            this.tab3Selected = false;
-        }
-        else if(tabId === 'tab-default-2'){
-            this.tab1Class = '';
-            this.tab2Class = 'slds-is-active';
-            this.tab3Class = '';
-            this.tab1Selected = false;
-            this.tab2Selected = true;
-            this.tab3Selected = false;
-        }
-        else if(tabId === 'tab-default-3'){
-            this.tab1Class = '';
-            this.tab2Class = '';
-            this.tab3Class = 'slds-is-active';
-            this.tab1Selected = false;
-            this.tab2Selected = false;
-            this.tab3Selected = true;
-        }        
-       
-    }
-
-    handleVideoEnd() {
-        this.isButtonDisabled = false;
-    }
-  
-
-    connectedCallback(){
-       
         this.CongratulationsImage = CongratulationsImage;
         this.existingDriverCongratulationImage = existingDriverCongratulationImage;
 
-    
+        //    const today = new Date();
+        //    const seventeenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        //    this.maxDateofBirth = seventeenYearsAgo.toISOString().split('T')[0];
 
-                this.updateTabSelection(this.activeTab);
-                this.spinner = true;
-                verifyAccount({encryptedKey:this.encryptedKey})
-                .then((response) => {    
-                    
-                    const parsedResponse = JSON.parse(response);
-                     //console.log('response:--',parsedResponse);   
-                    if(parsedResponse.scAccount.length !== 0)
-                    {
-                        let row = parsedResponse.scAccount[0];
-                        this.GDPRStatement = row.GDPR_Statement__c;
-                        this.signOffersNews = row.Sign_Offers_News__c;
-                        this.DSPName = row.Main_Contractor__r.Name;
-                        this.recordId = row.Id;
-                        
-                        if(parsedResponse.companyInformation.length !== 0){
-                            let row = parsedResponse.companyInformation[0];         
-                            this.buttonBackGroundColor = row.Button_Background_Color__c;
-                            this.buttonFontColor = row.Button_Font_Color__c;
-                            this.primaryColor = row.Primary_Color__c;
-                            this.secondaryColor = row.Secondary_Color__c;
-                            
-                            
-                            
-                        }
-                        
+        this.updateTabSelection(this.activeTab);
+        this.spinner = true;
+        verifyAccount({
+                encryptedKey: this.encryptedKey
+            })
+            .then((response) => {
+
+                const parsedResponse = JSON.parse(response);
+                if (parsedResponse.scAccount.length !== 0) {
+                    let row = parsedResponse.scAccount[0];
+                    this.GDPRStatement = row.GDPR_Statement__c;
+                    this.signOffersNews = row.Sign_Offers_News__c;
+                    this.DSPName = row.Main_Contractor__r.Name;
+                    this.recordId = row.Id;
+
+                    if (parsedResponse.companyInformation.length !== 0) {
+                        let row = parsedResponse.companyInformation[0];
+                        this.buttonBackGroundColor = row.Button_Background_Color__c;
+                        this.buttonFontColor = row.Button_Font_Color__c;
+                        this.primaryColor = row.Primary_Color__c;
+                        this.secondaryColor = row.Secondary_Color__c;
+
+
+
                     }
-                    this.spinner = false;
-                    this.collectDetails['GDPRStatement'] = this.GDPRStatement;
-                        this.collectDetails['signOffersNews'] = this.signOffersNews;
-                    const style = document.createElement('style');
-                    style.innerText = `
+
+                }
+                this.spinner = false;
+                this.collectDetails['GDPRStatement'] = this.GDPRStatement;
+                this.collectDetails['signOffersNews'] = this.signOffersNews;
+                const style = document.createElement('style');
+                style.innerText = `
                     
                     .slds-input:active, .slds-input:focus {
                         box-shadow: none;
-                        border-color: red !important;
+                        border-color: #1DC079 !important;
                         background-color: #FFFFFF;
                     }
                     input.slds-input {
@@ -459,7 +480,13 @@ export default class ConnectDetails extends LightningElement {
                         background-color: unset !important;
                       }
 
-                      .confirmButton{ 
+					   .btncolor {
+ 							background-color: ${this.buttonBackGroundColor} !important;
+							border-color: ${this.buttonBackGroundColor} !important;
+                            color: ${this.buttonFontColor} !important;
+					   }
+
+                    .confirmButton{ 
                         background-color: ${this.buttonBackGroundColor} !important;
                         color: ${this.buttonFontColor} !important;
                     }
@@ -485,7 +512,7 @@ export default class ConnectDetails extends LightningElement {
                     } 
 
                     .fileBtn button{
-                        background-color: #DB4237; 
+                        background-color: #1DC079; 
                         color: #ffffff; 
                         border: none;
                         border-radius: 4px;
@@ -493,7 +520,7 @@ export default class ConnectDetails extends LightningElement {
                     }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
                     .fileBtn button:hover{
-                        background-color: #DB4237 !important; 
+                        background-color: #1DC079 !important; 
                         transform:unset !important;
                     }
 
@@ -523,7 +550,7 @@ export default class ConnectDetails extends LightningElement {
                     } 
 
                     .gdpr_modal svg path {
-                        fill: white;                    
+                        fill: black;                    
                     }
 
                     .slds-checkbox_toggle .slds-checkbox_faux_container .slds-checkbox_faux{
@@ -544,6 +571,14 @@ export default class ConnectDetails extends LightningElement {
                         min-width: 50rem !important;
                     }
 
+                    .EmergencyContactNumber input{
+                        padding-left: 35px;
+                    }
+
+                    .confirmPhone input{
+                        padding-left: 35px;
+                    }
+
                     @media (max-width: 991.98px){ 
                         .fileUploadModal  .slds-modal__container {
                             min-width: 35rem !important;
@@ -557,821 +592,687 @@ export default class ConnectDetails extends LightningElement {
                     }
 
                 `;
-                    setTimeout(() => {
+                setTimeout(() => {
                     this.template.querySelector('.overrideStyle').appendChild(style);
 
                     // -------------------------------------- Meta Tag Start-------------------------------
 
-                        const metaTag = document.createElement('meta');
-                        // Set attributes for viewport meta tag
-                            metaTag.setAttribute('name', 'viewport');
-                            metaTag.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
-                            // Append meta tag to document head
-                            document.head.appendChild(metaTag);
-                    
-                    
+                    const metaTag = document.createElement('meta');
+                    // Set attributes for viewport meta tag
+                    metaTag.setAttribute('name', 'viewport');
+                    metaTag.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
+                    // Append meta tag to document head
+                    document.head.appendChild(metaTag);
+
+
 
                     // -------------------------------------- Meta Tag End -------------------------------
 
-                    }, 100);
+                }, 100);
 
-                    const numLiElements = document.querySelectorAll('.slds-tabs_default__nav li').length;
-                    const liWidth = `${100 / numLiElements}%`;
+                const numLiElements = document.querySelectorAll('.slds-tabs_default__nav li').length;
+                const liWidth = `${100 / numLiElements}%`;
 
-                    // Apply the calculated width to each li element
-                    document.querySelectorAll('.slds-tabs_default__nav li').forEach(li => {
-                        li.style.width = liWidth;
-                    });
-
-
-                })
-                .catch((error) => {
-                     //console.log('Error:', error);
-                    this.spinner = false;
+                // Apply the calculated width to each li element
+                document.querySelectorAll('.slds-tabs_default__nav li').forEach(li => {
+                    li.style.width = liWidth;
                 });
 
-            prefferLanguage()
-                .then((response) => {               
-                     //console.log('response is-- ',response);
-                    var prefferLanguageResult = JSON.parse(response);
-                    for(var i=0;i<prefferLanguageResult.length;i++){
-                        this.collectprefferLanguage = {
+
+            })
+            .catch((error) => {
+                console.log('Error:', error);
+                this.spinner = false;
+            });
+
+        prefferLanguage()
+            .then((response) => {
+
+                var prefferLanguageResult = JSON.parse(response);
+                for (var i = 0; i < prefferLanguageResult.length; i++) {
+                    this.collectprefferLanguage = {
                         'label': prefferLanguageResult[i],
                         'value': prefferLanguageResult[i]
                     };
                     this.prefferLanguageList = [...this.prefferLanguageList, this.collectprefferLanguage];
-                    }
-                })
-                .catch((error) => {
-                     //console.log('Error:', error);
-                    this.spinner = false;
-                });
+                }
+            })
+            .catch((error) => {
+                console.log('Error:', error);
+                this.spinner = false;
+            });
 
-            nationality()
-                .then((response) => {               
-                    var nationalityResult = JSON.parse(response);
-                    for(var i=0;i<nationalityResult.length;i++){
-                        this.collectnationality = {
+        nationality()
+            .then((response) => {
+                var nationalityResult = JSON.parse(response);
+                for (var i = 0; i < nationalityResult.length; i++) {
+                    this.collectnationality = {
                         'label': nationalityResult[i],
                         'value': nationalityResult[i]
                     };
                     this.nationalityList = [...this.nationalityList, this.collectnationality];
-                    }
-                })
-                .catch((error) => {
-                     //console.log('Error:', error);
-                    this.spinner = false;
-                });   
+                }
+            })
+            .catch((error) => {
+                console.log('Error:', error);
+                this.spinner = false;
+            });
 
-                
+
     }
 
-    enableEditMode(){
-        this.editMode = false;
-    }
 
-    callSignUp(){ 
-         console.log('HERE HERE 1');
+    // ----------------------------- CONFIRM BUTTON METHODs ---------------------------------------//
+
+    //<!-- 1. Login Screen -->
+    callSignUp() {
+
         this.spinner = true;
         this.collectDetails['lastConfirmStage'] = 'Sign Up';
         this.collectDetails['encryptedKey'] = this.encryptedKey;
-        
-        getSubContractorDetails({email:this.collectDetails['signUpEmail'],encryptedKey:this.encryptedKey})
-            .then((response) => {
-                let ConnectVideo;
 
-                const parsedResponse = JSON.parse(response);
-                    if(parsedResponse.scAccount.length !== 0)
-                    {
-                    this.spinner = false;
-                    this.signUpPage = false;
-                    let row = parsedResponse.scAccount[0];
-                    this.accountId = row.Id;
-                    this.accountName = row.Name;
-                     //console.log('this.accountName==> ', this.accountName);
-                    ConnectVideo = parsedResponse.connectVideo[0];  
-                     //console.log('parsedResponse.Email__c',row.Email__c);
-                    this.productList = parsedResponse.products;
-                    this.productDefaultList = parsedResponse.productsDefault;
-                     //console.log('All Product',this.productList);
-                    // if (parsedResponse.products) {
-                    //     // let isFirstMostPopularSelected = false; 
-                    //     this.productList = parsedResponse.products.map((product, index) => {
-                    //         // const isSelected = product.VAT_Registration_Product__c && !isFirstMostPopularSelected; 
-                    //         // if (isSelected) {
-                    //         //     isFirstMostPopularSelected = true; // Set the flag to true after the first most popular product is selected
-                    //         // }
-                    //         return {
-                    //             ...product,
-                    //             className: `tab${index + 1}Class`, 
-                    //             contentId: `tab-default-${index + 1}`,
-                    //             tabId: `tab-default-${index + 1}__item`,
-                    //             tabClass: index == 0 ? 'slds-tabs_default__item slds-is-active' : 'slds-tabs_default__item',
-                    //             contentClass: index == 0 ? 'slds-tabs_default__content slds-show' : 'slds-tabs_default__content slds-hide',
-                    //             isSelected: index == 0,
-                    //             priceDataPopular:product.Is_Most_Popular__c ? 'price_data price_data_popular' : 'price_data'
-    
-                    //         };
-                    //     });
-                    //     // if (!isFirstMostPopularSelected && this.productList.length > 0) {
-                    //     //     this.productList[0].isSelected = true;
-                    //     //     this.productList[0].tabClass = 'slds-tabs_default__item slds-is-active';
-                    //     //     this.productList[0].contentClass = 'slds-tabs_default__content slds-show';
-                    //     //     this.productList[0].priceDataPopular = 'price_data price_data_popular';
-                    //     // }
-                    // }
+        if (this.collectDetails['GDPRStatement'] == false) {
+            this.GDPRStatementError = true;
+            this.spinner = false;
+            return;
+        } else {
+            this.GDPRStatementError = false;
+            getSubContractorDetails({
+                    email: this.collectDetails['signUpEmail'],
+                    encryptedKey: this.encryptedKey
+                })
+                .then((response) => {
+                    let ConnectVideo;
 
-                    if (parsedResponse.products) {
-                        let vatIndex = 0;
-                        this.productList = parsedResponse.products.map((product, index) => {
-                            if (product.VAT_Registration_Product__c) {
-                                 //console.log('index',index);
-                                this.vatRegisteredProducts.push({
-                                    ...product,
-                                     Amount__c: product.Amount__c !== undefined ? product.Amount__c.toFixed(2) : undefined,
-                                    className: `tab${vatIndex + 1}Class`, 
-                                    contentId: `tab-default-${vatIndex + 1}`,
-                                    tabId: `tab-default-${vatIndex + 1}__item`,
-                                    tabClass: vatIndex == 0 ? 'slds-tabs_default__item slds-is-active' : 'slds-tabs_default__item',
-                                    contentClass: vatIndex == 0 ? 'slds-tabs_default__content slds-show' : 'slds-tabs_default__content slds-hide',
-                                    isSelected: vatIndex == 0,
-                                    priceDataPopular: product.Is_Most_Popular__c ? 'price_data price_data_popular' : 'price_data'
-                                });
-                                vatIndex++;
-                                return null; // Exclude this product from productList
-                            } else {
-                                const newIndex = index - this.vatRegisteredProducts.length;
-                                return {
-                                    ...product,
-                                     Amount__c: product.Amount__c !== undefined ? product.Amount__c.toFixed(2) : undefined,
-                                    className: `tab${newIndex + 1}Class`, 
-                                    contentId: `tab-default-${newIndex + 1}`,
-                                    tabId: `tab-default-${newIndex + 1}__item`,
-                                    tabClass: newIndex == 0 ? 'slds-tabs_default__item slds-is-active' : 'slds-tabs_default__item',
-                                    contentClass: newIndex == 0 ? 'slds-tabs_default__content slds-show' : 'slds-tabs_default__content slds-hide',
-                                    isSelected: newIndex == 0,
-                                    priceDataPopular: product.Is_Most_Popular__c ? 'price_data price_data_popular' : 'price_data'
-                                };
-                            }
-                        }).filter(product => product !== null); // Filter out null values
-                        
-                        // Filter out VAT registered products and remove them from productList
-                        this.vatRegisteredProducts.forEach(vatProduct => {
-                            const index = this.productList.findIndex(product => product.Id === vatProduct.Id);
-                            if (index !== -1) {
-                                this.productList.splice(index, 1);
-                            }
-                        });
-                        if (this.vatRegisteredProducts.length > 0) {
-                            this.vatRegisteredProducts[0].isSelected = true;
+                    const parsedResponse = JSON.parse(response);
+                    if (parsedResponse.scAccount.length !== 0) {
+                        this.spinner = false;
+                        this.signUpPage = false;
+                        let row = parsedResponse.scAccount[0];
+                        this.accountId = row.Id;
+                        this.accountName = row.Name;
+
+
+                        ConnectVideo = parsedResponse.connectVideo[0];
+                        this.firstName = row.First_Name__c;
+                        this.lastName = row.Last_Name__c;
+                        this.email = row.Email__c;
+                        this.phone = row.Phone__c != null ? row.Phone__c.replace('+44', '') : '';
+                        this.preferredLanguage = row.Preffered_Language__c;
+                        this.endUser = parsedResponse.endUserName;
+                        this.selectedDepot = parsedResponse.depotName;
+                        this.associationId = parsedResponse.associationId;
+                        if (this.endUser == 'Amazon') {
+                            this.showCortexNumber = true;
+                        } else {
+                            this.showCortexNumber = false;
                         }
-                    }
-                    
-                    
-                    
 
-                     //console.log('product list ',this.productList);
-                     //console.log('this.vatRegisteredProducts list ',this.vatRegisteredProducts);
 
-                    //this.existingSCDetails = JSON.parse(response);
-                    //let row = this.existingSCDetails[0];
-                    this.firstName = row.First_Name__c;
-                    this.lastName = row.Last_Name__c;
-                    this.email = row.Email__c;
-                    this.phone = row.Phone != null ? row.Phone : '+44';
-                    this.preferredLanguage = row.Preffered_Language__c;
 
-                    if (row.End_User__c) {
-                        this.endUser = row.End_User__r.Name;
-                    }
-                    if (row.SC_Depot__c) {
-                        this.selectedDepot = row.SC_Depot__r.Name;
-                    }
+                        if (row.Is_Existing_Driver__c) {
+                            this.exisingDriverContent = true;
+                        } else {
+                            this.exisingDriverContent = false;
+                        }
 
-                    if (row.Is_Existing_Driver__c) {
-                        this.exisingDriverContent = true;
-                    } else {
-                        this.exisingDriverContent = false;
-                    }
 
-                   
-                    this.lastConfirmStage = row.Last_Confirmed_Stage__c;
-                     //console.log('row.Last_Confirmed_Stage__c--> ', row.Last_Confirmed_Stage__c);
-                     //console.log('this.lastConfirmStage--> ', this.lastConfirmStage);
-                    this.collectGovtGatewayDetails['uniqueTaxRefNumber'] = row.Do_You_Have_Unique_Tax_Reference_Number__c;
-                    this.errorMessage = '';
+                        if (row.Biometric_Evidence__c == 'Yes' || row.Right_to_work_document__c != null) {
+                            this.showFileUploadCombo = true;
+                            if (this.selectedRTWOption == 'British passport') {
+                                this.selectedRTWOption = 'Passport';
+                            } else if (this.selectedRTWOption == 'British Birth or Adoption Certificate') {
+                                this.selectedRTWOption = 'Adoption';
+                            } else if (this.selectedRTWOption == 'Naturalisation') {
+                                this.selectedRTWOption = 'Naturalisation';
+                            } else if (this.selectedRTWOption == 'Work Visa') {
+                                this.selectedRTWOption = 'Visa';
+                            } else if (this.selectedRTWOption == 'Work Permit') {
+                                this.selectedRTWOption = 'Permit';
+                            } else if (this.selectedRTWOption == 'Other') {
+                                this.selectedRTWOption = 'Other';
+                            } else {
+                                this.selectedRTWOption = 'RTW';
+                            }
+                            this.showAccessCode = false;
+                            this.selectedRTWOption = 'Biometric';
+                        } else {
+                            this.showFileUploadCombo = false;
+                            this.showAccessCode = true;
+                        }
+                        this.assignUpdatedData(row);
 
-                    if(this.lastConfirmStage == 'Sign Up'){
-                        this.confirmBasicDetailsPage = true;
-                    }
-                    if(this.lastConfirmStage == 'Basic Details'){
-                        this.confirmAddressDetailsPage = true;
-                    }
-                    if(this.lastConfirmStage == 'Address Details'){
-                        this.confirmEmergencyContactpage = true;
-                    }
-                    if(this.lastConfirmStage == 'Emergency Contact'){
-                        this.confirmGovtGatewayDetailspage = true;
-                    }
-                    if(this.lastConfirmStage == 'GovtGateway Details'){
-                        this.confirmVideoDetailsPage = true;
-                    }
-                    if(this.lastConfirmStage == 'Video'){
-                        this.confirmServicePlanDetailsPage = true;
-                    }
-                    if(this.lastConfirmStage == 'Service Plan'){
-                        if (row.Do_You_Have_Unique_Tax_Reference_Number__c == 'Yes') {
-                            this.confirmAddOnServicePlan = true;
-                        }else {
-                            // this.confirmForm64Page = true;
+
+
+                        this.lastConfirmStage = row.Last_Confirmed_Stage__c;
+
+                        this.collectGovtGatewayDetails['uniqueTaxRefNumber'] = row.Do_You_Have_Unique_Tax_Reference_Number__c;
+                        this.errorMessage = '';
+
+                        //============================================================================
+                        if (this.lastConfirmStage == 'Sign Up') {
+                            this.confirmBasicDetailsPage = true;
+                        }
+                        if (this.lastConfirmStage == 'Basic Details') {
+                            this.confirmProfilePicture = true;
+                        }
+                        if (this.lastConfirmStage == 'Profile Picture') {
+                            this.confirmNationalInsurancePage = true //<<--------  NEW VARIABLE
+                        }
+                        if (this.lastConfirmStage == 'National Insurance') { // <=== NEW PICKLIST VALUE 
+                            this.confirmDrivingLicensePage = true;
+                        }
+                        if (this.lastConfirmStage == 'Driving Licence') {
+                            this.confirmDLUploadPage = true; //<<--------  NEW VARIABLE
+                        }
+                        if (this.lastConfirmStage == 'DL Upload') { // <=== NEW PICKLIST VALUE 
+                            this.confirmForm64Page = true;
+                        }
+                        if (this.lastConfirmStage == 'Right To Work') {
+                            this.confirmRTWUploadPage = true; //<<--------  NEW VARIABLE
+                            if (this.showFileUploadCombo) {
+                                this.confirmRTWUploadPage = true;
+                            } else {
+                                this.confirmGovtGatewayDetailspage = true;
+                            }
+                        }
+                        if (this.lastConfirmStage == 'RTW Upload') { // <=== NEW PICKLIST VALUE 
+                            this.confirmGovtGatewayDetailspage = true;
+                        }
+                        if (this.lastConfirmStage == 'GovtGateway Details') {
+                            this.confirmAddressDetailsPage = true;
+                        }
+                        if (this.lastConfirmStage == 'Address Details') {
+                            this.confirmEmergencyContactpage = true;
+                        }
+                        if (this.lastConfirmStage == 'Emergency Contact') {
+                            this.confirmBankDetailsPage = true;
+                        }
+                        if (this.lastConfirmStage == 'Bank Details') {
+                            this.confirmVideoDetailsPage = true;
+                        }
+                        if (this.lastConfirmStage == 'Video') {
+                            this.confirmServicePlanDetailsPage = true;
+                        }
+                        if (this.lastConfirmStage == 'Service Plan') {
+                            if (row.Do_You_Have_Unique_Tax_Reference_Number__c == 'Yes' && this.vatRegisteredProducts.length > 0) {
+                                this.confirmAddOnServicePlan = true;
+                            } else {
+                                if (row.SC_Product__c) {
+                                    this.confirmServiceTermsDetailsPage = true;
+                                } else {
+                                    this.confirmServiceTermsDetailsPage = true;
+                                }
+                            }
+                        }
+                        if (this.lastConfirmStage == 'Service AddOn Plan') {
                             if (row.SC_Product__c) {
                                 this.confirmServiceTermsDetailsPage = true;
-                            }else {
-                                //this.confirmForm64Page = true;
-                                this.confirmProfilePicture = true;
-                                //this.confirmBankDetailsPage = true;
+                            } else {
+                                this.confirmServiceTermsDetailsPage = true;
                             }
                         }
-                        
-                    }
-                    if(this.lastConfirmStage == 'Service AddOn Plan'){
-                        if (row.SC_Product__c) {
-                            this.confirmServiceTermsDetailsPage = true;
-                        }else {
-                            //this.confirmForm64Page = true;
-                            this.confirmProfilePicture = true;
-                            //this.confirmBankDetailsPage = true;
+                        if (this.lastConfirmStage == 'Service Terms') {
+                            this.congratulationsPage = true;
                         }
-                    }
-                    if(this.lastConfirmStage == 'Service Terms'){
-                        //this.confirmForm64Page = true;
-                        this.confirmProfilePicture = true;
-                        //this.confirmBankDetailsPage = true;
+                        //========================================================================
+                        if (row.Driving_Licence_Number__c != null) {
+                            this.currentLicenceNumber = row.Driving_Licence_Number__c;
+                            this.currentLicenceType = row.Type_of_licence__c; // get the LicenceType if available || 09-09-2025
+                        }
+                        if (row.National_Insurance_Number__c != null) {
+                            this.currentNINumber = row.National_Insurance_Number__c;
+                        }
 
-                    }
-                    if(this.lastConfirmStage == 'Profile Picture'){
-                        this.confirmForm64Page = true;
-                    }
-                    if(this.lastConfirmStage == 'Right To Work'){
-                        //this.confirmBankDetailsPage = true;
-                        this.confirmDrivingLicensePage = true;
-                         //console.log('this.confirmDrivingLicensePage->> ', this.confirmDrivingLicensePage);
-                    }
-                    if(this.lastConfirmStage == 'Driving License'){
-                        this.confirmBankDetailsPage = true;
-                        // this.congratulationsPage = true;
-                        // setTimeout(() => {
-                        //     const congratulationImage = this.template.querySelector('.Congratulation_image');
-                        //     if (congratulationImage) {
-                        //         congratulationImage.style.display = 'none';
-                        //     } else {
-                        //         console.error("Element with class 'Congratulation_image' not found.");
-                        //     }
-                        // }, 100);
-                        
-                    }
-                    if(this.lastConfirmStage == 'Bank Details'){
-                        this.congratulationsPage = true;
-                    }
+                        // if(this.email != null && this.currentLicenceNumber != null && this.currentNINumber != null ){
+                        //     console.log('this.showWelcomeScreen2-->',this.showWelcomeScreen2);
+                        //     this.checkDuplicateAccount();
+                        // }
+                        if (this.email != null && this.currentLicenceNumber != null && this.currentNINumber != null) {
+                            if (row.Duplicate_Found__c == true || (row.Match_Account__c != null && row.Match_Account__c != undefined)) {
+                                this.isApplicationDuplicate = 'YES';
+                                this.duplicateAccountId = row.Match_Account__c; //result.matchAccountId;
+                                this.showProductScreen = false;
+                                this.showWelcomeScreen2 = true;
+                                if (this.lastConfirmStage == 'Service Terms') {
+                                    this.congratulationsPage = true;
+                                }
+                            } else if ((row.Duplicate_Found__c == false || row.Duplicate_Found__c == undefined) && (row.Match_Account__c == null || row.Match_Account__c == undefined)) {
+                                this.isApplicationDuplicate = 'NO';
+                                this.showProductScreen = true;
+                                this.showWelcomeScreen1 = true;
+                            }
+                        }
+
 
                         if (ConnectVideo) {
-                             //console.log('ConnectVideo@@@',ConnectVideo);
                             this.videoId = ConnectVideo.Video_Id__c;
                         }
-                     //console.log('this.videoId',this.videoId);
+                        this.productList = parsedResponse.products;
 
-                }else{
+                        if (parsedResponse.products) {
+                            let vatIndex = 0;
+                            this.productList = parsedResponse.products.map((product, index) => {
+                                if (product.VAT_Registration_Product__c) {
+
+                                    this.vatRegisteredProducts.push({
+                                        ...product,
+                                        Amount__c: product.Amount__c !== undefined ? product.Amount__c.toFixed(2) : undefined,
+                                        className: `tab${vatIndex + 1}Class`,
+                                        contentId: `tab-default-${vatIndex + 1}`,
+                                        tabId: `tab-default-${vatIndex + 1}__item`,
+                                        tabClass: vatIndex == 0 ? 'slds-tabs_default__item slds-is-active' : 'slds-tabs_default__item',
+                                        contentClass: vatIndex == 0 ? 'slds-tabs_default__content slds-show' : 'slds-tabs_default__content slds-hide',
+                                        isSelected: vatIndex == 0,
+                                        priceDataPopular: product.Is_Most_Popular__c ? 'price_data price_data_popular' : 'price_data'
+                                    });
+                                    vatIndex++;
+                                    return null; // Exclude this product from productList
+                                } else {
+                                    const newIndex = index - this.vatRegisteredProducts.length;
+                                    return {
+                                        ...product,
+                                        Amount__c: product.Amount__c !== undefined ? product.Amount__c.toFixed(2) : undefined,
+                                        className: `tab${newIndex + 1}Class`,
+                                        contentId: `tab-default-${newIndex + 1}`,
+                                        tabId: `tab-default-${newIndex + 1}__item`,
+                                        tabClass: newIndex == 0 ? 'slds-tabs_default__item slds-is-active' : 'slds-tabs_default__item',
+                                        contentClass: newIndex == 0 ? 'slds-tabs_default__content slds-show' : 'slds-tabs_default__content slds-hide',
+                                        isSelected: newIndex == 0,
+                                        priceDataPopular: product.Is_Most_Popular__c ? 'price_data price_data_popular' : 'price_data'
+                                    };
+                                }
+                            }).filter(product => product !== null); // Filter out null values
+
+                            // Filter out VAT registered products and remove them from productList
+                            this.vatRegisteredProducts.forEach(vatProduct => {
+                                const index = this.productList.findIndex(product => product.Id === vatProduct.Id);
+                                if (index !== -1) {
+                                    this.productList.splice(index, 1);
+                                }
+                            });
+                            if (this.vatRegisteredProducts.length > 0) {
+                                this.vatRegisteredProducts[0].isSelected = true;
+                            }
+                        }
+
+                    } else {
+                        this.spinner = false;
+                        this.errorMessage = 'Opps! Please Enter Valid Email Address...';
+                    }
+
+                })
+                .catch((error) => {
+                    console.log('Error:', error);
                     this.spinner = false;
-                    this.errorMessage = 'Opps! Please Enter Valid Email Address...';
-                }
+                });
+        }
 
-            })
-            .catch((error) => {
-                 //console.log('Error:', error);
-                this.spinner = false;
-            });
+
     }
 
-    renderedCallback() {
-        // Calculate the width for each li element
-        const numLiElements = this.template.querySelectorAll('.slds-tabs_default__nav li').length;
-        const liWidth = `${100 / numLiElements}%`;
-    
-        // Apply the calculated width to each li element
-        this.template.querySelectorAll('.slds-tabs_default__nav li').forEach(li => {
-            li.style.width = liWidth;
-        });
-    }
-
-    onchangeBasicDetails(event){
-        let name = event.target.name;
-        let value = event.target.value.trim();
-
-        if (name == 'email') {
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|co\.uk)$/;
-
-            if (!emailRegex.test(value)) {
-                event.target.setCustomValidity("Email must have @ and .com, .co.uk ");
-            } else {
-                event.target.setCustomValidity("");;
-            }
-        }
-        this.collectBasicDetails[event.target.name] = value;
-    }  
-    
-    onchangeAddressDetails(event){
-        let name = event.target.name;
-        let value = event.target.value.trim();
-        if (name == 'nationalInsNumber') {
-            const pattern = /^[A-Za-z]{2}\d{6}[A-Za-z]{1}$/;
-
-            if (!pattern.test(value)) {
-                event.target.setCustomValidity("National Insurance Number must be in the format: AA123456A");
-            } else {
-                event.target.setCustomValidity(""); // Reset custom validity message
-            }
-             //console.log('value@@',value);
-        }
-        if (name == 'dateOfBirth') {
-            const selectedDate = new Date(event.target.value);
-            const minDate = new Date();
-            minDate.setFullYear(minDate.getFullYear() - 18);
-            if (selectedDate > minDate) {
-                event.target.setCustomValidity("Your age must be at least 18 years ago.");
-            } else {
-                event.target.setCustomValidity("");
-            }
-        }
-        if(name == 'dateSCMoved'){
-            const threeYearsAgo = new Date();
-            threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
-            const selectedDate = new Date(value);
-            if (selectedDate >= threeYearsAgo) {
-                this.previosAddressVisible = false;
-            } else {
-                this.previosAddressVisible = true;
-            }
-        }
-        if (name === 'postCode') {
-            const pattern = /^([A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}|GIR ?0A{2})$/;
-            if (!pattern.test(value)) {
-                event.target.setCustomValidity("Please enter a valid postcode in the format");
-            } else {
-                event.target.setCustomValidity(""); // Reset custom validity message
-            }
-        }
-        if (name === 'previousPostCode') {
-            const pattern = /^([A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}|GIR ?0A{2})$/;
-            if (!pattern.test(value)) {
-                event.target.setCustomValidity("Please enter a valid postcode in the format");
-            } else {
-                event.target.setCustomValidity(""); // Reset custom validity message
-            }
-        }
-        if (name === 'addressLine1') {
-            this.addressLine1 = event.target.value;
-            this.fetchData(name);
-        }
-        if (name === 'previousAddressLine1') {
-            this.previousAddressLine1 = event.target.value;
-            this.fetchData(name);
-        }
-        this.collectAddressDetails[event.target.name] = event.target.value;
-        
-    }
-    fetchData(name) {
-         //console.log('this.addressLine1@@',this.addressLine1);
-        if (name === 'addressLine1') {
-            fetchAddress({ searchAddress: this.addressLine1 })
-            .then(result => {
-                    // Handle the response data
-                     //console.log('Response:', result);
-                    if (result.Results && result.Results.length > 0) {
-                        this.showCurrentAddress = true;
-                        this.currentAddressOptions  = result.Results.map(item => {
-                            return {
-                                    label: item.label,
-                                    value: item.value
-                                };
-                            });
-                    }else {
-                        this.showCurrentAddress = false;
-                        this.currentAddressOptions = [];
-                        this.selectedCurrentAddress = '';  
-                    } 
-            })
-            .catch(error => {
-                console.error('Error fetching address:', error);
-            });
-        }else if (name === 'previousAddressLine1') {
-            fetchAddress({ searchAddress: this.previousAddressLine1 })
-            .then(result => {
-                    // Handle the response data
-                     //console.log('Response:', result);
-                    if (result.Results && result.Results.length > 0) {
-                        this.showPreviousAddress = true;
-                        this.previousAddressOptions  = result.Results.map(item => {
-                            return {
-                                    label: item.label,
-                                    value: item.value
-                                };
-                            });
-                    }else {
-                        this.showPreviousAddress = false;
-                        this.previousAddressOptions = [];
-                        this.selectedPreviousAddress = '';  
-                    } 
-                     //console.log('this.previousAddressOptions',this.previousAddressOptions);
-            })
-            .catch(error => {
-                console.error('Error fetching address:', error);
-            });
-        }
-        
-    } 
-
-    handleCurrentAddressSelection(event) {
-        this.selectedCurrentAddress = event.target.dataset.value;
-        this.showCurrentAddress = false;
-        fetchFullAddress({ selectedAddress: this.selectedCurrentAddress })
-        .then(result => {
-                // Handle the response data
-                // this.addressLine1 = result.Result.RawAddress.ThoroughfareName + ' ' + result.Result.RawAddress.ThoroughfareDesc + ' '  + result.Result.RawAddress.BuildingName + ' ' + result.Result.RawAddress.DependentLocality;
-                this.town = result.Result.RawAddress.Locality;
-                this.postCode = result.Result.RawAddress.Postcode;
-
-                let filteredAddress1 = "";
-                let filteredAddress2 = "";
-
-                for (let i = 0; i < result.Result.Address.Lines.length; i++) {
-                    const line = result.Result.Address.Lines[i];
-                     //console.log('line',line);
-                    const trimmedLine = line.trim(); // Trim leading/trailing spaces
-                     //console.log('trimmedLine',trimmedLine);
-
-                    if (trimmedLine && trimmedLine !== result.Result.RawAddress.Locality && trimmedLine.replace(/\s+/g, "") !== result.Result.RawAddress.Postcode.replace(/\s+/g, "")) {
-                        if (i === 0) {
-                            filteredAddress1 = trimmedLine;
-                        } else {
-                            filteredAddress2 += trimmedLine + ", ";
-                        }
-                    }
-                }
-
-                filteredAddress2 = filteredAddress2.slice(0, -2);
-                this.country = 'United Kingdom';
-
-                this.addressLine1 = filteredAddress1;
-                this.addressLine2 = filteredAddress2;
-                this.collectAddressDetails = {
-                    ...this.collectAddressDetails, // Keep existing properties
-                    addressLine1: this.addressLine1,
-                    addressLine2: this.addressLine2,
-                    town: this.town,
-                    postCode: this.postCode,
-                    country: this.country
-                  };
-                 //console.log('this.addressLine1',this.addressLine1);
-
-                
-                 //console.log('Response Full Address:', result.Result);
-                
-        })
-        .catch(error => {
-            console.error('Error fetching Full address :', error);
-        });
-
-         //console.log('selectedCurrentAddress@@@',this.selectedCurrentAddress);
-      }
-      handlePreviousAddressSelection(event) {
-        this.selectedPreviousAddress = event.target.dataset.value;
-         //console.log('this.selectedPreviousAddress',this.selectedPreviousAddress);
-        this.showPreviousAddress = false;
-        fetchFullAddress({ selectedAddress: this.selectedPreviousAddress })
-        .then(result => {
-             //console.log('result.Result',result.Result);
-                // Handle the response data
-                // this.addressLine1 = result.Result.RawAddress.ThoroughfareName + ' ' + result.Result.RawAddress.ThoroughfareDesc + ' '  + result.Result.RawAddress.BuildingName + ' ' + result.Result.RawAddress.DependentLocality;
-                this.previousTown = result.Result.RawAddress.Locality;
-                this.previousPostCode = result.Result.RawAddress.Postcode;
-
-                let filteredAddress1 = "";
-                let filteredAddress2 = "";
-
-                for (let i = 0; i < result.Result.Address.Lines.length; i++) {
-                    const line = result.Result.Address.Lines[i];
-                     //console.log('line',line);
-                    const trimmedLine = line.trim(); // Trim leading/trailing spaces
-                     //console.log('trimmedLine',trimmedLine);
-
-                    if (trimmedLine && trimmedLine !== result.Result.RawAddress.Locality && trimmedLine.replace(/\s+/g, "") !== result.Result.RawAddress.Postcode.replace(/\s+/g, "")) {
-                        if (i === 0) {
-                            filteredAddress1 = trimmedLine;
-                        } else {
-                            filteredAddress2 += trimmedLine + ", ";
-                        }
-                    }
-                }
-
-                filteredAddress2 = filteredAddress2.slice(0, -2);
-                this.previousCountry = 'United Kingdom';
-
-                this.previousAddressLine1 = filteredAddress1;
-                this.previousAddressLine2 = filteredAddress2;
-                this.collectAddressDetails = {
-                    ...this.collectAddressDetails, // Keep existing properties
-                    previousAddressLine1: this.previousAddressLine1,
-                    previousAddressLine2: this.previousAddressLine2,
-                    previousTown: this.previousTown,
-                    previousPostCode: this.previousPostCode,
-                    previousCountry: this.previousCountry
-                  };
-                 //console.log('this.previousAddressLine1',this.previousAddressLine1);
-
-                
-                 //console.log('Response Full Address:', result.Result);
-                
-        })
-        .catch(error => {
-            console.error('Error fetching Full address :', error);
-        });
-
-      }
-
-      onchangeEmergencyContactDetails(event){
-        let name = event.target.name;
-        let value = event.target.value.trim();
-
-        if (name === 'EmergencyContactNumber') {
-            let phoneNum = event.target.value.trim();
-            // Remove leading '0' from the phone number if it starts with '+44 ' followed by '0'
-            if ( phoneNum.charAt(3) === '0') {
-                phoneNum = '+44' + phoneNum.slice(4).replace(/\s/g, ''); // Remove spaces and '0'
-                 //console.log('OUTPUTphoneNum: ',phoneNum);
-            }
-            this.collectEmergancyContactDetails[name] = phoneNum;
-            
-      
-            
-        } else {
-            this.collectEmergancyContactDetails[name] = value;
-        }
-        
-        
-         //console.log('this.collectEmergancyContactDetails',this.collectEmergancyContactDetails);
-    }
-    onchangeGovtGatewayDetails(event){
-        let name = event.target.name;
-        let value = event.target.value.trim();
-        if(name == 'uniqueTaxRefNumber')
-        {
-            this.isUTREntryDisabled = value == 'Yes' ? false : true;
-        }
-        if(name == 'VATNumber')
-        {
-            this.isVATEntryDisabled = value == 'Yes' ? false : true;
-        }
-        if(name == 'KnowGovtGatewayDetails')
-        {
-            this.isGovDetDisabled = value == 'Yes' ? false : true;
-        }
-        // if (name == 'VATNumberEntry') {
-        //     const pattern = /^[A-Za-z]{2}\d{9}$/;
-
-        //     if (!pattern.test(value)) {
-        //         event.target.setCustomValidity("VAT Number must be in the format: GB999999973");
-        //     } else {
-        //         event.target.setCustomValidity(""); // Reset custom validity message
-        //     }
-        // }
-        this.collectGovtGatewayDetails[event.target.name] = event.target.value;
-         //console.log('this.collectGovtGatewayDetails',this.collectGovtGatewayDetails);
-    }
-    
-    onchangeBankDetails(event){
-        
-        this.collectBankDetails[event.target.name] = event.target.value.trim();
-    }
-
-
-    onChangeForm64Details(event){
-         //console.log('event.target.name-->>', event.target.name);
-         //console.log('event.target.value-->>', event.target.value);
-        if (event.target.name === 'citi_Immi_status'){
-            if(event.target.value == 'EU/EEA/Swiss Citizen'){
-                this.citizenshipIsEEU = true;
-                this.isRTWDoc = false;
-                this.showFileUploadCombo = false;
-                this.showAccessCode = false;
-                this.showRTWExpiryDate = false;
-                
-            }else{
-                this.citizenshipIsEEU = false;
-                this.isRTWDoc = true;
-                this.showFileUploadCombo = false;
-                this.showAccessCode = false;
-                let citiImmiStatus = event.target.value;
-                this.rtw_option =  this.allowedRTWOptions[citiImmiStatus];
-                //this.showRTWExpiryDate = false;
-            }
-            // //console.log('this.rtw_option==> ', this.rtw_option);
-        }
-        if(event.target.name === 'rtwDoc'){
-            if(event.target.value == 'British passport'){
-                this.selectedRTWOption = 'Passport';
-                this.showRTWExpiryDate = true;
-            }else if(event.target.value == 'British Birth or Adoption Certificate'){
-                this.selectedRTWOption = 'Adoption';
-                this.showRTWExpiryDate = false;
-            }else if(event.target.value == 'Naturalisation'){
-                this.selectedRTWOption = 'Naturalisation';
-                this.showRTWExpiryDate = false;
-            }else if(event.target.value == 'Work Visa'){
-                this.selectedRTWOption = 'Visa';
-                this.showRTWExpiryDate = true;
-            }else if(event.target.value == 'Work Permit'){
-                this.selectedRTWOption = 'Permit';
-                this.showRTWExpiryDate = true;
-            }else if(event.target.value == 'Other'){
-                this.selectedRTWOption = 'Other';
-                this.showRTWExpiryDate = true;
-            }
-            this.showFileUploadCombo = true;
-             //console.log('this.selectedRTWOption', this.selectedRTWOption);
-        }
-        if(event.target.name === 'biometricEvidence'){
-            if(event.target.value == 'Yes'){
-                this.showFileUploadCombo = true;
-                this.showAccessCode = false;
-                this.selectedRTWOption = 'Biometric';
-            }
-            else{
-                this.showFileUploadCombo = false;
-                this.showAccessCode = true;
-            }
-        }
-        if (event.target.name == 'accessCode') {
-            let accessCodePattern = /^[A-Z0-9]*$/;
-            let accessCodeValue = event.target.value;
-            let errorMessage = '';
-            if (!accessCodePattern.test(accessCodeValue)) {
-                errorMessage = 'Access code must be alphanumeric.';
-            }
-            if (accessCodeValue.length < 9 || accessCodeValue.length > 9) {
-                errorMessage = 'Access code must has 9 characters.';
-            }
-            if(accessCodeValue.length == 9 ){
-                let plainDigitsPattern = /^\d{9}$/;
-                let plainAlphabetsPattern = /^[A-Z]{9}$/;
-    
-                if (plainDigitsPattern.test(accessCodeValue) || plainAlphabetsPattern.test(accessCodeValue)) {
-                    //errorMessage = 'Access code cannot be all digits or all alphabets.';
-                    errorMessage = 'Access code must be alphanumeric.';
-                }
-            }
-            
-            console.log('errorMessage-->>',errorMessage);
-            event.target.setCustomValidity(errorMessage);
-            event.target.reportValidity();
-        }
-        if(event.target.type == 'date'){  
-            if (event.target.name == 'dateOfEntry') {
-                const selectedDate = new Date(event.target.value);
-                const minDate = new Date();
-                if (selectedDate > minDate) {
-                    event.target.setCustomValidity("Not allowing future date.");
-                } else {
-                    event.target.setCustomValidity("");
-                    this.collectLicenseDetails[event.target.name] = event.target.value.trim();
-                }
-                event.target.reportValidity();
-            }
-            console.log('event.target.name>>', event.target.name);
-            if(event.target.name == 'expiryDate'){
-                console.log();
-                const selectedDate = new Date(event.target.value);
-                const minDate = new Date() ;
-                console.log('minDate>>',  minDate);
-                console.log('selectedDate>>',  selectedDate);
-                console.log('Condition>>', selectedDate < minDate);
-                minDate.setHours(0, 0, 0, 0); 
-                if (selectedDate < minDate) {
-                    event.target.setCustomValidity("Past date is not allowed.");
-                } else {
-                    event.target.setCustomValidity("");
-                    this.collectLicenseDetails[event.target.name] = event.target.value.trim();
-                }
-                event.target.reportValidity();
-            }
-        } 
-         //console.log('this.rtw_option-->>', this.rtw_option);
-        this.collectForm64Details[event.target.name] = event.target.value.trim();
-    }
-    
-    onChangeLicenseDetails(event){
-        const regex = /^[A-Z0-9]+$/;
-        console.log('event.target.name-->>', event.target.name);
-        if (event.target.type == 'checkbox') {
-            // Handle checkbox inputs
-            const selectedValues = [];
-            this.template.querySelectorAll('.cBox').forEach(checkbox => {
-                if (checkbox.checked) {
-                    selectedValues.push(checkbox.value);
-                }
-            });
-            this.collectLicenseDetails['licenseCategory'] = selectedValues.join(';');
-        }
-        else if (event.target.name == 'licenseNumber') {
-            let licenseNumberPattern = /^[A-Z0-9]*$/;
-            let licenseNumber = event.target.value;
-            let errorMessage = '';
-            if (!licenseNumberPattern.test(licenseNumber)) {
-                errorMessage = 'Licence number must be alphanumeric.';
-            }else{
-                errorMessage = '';
-            }
-
-            if (licenseNumber.length < 16 || licenseNumber.length > 18) {
-                errorMessage = 'Licence number must be between 16 and 18 characters.';
-            }else{
-                errorMessage = '';
-            }
-
-            if(errorMessage == '' || errorMessage == null || errorMessage == undefined){
-                this.collectLicenseDetails['licenseNumber'] = event.target.value.trim();
-            }
-            
-            console.log('errorMessage-->>',errorMessage);
-            event.target.setCustomValidity(errorMessage);
-            event.target.reportValidity();
-            
-            
-            
-        }
-        else{
-            this.collectLicenseDetails[event.target.name] = event.target.value.trim();
-        }
-        
-        
-        
-    }
-
-    async callConfirmBasicDetails(){
+    //<!-- 2. Basic Detail -->
+    async callConfirmBasicDetails() {
         let allFieldsValid = true;
 
         const inputFields = this.template.querySelectorAll('.confirmFirstName,.confirmLastName,.confirmEmail,.confirmPhone,.confirmPreferredLanguage');
 
         inputFields.forEach(inputField => {
-            // const value = inputField.value.trim(); // Remove leading and trailing spaces
             let value = inputField.value;
-        
-            // Exclude "nationality" field from trimming
+
             if (!inputField.classList.contains('confirmPreferredLanguage')) {
-                value = value.trim(); // Remove leading and trailing spaces
+                value = value.trim();
             }
-            inputField.value = value; // Update the input value without leading and trailing spaces
-            inputField.reportValidity(); // Report validity including the trimmed value
+            inputField.value = value;
+            inputField.reportValidity();
             if (!inputField.checkValidity()) {
                 allFieldsValid = false;
-                inputField.focus(); // Set focus on the first invalid input field
+                inputField.focus();
             }
 
         });
-        if (allFieldsValid) 
-        {
+        if (allFieldsValid) {
             this.collectDetails['lastConfirmStage'] = 'Basic Details';
-            this.collectDetails['confirmBasicDetails']=this.collectBasicDetails;
-            await  this.updateConfirmDetails();
-            if(!this.isError) {
+
+            this.collectDetails['confirmBasicDetails'] = this.collectBasicDetails;
+            await this.updateConfirmDetails();
+            if (!this.isError) {
                 this.confirmBasicDetailsPage = false;
-                this.confirmAddressDetailsPage = true;
-            }else {
+                this.confirmProfilePicture = true;
+                this.collectDetails['signUpEmail'] = this.email;
+            } else {
                 this.showToast('Error', this.updateErrorMessage, 'error');
             }
         }
     }
 
-       async callConfirmAddressDetails(){
-            // const isIsuredCorrect = [...this.template.querySelectorAll('.insuranceNumber,.dateOfBirth,.nationality,.address2Valid,.address1Valid,.townValid,.countryValid,.postCodeValid,.dateSCMoved,.previousAddressLine1,.previousAddressLine2,.previousTown,.previousCountry,.previousPostCode')]
-            // .reduce((validSoFar, inputField) => {
-            //     inputField.reportValidity();
-            //     if (!inputField.checkValidity()) {
-            //         inputField.focus(); // Set focus on the first invalid input field
-            //     }
-            //     return validSoFar && inputField.checkValidity();
-            // }, true);
+    //<!-- 3. Profile Picture Upload -->
+    async callConfirmProfilePicture() {
 
-            let allFieldsValid = true;
+        if (this.profileFiles.length === 0) {
+            //this.fileErrorMessage = true;
+            this.isProfilePicError = true;
+        } else {
 
-        const inputFields = this.template.querySelectorAll('.insuranceNumber,.dateOfBirth,.nationality,.address2Valid,.address1Valid,.townValid,.countryValid,.postCodeValid,.dateSCMoved,.previousAddressLine1,.previousAddressLine2,.previousTown,.previousCountry,.previousPostCode');
+            this.spinner = true;
+            this.collectDetails['lastConfirmStage'] = 'Profile Picture';
+
+            //this.fileErrorMessage = false;
+            this.isProfilePicError = false;
+
+            await saveProfilePhoto({
+                    recordId: this.recordId,
+                    base64Data: this.profileFiles[0].base64Data,
+                    contentType: this.profileFiles[0].fileType
+                })
+                .then(() => {
+                    this.profileFileUploded = true;
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: 'Success',
+                            message: 'Profile uploaded successfully.',
+                            variant: 'success'
+                        })
+                    );
+                })
+                .catch(error => {
+                    console.error('error-->', error);
+                    this.profileFileUploded = false;
+                    this.spinner = false;
+                    this.dispatchEvent(
+                        new ShowToastEvent({
+                            title: 'Error',
+                            message: 'Error uploading profile: ' + error.body.message,
+                            variant: 'error'
+                        })
+                    );
+                });
+            if (this.profileFileUploded == true) {
+                await this.updateConfirmDetails();
+                if (!this.isError) {
+                    this.confirmProfilePicture = false;
+                    this.confirmNationalInsurancePage = true;
+                    this.spinner = false;
+                } else {
+                    this.showToast('Error', this.updateErrorMessage, 'error');
+                    this.spinner = false;
+                }
+            }
+
+
+
+        }
+    }
+
+    //<!-- 4. National Insurance Screen -->
+    //NEW CONFIRM METHOD
+    async callConfirmNationalInsuranceDetails() {
+
+        let allFieldsValid = true;
+
+        const inputFields = this.template.querySelectorAll('.insuranceNumber,.dateOfBirth,.nationality');
 
         inputFields.forEach(inputField => {
-            // const value = inputField.value.trim(); // Remove leading and trailing spaces
             let value = inputField.value;
-            // Exclude "nationality" field from trimming
             if (!inputField.classList.contains('nationality')) {
-                value = value.trim(); // Remove leading and trailing spaces
+                value = value.trim();
             }
+            inputField.value = value;
+            inputField.reportValidity();
+            if (!inputField.checkValidity()) {
+                allFieldsValid = false;
+                inputField.focus();
+            }
+
+        });
+        if (allFieldsValid) {
+            this.collectDetails['lastConfirmStage'] = 'National Insurance';
+
+            this.currentNINumber = this.collectAddressDetails['nationalInsNumber'];
+            this.collectDetails['confirmAddressDetails'] = this.collectAddressDetails;
+            await this.updateConfirmDetails();
+            if (!this.isError) {
+                this.confirmNationalInsurancePage = false;
+                this.confirmDrivingLicensePage = true;
+            } else {
+                this.showToast('Error', this.updateErrorMessage, 'error');
+            }
+        }
+    }
+
+
+    //<!-- 5. Driving Licence Details -->
+    async callConfirmDrivingLicense() {
+        let allFieldsValid = true;
+        const inputFields = this.template.querySelectorAll('.licenseNumber,.licenseExpiryDate,.typeOfLicense');
+        inputFields.forEach(inputField => {
+            let value = inputField.value;
+            if (!inputField.classList.contains('typeOfLicense')) {
+                value = value.trim();
+            }
+            inputField.value = value;
+            inputField.reportValidity();
+            if (!inputField.checkValidity()) {
+                allFieldsValid = false;
+                inputField.focus();
+            }
+        });
+				
+				
+        // const checkboxes = this.template.querySelectorAll('.licenseCategory');
+        // let isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
+        // this.showCboxCategoryError = !isAnyChecked;
+        // if (!isAnyChecked) {
+        //     allFieldsValid = false;
+        // }
+        if (allFieldsValid) {
+            this.spinner = true
+            this.collectDetails['lastConfirmStage'] = 'Driving Licence';
+
+            this.currentLicenceNumber = this.collectLicenseDetails['licenseNumber'];
+            this.collectDetails['confirmDrivingLicenseDetails'] = this.collectLicenseDetails;
+            await this.updateConfirmDetails();
+            if (!this.isError) {
+                this.confirmDrivingLicensePage = false;
+                this.confirmDLUploadPage = true;
+                this.checkDuplicateAccount();
+            } else {
+                this.showToast('Error', this.updateErrorMessage, 'error');
+            }
+            this.spinner = false;
+        }
+    }
+
+    //<!-- 6. Driving Licence Doc Upload -->
+    //NEW CONFIRM METHOD
+    async callConfirmDLUploadDetails() {
+        // Getting List From Child Comp.
+        const childComp = this.template.querySelector('c-image-capture');
+
+        if ((this.frontDocFiles.length == 0 || this.backDocFiles.length == 0)) {
+            //this.fileErrorMessage = true;
+            this.isDlDocError = true;
+        } else {
+            // this.fileErrorMessage = false;
+            this.isDlDocError = false;
+        }
+        // Check if all values in confirmDrivingLicenceDetails are not null or empty
+        //if (!this.fileErrorMessage) {
+        if (!this.isDlDocError) {
+            this.spinner = true
+            this.collectDetails['lastConfirmStage'] = 'DL Upload';
+
+            //if (this.fileErrorMessage == false) {
+            if (this.isDlDocError == false) {
+                this.selectedRTWOption = 'DL';
+                await this.uploadAllFiles();
+                if (childComp) {
+                    childComp.resetFiles();
+
+                }
+            }
+            if (this.licenseFilesUploded == true) {
+                await this.updateConfirmDetails();
+                if (!this.isError) {
+                    this.confirmDLUploadPage = false;
+                    this.confirmForm64Page = true;
+                } else {
+                    this.showToast('Error', this.updateErrorMessage, 'error');
+                }
+                this.spinner = false;
+            }
+        }
+    }
+
+
+    //<!-- 7. RTW Details -->
+    async callConfirmForm64() {
+        let allFieldsValid = true;
+        const inputFields = this.template.querySelectorAll('.dateOfEntry,.accessCode,.settledStatus,.rtwDoc,.citi_Immi_status,.expiryDate');
+        inputFields.forEach(inputField => {
+            let value = inputField.value;
+            if (!inputField.classList.contains('citi_Immi_status') && !inputField.classList.contains('rtwDoc') && !inputField.classList.contains('settledStatus')) {
+                value = value.trim();
+            }
+            inputField.value = value;
+            inputField.reportValidity();
+            if (!inputField.checkValidity()) {
+                allFieldsValid = false;
+                inputField.focus();
+            }
+        });
+
+        // Validate radio group
+        let radioGrpValue;
+        if (this.citizenshipIsEEU) {
+            const radioGroup = this.template.querySelector('.biometricEvidence');
+            radioGrpValue = radioGroup.value;
+            if (radioGroup.value === '' || radioGroup.value === undefined) {
+                this.showBioEviError = true;
+            } else {
+                this.showBioEviError = false;
+            }
+        } else {
+            this.showBioEviError = false;
+        }
+
+        let confirmSuccess = false;
+        if (allFieldsValid && !this.showBioEviError) {
+            if (this.citizenshipIsEEU) {
+                if ((radioGrpValue === 'Yes' && !this.isRtwDocError) || radioGrpValue === 'No') {
+                    confirmSuccess = true;
+                }
+            } else {
+                if (!this.isRtwDocError) {
+                    confirmSuccess = true;
+                }
+            }
+        }
+        if (confirmSuccess == true) {
+            this.spinner = true;
+            this.collectDetails['lastConfirmStage'] = 'Right To Work';
+            this.collectDetails['confirmRightToWorkDetails'] = this.collectForm64Details;
+            //if (this.rtwFilesUploded == true || radioGrpValue == 'No') {
+            await this.updateConfirmDetails();
+            if (!this.isError) {
+                this.confirmForm64Page = false;
+                if (this.showFileUploadCombo) {
+                    this.confirmRTWUploadPage = true;
+                } else {
+                    this.confirmGovtGatewayDetailspage = true;
+                }
+            } else {
+                this.showToast('Error', this.updateErrorMessage, 'error');
+            }
+            this.spinner = false;
+            //}
+        }
+
+    }
+
+    //<!-- 8. RTW Doc Upload -->
+    //NEW CONFIRM METHOD
+    async callConfirmRTWUploadDetails() {
+
+        const childComp = this.template.querySelector('c-image-capture');
+
+        if (!this.RTWFiles || this.RTWFiles.length === 0) {
+            //this.fileErrorMessage = true;
+            this.isRtwDocError = true;
+            //}
+        } else {
+            //this.fileErrorMessage = false;
+            this.isRtwDocError = false;
+        }
+        let confirmSuccess = false;
+        //if (!this.fileErrorMessage) {
+        if (!this.isRtwDocError) {
+            confirmSuccess = true;
+        }
+        if (confirmSuccess == true) {
+            this.spinner = true;
+            this.collectDetails['lastConfirmStage'] = 'RTW Upload';
+            //if (this.fileErrorMessage == false) {
+            if (this.isRtwDocError == false) {
+                await this.uploadAllFiles();
+                if (childComp) {
+                    childComp.resetFiles();
+                }
+            }
+            if (this.rtwFilesUploded == true) {
+                await this.updateConfirmDetails();
+                if (!this.isError) {
+                    this.confirmRTWUploadPage = false;
+                    this.confirmGovtGatewayDetailspage = true;
+                } else {
+                    this.showToast('Error', this.updateErrorMessage, 'error');
+                }
+            }
+            this.spinner = false;
+        }
+    }
+
+    //<!-- 9. VAT and UTR Details -->
+    async callConfirmGovtGatewayDetails() {
+
+        let allFieldsValid = true;
+
+        const inputFields = this.template.querySelectorAll('.URTNumberEntry,.VATNumberEntry,.govtGatewayUsername,.govtGatewayPassword');
+
+        inputFields.forEach(inputField => {
+            const value = inputField.value.trim();
+            inputField.value = value;
+            inputField.reportValidity();
+            if (!inputField.checkValidity()) {
+                allFieldsValid = false;
+                inputField.focus();
+            }
+        });
+
+        if (allFieldsValid) {
+            this.collectDetails['lastConfirmStage'] = 'GovtGateway Details';
+
+            this.collectDetails['confirmGovtGatewayDetails'] = this.collectGovtGatewayDetails;
+            await this.updateConfirmDetails();
+            if (!this.isError) {
+                this.confirmGovtGatewayDetailspage = false;
+                this.confirmAddressDetailsPage = true;
+            } else {
+                this.showToast('Error', this.updateErrorMessage, 'error');
+            }
+        }
+    }
+
+    //<!-- 10. Address Details -->
+    async callConfirmAddressDetails() {
+
+        let allFieldsValid = true;
+
+        const inputFields = this.template.querySelectorAll('.address2Valid,.address1Valid,.townValid,.countryValid,.postCodeValid,.dateSCMoved,.previousAddressLine1,.previousAddressLine2,.previousTown,.previousCountry,.previousPostCode');
+
+        inputFields.forEach(inputField => {
+
+            let value = inputField.value;
             inputField.value = value; // Update the input value without leading and trailing spaces
             inputField.reportValidity(); // Report validity including the trimmed value
             if (!inputField.checkValidity()) {
@@ -1381,26 +1282,24 @@ export default class ConnectDetails extends LightningElement {
 
         });
 
-            
-            if (allFieldsValid) 
-            {
-                this.collectDetails['lastConfirmStage'] = 'Address Details';
-                
-                this.collectDetails['confirmAddressDetails']=this.collectAddressDetails;
-                console.log('OUTPUT : ',this.isError);
-                await  this.updateConfirmDetails();
-                console.log('OUTPUT : ',this.isError);
-                if(!this.isError) {
-                    this.confirmAddressDetailsPage = false;
-                    this.confirmEmergencyContactpage = true;
-                }else {
-                    this.showToast('Error', this.updateErrorMessage, 'error');
-                }
+
+        if (allFieldsValid) {
+            this.collectDetails['lastConfirmStage'] = 'Address Details';
+
+            this.collectDetails['confirmAddressDetails'] = this.collectAddressDetails;
+            await this.updateConfirmDetails();
+            if (!this.isError) {
+                this.confirmAddressDetailsPage = false;
+                this.confirmEmergencyContactpage = true;
+            } else {
+                this.showToast('Error', this.updateErrorMessage, 'error');
             }
         }
-    
-    async callConfirmEmergencyContactDetails(){
-        
+    }
+
+    //<!-- 11. Emergancy Details -->
+    async callConfirmEmergencyContactDetails() {
+
         let allFieldsValid = true;
 
         const inputFields = this.template.querySelectorAll('.EmergencyContactName,.EmergencyContactRelation,.EmergencyContactNumber');
@@ -1429,415 +1328,890 @@ export default class ConnectDetails extends LightningElement {
 
         });
 
-        if (allFieldsValid) 
-        {
+        if (allFieldsValid) {
             this.collectDetails['lastConfirmStage'] = 'Emergency Contact';
-            
-            this.collectDetails['confirmEmergancyContactDetails']=this.collectEmergancyContactDetails;
+
+            this.collectDetails['confirmEmergancyContactDetails'] = this.collectEmergancyContactDetails;
             await this.updateConfirmDetails();
-            if(!this.isError) {
+            if (!this.isError) {
                 this.confirmEmergencyContactpage = false;
-            this.confirmGovtGatewayDetailspage = true;
-            }else {
+                this.confirmBankDetailsPage = true;
+            } else {
                 this.showToast('Error', this.updateErrorMessage, 'error');
             }
         }
     }
-    async callConfirmGovtGatewayDetails(){
-        
+
+    //<!-- 12. Bank Details -->
+    async callConfirmBankDetails() {
         let allFieldsValid = true;
 
-        const inputFields = this.template.querySelectorAll('.URTNumberEntry,.VATNumberEntry,.govtGatewayUsername,.govtGatewayPassword');
+        const inputFields = this.template.querySelectorAll('.accountNameValid,.accountNoValid,.sortCodeValid,.bankWithNameValid');
 
         inputFields.forEach(inputField => {
-            const value = inputField.value.trim(); // Remove leading and trailing spaces
-            inputField.value = value; // Update the input value without leading and trailing spaces
-            inputField.reportValidity(); // Report validity including the trimmed value
+            const value = inputField.value.trim();
+            inputField.value = value;
+            inputField.reportValidity();
+
             if (!inputField.checkValidity()) {
                 allFieldsValid = false;
-                inputField.focus(); // Set focus on the first invalid input field
+                inputField.focus();
             }
         });
+        if (allFieldsValid) {
+            this.collectDetails['lastConfirmStage'] = 'Bank Details';
 
-        if (allFieldsValid) 
-        {
-            this.collectDetails['lastConfirmStage'] = 'GovtGateway Details';
-            
-            this.collectDetails['confirmGovtGatewayDetails']=this.collectGovtGatewayDetails;
+
+            this.collectDetails['confirmBankDetails'] = this.collectBankDetails;
             await this.updateConfirmDetails();
-            if(!this.isError) {
-                this.confirmGovtGatewayDetailspage = false;
+            if (!this.isError) {
+                this.confirmBankDetailsPage = false;
                 this.confirmVideoDetailsPage = true;
-            }else {
+
+            } else {
                 this.showToast('Error', this.updateErrorMessage, 'error');
             }
         }
     }
-    async callConfirmVideo(){
+
+    //<!-- 13. Video Details -->
+    async callConfirmVideo() {
         this.collectDetails['lastConfirmStage'] = 'Video';
-        
+
         await this.updateConfirmDetails();
-        if(!this.isError) {
+        if (!this.isError) {
             this.confirmVideoDetailsPage = false;
-            this.confirmServicePlanDetailsPage = true;   
-        }else {
+            this.confirmServicePlanDetailsPage = true;
+
+            if (this.isApplicationDuplicate == 'YES' || (this.duplicateAccountId != null && this.duplicateAccountId != undefined)) {
+                this.callConfirmServiceTerms();
+            }
+        } else {
             this.showToast('Error', this.updateErrorMessage, 'error');
         }
     }
 
-    async callConfirmServicePlan(event){
+    //<!-- 14. Choose Genrate Product Screen -->
+    async callConfirmServicePlan(event) {
         if (event.target.dataset.id == 'IdontKnow') {
             this.collectDetails['selectedProduct'] = '';
             this.isTermcondition = false;
-        }else {
+        } else {
             const buttonId = event.target.dataset.id;
-             //console.log('Button clicked:', buttonId);
             this.collectDetails['selectedProduct'] = buttonId;
             this.isTermcondition = true;
         }
-        
+
         this.collectDetails['lastConfirmStage'] = 'Service Plan';
-        
-        
-        
-       await this.updateConfirmDetails();
-       if(!this.isError) {
+
+
+
+        await this.updateConfirmDetails();
+        if (!this.isError) {
             this.confirmServicePlanDetailsPage = false;
-            if (this.collectGovtGatewayDetails['uniqueTaxRefNumber'] == 'Yes') {
+            if (this.collectGovtGatewayDetails['uniqueTaxRefNumber'] == 'Yes' && this.vatRegisteredProducts.length > 0) {
                 this.confirmAddOnServicePlan = true;
-            }else {
+            } else {
                 if (this.isTermcondition) {
                     this.confirmServiceTermsDetailsPage = true;
-                }else {
-                //this.confirmForm64Page = true;
-                this.confirmProfilePicture = true;
-                    //this.confirmBankDetailsPage = true;
+                } else {
+                    this.confirmServiceTermsDetailsPage = true;
                 }
-            
+
             }
-        }else {
+        } else {
             this.showToast('Error', this.updateErrorMessage, 'error');
         }
     }
 
-    async callConfirmServicePlanAddOn(event){
+    //<!-- 15. Choose Aedon Product Screen -->
+    async callConfirmServicePlanAddOn(event) {
         if (event.target.dataset.id == 'withoutVAT') {
             this.collectDetails['selectedAddOnProduct'] = '';
-        }else {
+        } else {
             const buttonId = event.target.dataset.id;
-             //console.log('Button clicked:Add On', buttonId);
             this.collectDetails['selectedAddOnProduct'] = buttonId;
         }
-        
-        // this.collectDetails['lastConfirmStage'] = 'Service Plan';
-        
-        
+
+
         this.collectDetails['lastConfirmStage'] = 'Service AddOn Plan';
-        
+
         await this.updateConfirmDetails();
-        if(!this.isError) {
+        if (!this.isError) {
             this.confirmAddOnServicePlan = false;
-            //console.log('this.isTermcondition',this.isTermcondition);
-            if (this.isTermcondition) {
-                this.confirmServiceTermsDetailsPage = true;
-            }else {
-                //this.confirmForm64Page = true;
-                this.confirmProfilePicture = true;
-                // this.confirmBankDetailsPage = true;
-            }
-        }else {
+            this.confirmServiceTermsDetailsPage = true;
+        } else {
             this.showToast('Error', this.updateErrorMessage, 'error');
         }
     }
-    async callConfirmServiceTerms(){
+
+    //<!-- 16. Service and Terms -->
+    async callConfirmServiceTerms() {
         this.collectDetails['lastConfirmStage'] = 'Service Terms';
-        
+        this.spinner = true;
+        this.disabledTermBtn = true;
         await this.updateConfirmDetails();
-        if(!this.isError) {
-            this.confirmServiceTermsDetailsPage = false;
-            //this.confirmForm64Page = true;
-            this.confirmProfilePicture = true;
-            //this.confirmBankDetailsPage = true;
-        }else {
+        if (!this.isError) {
+            if (this.isApplicationDuplicate == 'YES') {
+                //
+                if (this.duplicateAccountId != null) {
+                    // 100% Match
+                    await this.createAccountRecord();
+                } else {
+                    // partial Match
+                    //this.confirmServiceTermsDetailsPage = false;
+                    //this.congratulationsPage = true;
+                    await this.updateAssociationRecord();
+                }
+            } else if (this.isApplicationDuplicate == 'NO') {
+                // 0% match
+                await this.createAccountRecord();
+            }
+
+        } else {
             this.showToast('Error', this.updateErrorMessage, 'error');
         }
-    }   
+        this.spinner = false;
+    }
 
-    async callConfirmProfilePicture(){
-        
-         //console.log(' this.profileFiles.length-->', this.profileFiles.length);
-        if(this.profileFiles.length === 0){
-            this.fileErrorMessage = true;
-        }else{
-            this.fileErrorMessage = false;
-            this.collectDetails['lastConfirmStage'] = 'Profile Picture';
-            
-            this.fileErrorMessage = false;
-            await this.updateConfirmDetails();
-            if(!this.isError) {
-                this.confirmProfilePicture = false;
-                this.confirmForm64Page = true;
-            }else {
-                this.showToast('Error', this.updateErrorMessage, 'error');
+    // ----------------------------- END ---------------------------------------//
+
+    renderedCallback() {
+        // Calculate the width for each li element
+        const numLiElements = this.template.querySelectorAll('.slds-tabs_default__nav li').length;
+        const liWidth = `${100 / numLiElements}%`;
+
+        // Apply the calculated width to each li element
+        this.template.querySelectorAll('.slds-tabs_default__nav li').forEach(li => {
+            li.style.width = liWidth;
+        });
+    }
+
+    // ----------------------------- OnChange METHODs ---------------------------------------//
+    onchangeBasicDetails(event) {
+        let name = event.target.name;
+        let value = event.target.value.trim();
+
+        if (name == 'email') {
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|co\.uk)$/;
+
+            if (!emailRegex.test(value)) {
+                event.target.setCustomValidity("Email must have @ and .com, .co.uk ");
+            } else {
+                event.target.setCustomValidity("");
             }
-             //console.log(' this.profileFlag-->', this.profileFlag);
-             //console.log('profileFiles>>',this.profileFiles);
-            const dataList = this.profileFiles.map(image => image.url);
-             //console.log('dataList>>',this.profileFiles);
-             //console.log('dataList[0]>>',this.profileFiles[0]);
-            saveProfilePhoto({ recordId: this.recordId, base64Data: this.profileFiles[0].base64Data, contentType: this.profileFiles[0].fileType })
-                .then(() => {
-                    this.dispatchEvent(
-                        new ShowToastEvent({
-                            title: 'Success',
-                            message: 'Profile uploaded successfully.',
-                            variant: 'success'
-                        })
-                    );
-                })
-                .catch(error => {
-                    this.dispatchEvent(
-                        new ShowToastEvent({
-                            title: 'Error',
-                            message: 'Error uploading profile: ' + error.body.message,
-                            variant: 'error'
-                        })
-                    );
-                });
+            this.email = value;
+            this.collectBasicDetails[event.target.name] = value;
+        } else if (name == 'phone') {
+            let phoneNum = event.target.value.trim();
+            phoneNum = this.convertPhoneNumber(phoneNum);
+            this.collectBasicDetails[name] = phoneNum;
+        } else {
+            this.collectBasicDetails[event.target.name] = value;
+        }
+
+    }
+
+    onchangeNIDetails(event) {
+        let name = event.target.name;
+        let value = event.target.value.trim();
+        if (name == 'nationalInsNumber') {
+            const pattern = /^[A-Za-z]{2}\d{6}[A-Za-z]{1}$/;
+
+            if (!pattern.test(value)) {
+                event.target.setCustomValidity("National Insurance Number must be in the format: AA123456A");
+            } else {
+                event.target.setCustomValidity("");
+            }
+        }
+        if (name == 'dateOfBirth') {
+            const selectedDate = new Date(event.target.value);
+            const minDate = new Date();
+            minDate.setFullYear(minDate.getFullYear() - 18);
+            if (selectedDate > minDate) {
+                event.target.setCustomValidity("Your age must be at least 18 years ago.");
+            } else {
+                event.target.setCustomValidity("");
+            }
+
+        }
+        this.collectAddressDetails[event.target.name] = event.target.value;
+    }
+
+    onchangeAddressDetails(event) {
+        let name = event.target.name;
+        let value = event.target.value.trim();
+
+        if (name == 'dateSCMoved') {
+            const threeYearsAgo = new Date();
+            threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
+            const selectedDate = new Date(value);
+            if (selectedDate >= threeYearsAgo) {
+                this.previosAddressVisible = false;
+            } else {
+                this.previosAddressVisible = true;
+            }
+            const minDate = new Date();
+            if (selectedDate > minDate) {
+                event.target.setCustomValidity("Future Date Not allowed.");
+            } else {
+                event.target.setCustomValidity("");
+            }
+            event.target.reportValidity();
+        }
+        if (name === 'postCode') {
+            const pattern = /^([A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}|GIR ?0A{2})$/;
+            if (!pattern.test(value)) {
+                event.target.setCustomValidity("Please enter a valid postcode in the format");
+            } else {
+                event.target.setCustomValidity(""); // Reset custom validity message
+            }
+        }
+        if (name === 'previousPostCode') {
+            const pattern = /^([A-Za-z]{1,2}\d[A-Za-z\d]? ?\d[A-Za-z]{2}|GIR ?0A{2})$/;
+            if (!pattern.test(value)) {
+                event.target.setCustomValidity("Please enter a valid postcode in the format");
+            } else {
+                event.target.setCustomValidity(""); // Reset custom validity message
+            }
+        }
+        if (name === 'addressLine1') {
+            this.addressLine1 = event.target.value;
+            this.fetchData(name);
+        }
+        if (name === 'previousAddressLine1') {
+            this.previousAddressLine1 = event.target.value;
+            this.fetchData(name);
+        }
+        this.collectAddressDetails[event.target.name] = event.target.value;
+
+    }
+
+    handleCurrentAddressSelection(event) {
+        this.selectedCurrentAddress = event.target.dataset.value;
+        this.showCurrentAddress = false;
+        fetchFullAddress({
+                selectedAddress: this.selectedCurrentAddress
+            })
+            .then(result => {
+                // Handle the response data
+                // this.addressLine1 = result.Result.RawAddress.ThoroughfareName + ' ' + result.Result.RawAddress.ThoroughfareDesc + ' '  + result.Result.RawAddress.BuildingName + ' ' + result.Result.RawAddress.DependentLocality;
+                this.town = result.Result.RawAddress.Locality;
+                this.postCode = result.Result.RawAddress.Postcode;
+
+                let filteredAddress1 = "";
+                let filteredAddress2 = "";
+
+                for (let i = 0; i < result.Result.Address.Lines.length; i++) {
+                    const line = result.Result.Address.Lines[i];
+
+                    const trimmedLine = line.trim();
+
+
+                    if (trimmedLine && trimmedLine !== result.Result.RawAddress.Locality && trimmedLine.replace(/\s+/g, "") !== result.Result.RawAddress.Postcode.replace(/\s+/g, "")) {
+                        if (i === 0) {
+                            filteredAddress1 = trimmedLine;
+                        } else {
+                            filteredAddress2 += trimmedLine + ", ";
+                        }
+                    }
+                }
+
+                filteredAddress2 = filteredAddress2.slice(0, -2);
+                this.country = 'United Kingdom';
+
+                this.addressLine1 = filteredAddress1;
+                this.addressLine2 = filteredAddress2;
+                this.collectAddressDetails = {
+                    ...this.collectAddressDetails, // Keep existing properties
+                    addressLine1: this.addressLine1,
+                    addressLine2: this.addressLine2,
+                    town: this.town,
+                    postCode: this.postCode,
+                    country: this.country
+                };
+
+
+            })
+            .catch(error => {
+                console.error('Error fetching Full address :', error);
+            });
+
+    }
+
+    handlePreviousAddressSelection(event) {
+        this.selectedPreviousAddress = event.target.dataset.value;
+
+        this.showPreviousAddress = false;
+        fetchFullAddress({
+                selectedAddress: this.selectedPreviousAddress
+            })
+            .then(result => {
+                this.previousTown = result.Result.RawAddress.Locality;
+                this.previousPostCode = result.Result.RawAddress.Postcode;
+
+                let filteredAddress1 = "";
+                let filteredAddress2 = "";
+
+                for (let i = 0; i < result.Result.Address.Lines.length; i++) {
+                    const line = result.Result.Address.Lines[i];
+                    const trimmedLine = line.trim();
+
+                    if (trimmedLine && trimmedLine !== result.Result.RawAddress.Locality && trimmedLine.replace(/\s+/g, "") !== result.Result.RawAddress.Postcode.replace(/\s+/g, "")) {
+                        if (i === 0) {
+                            filteredAddress1 = trimmedLine;
+                        } else {
+                            filteredAddress2 += trimmedLine + ", ";
+                        }
+                    }
+                }
+
+                filteredAddress2 = filteredAddress2.slice(0, -2);
+                this.previousCountry = 'United Kingdom';
+
+                this.previousAddressLine1 = filteredAddress1;
+                this.previousAddressLine2 = filteredAddress2;
+                this.collectAddressDetails = {
+                    ...this.collectAddressDetails,
+                    previousAddressLine1: this.previousAddressLine1,
+                    previousAddressLine2: this.previousAddressLine2,
+                    previousTown: this.previousTown,
+                    previousPostCode: this.previousPostCode,
+                    previousCountry: this.previousCountry
+                };
+
+            })
+            .catch(error => {
+                console.error('Error fetching Full address :', error);
+            });
+
+    }
+
+    convertPhoneNumber(phoneNum) {
+
+        let convertedPhoneNum = '+44' + phoneNum.slice(-10);
+        // Remove '+44' or '44' at the start
+        // if (phoneNum.startsWith('+44')) {
+        //     phoneNum = phoneNum.substring(3);
+        // } else if (phoneNum.startsWith('44')) {
+        //     phoneNum = phoneNum.substring(2);
+        // }
+
+        // // Handle different cases
+        // if (phoneNum.startsWith('00')) {
+        //     convertedPhoneNum = '+44' + phoneNum.substring(2); // Remove '00'
+        // } else if (phoneNum.startsWith('0')) {
+        //     convertedPhoneNum = '+44' + phoneNum.substring(1); // Remove leading '0'
+        // } else {
+        //     convertedPhoneNum = '+44' + phoneNum; // Assume missing country code
+        // }
+
+        return convertedPhoneNum;
+    }
+
+    onchangeEmergencyContactDetails(event) {
+        let name = event.target.name;
+        let value = event.target.value.trim();
+
+        if (name === 'EmergencyContactNumber') {
+            let phoneNum = value;
+            phoneNum = this.convertPhoneNumber(phoneNum);
+            this.collectEmergancyContactDetails[name] = phoneNum;
+
+        } else {
+            this.collectEmergancyContactDetails[name] = value;
+        }
+    }
+    onchangeGovtGatewayDetails(event) {
+        let name = event.target.name;
+        let value = event.target.value.trim();
+        if (name == 'uniqueTaxRefNumber') {
+
+            if (value == 'No' || value == 'Yes but I will provide it later') {
+                this.URTNumberEntry = this.URTNumberEntry == null ? '' : null; // Reset the value
+                this.collectGovtGatewayDetails['URTNumberEntry'] = ''
+            }
+            this.isUTREntryDisabled = value == 'Yes' ? false : true;
+        }
+
+        if (name == 'VATNumber') {
+            this.isVATEntryDisabled = value == 'Yes' ? false : true;
+            if (value == 'No' || value == 'Yes but I will provide it later') {
+                this.VATNumberEntry = this.VATNumberEntry == null ? '' : null; // Reset the value
+                this.collectGovtGatewayDetails['VATNumberEntry'] = ''
+            }
+        }
+
+        if (name == 'KnowGovtGatewayDetails') {
+            this.isGovDetDisabled = value == 'Yes' ? false : true;
+            if (value == 'No' || value == 'Yes but I will provide it later') {
+
+                this.govtGatewayUsername = this.govtGatewayUsername == null ? '' : null; // Reset the value
+                this.collectGovtGatewayDetails['govtGatewayUsername'] = ''
+
+                this.govtGatewayPassword = this.govtGatewayPassword == null ? '' : null; // Reset the value
+                this.collectGovtGatewayDetails['govtGatewayPassword'] = ''
+            }
+        }
+        this.collectGovtGatewayDetails[event.target.name] = event.target.value;
+    }
+
+    onchangeBankDetails(event) {
+
+        this.collectBankDetails[event.target.name] = event.target.value.trim();
+    }
+
+    onChangeForm64Details(event) {
+        if (event.target.name === 'citi_Immi_status') {
+
+            this.rtwDoc = null;
+            this.expiryDate = null;
+            this.dateOfEntry = null;
+            this.settledStatus = null;
+            this.biometricEvidence = '';
+            this.accessCode = null;
+
+            if (event.target.value == 'EU/EEA/Swiss Citizen') {
+                this.citizenshipIsEEU = true;
+                this.isRTWDoc = false;
+                this.showFileUploadCombo = false;
+                this.showAccessCode = false;
+                this.showRTWExpiryDate = false;
+                if (this.biometricEvidence != null && this.biometricEvidence != '') {
+                    if (this.biometricEvidence == 'Yes') {
+                        this.showFileUploadCombo = true;
+                        this.showAccessCode = false;
+                        this.selectedRTWOption = 'Biometric';
+                    } else {
+                        this.showFileUploadCombo = false;
+                        this.showAccessCode = true;
+                    }
+                }
+
+
+
+            } else {
+                this.citizenshipIsEEU = false;
+                this.isRTWDoc = true;
+                this.showFileUploadCombo = false;
+                this.showAccessCode = false;
+                let citiImmiStatus = event.target.value;
+                this.rtw_option = this.allowedRTWOptions[citiImmiStatus];
+
+                if (this.rtwDoc != null) {
+                    if (this.rtwDoc == 'British passport') {
+                        this.selectedRTWOption = 'Passport';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'British Birth or Adoption Certificate') {
+                        this.selectedRTWOption = 'Adoption';
+                        this.showRTWExpiryDate = false;
+                    } else if (this.rtwDoc == 'Naturalisation') {
+                        this.selectedRTWOption = 'Naturalisation';
+                        this.showRTWExpiryDate = false;
+                    } else if (this.rtwDoc == 'Work Visa') {
+                        this.selectedRTWOption = 'Visa';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'Work Permit') {
+                        this.selectedRTWOption = 'Permit';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'Other') {
+                        this.selectedRTWOption = 'Other';
+                        this.showRTWExpiryDate = true;
+                    }
+                    this.showFileUploadCombo = true;
+                }
+            }
+        }
+        if (event.target.name === 'rtwDoc') {
+            this.expiryDate = null;
+            if (event.target.value == 'British passport') {
+                this.selectedRTWOption = 'Passport';
+                this.showRTWExpiryDate = true;
+            } else if (event.target.value == 'British Birth or Adoption Certificate') {
+                this.selectedRTWOption = 'Adoption';
+                this.showRTWExpiryDate = false;
+            } else if (event.target.value == 'Naturalisation') {
+                this.selectedRTWOption = 'Naturalisation';
+                this.showRTWExpiryDate = false;
+            } else if (event.target.value == 'Work Visa') {
+                this.selectedRTWOption = 'Visa';
+                this.showRTWExpiryDate = true;
+            } else if (event.target.value == 'Work Permit') {
+                this.selectedRTWOption = 'Permit';
+                this.showRTWExpiryDate = true;
+            } else if (event.target.value == 'Other') {
+                this.selectedRTWOption = 'Other';
+                this.showRTWExpiryDate = true;
+            }
+            this.showFileUploadCombo = true;
+        }
+        if (event.target.name === 'biometricEvidence') {
+            this.accessCode = null;
+            if (event.target.value == 'Yes') {
+                this.showFileUploadCombo = true;
+                this.showAccessCode = false;
+                this.selectedRTWOption = 'Biometric';
+            } else {
+                this.showFileUploadCombo = false;
+                this.showAccessCode = true;
+            }
+        }
+        if (event.target.name == 'accessCode') {
+            let accessCodePattern = /^[A-Z0-9]*$/;
+            let accessCodeValue = event.target.value;
+            let errorMessage = '';
+            if (!accessCodePattern.test(accessCodeValue)) {
+                errorMessage = 'Access code must be alphanumeric.';
+            }
+            if (accessCodeValue.length < 9 || accessCodeValue.length > 9) {
+                errorMessage = 'Access code must has 9 characters.';
+            }
+            if (accessCodeValue.length == 9) {
+                let plainDigitsPattern = /^\d{9}$/;
+                let plainAlphabetsPattern = /^[A-Z]{9}$/;
+
+                if (plainDigitsPattern.test(accessCodeValue) || plainAlphabetsPattern.test(accessCodeValue)) {
+                    errorMessage = 'Access code must be alphanumeric.';
+                }
+            }
+            event.target.setCustomValidity(errorMessage);
+            event.target.reportValidity();
+        }
+        if (event.target.type == 'date') {
+            if (event.target.name == 'dateOfEntry') {
+                const selectedDate = new Date(event.target.value);
+                const minDate = new Date();
+                if (selectedDate > minDate) {
+                    event.target.setCustomValidity("Not allowing future date.");
+                } else {
+                    event.target.setCustomValidity("");
+                    this.collectLicenseDetails[event.target.name] = event.target.value.trim();
+                }
+                event.target.reportValidity();
+            }
+            if (event.target.name == 'expiryDate') {
+
+                const selectedDate = new Date(event.target.value);
+                const minDate = new Date();
+                minDate.setHours(0, 0, 0, 0);
+                if (selectedDate < minDate) {
+                    event.target.setCustomValidity("Past date is not allowed.");
+                } else {
+                    event.target.setCustomValidity("");
+                    this.collectLicenseDetails[event.target.name] = event.target.value.trim();
+                }
+                event.target.reportValidity();
+            }
+        }
+        this.collectForm64Details[event.target.name] = event.target.value.trim();
+    }
+
+    onChangeLicenseDetails(event) {
+        const regex = /^[A-Z0-9]+$/;
+        if (event.target.name == 'licenseExpiryDate') {
+            const selectedDate = new Date(event.target.value);
+            const minDate = new Date();
+            minDate.setHours(0, 0, 0, 0);
+            if (selectedDate < minDate) {
+
+                event.target.setCustomValidity("Past date is not allowed.");
+            } else {
+                event.target.setCustomValidity("");
+                this.collectLicenseDetails[event.target.name] = event.target.value.trim();
+            }
+            event.target.reportValidity();
+        } else if (event.target.name == 'typeOfLicense') {
+            // Change in the condition -- Add the 'Full European (EEC)' for not to check the Licence Number || 09-09-2025
+            if (event.target.value.trim() == 'International' || event.target.value.trim() == 'Full European (EEC)') {
+                this.applyLicenseNumberValidation = false;
+            } else {
+                this.applyLicenseNumberValidation = true;
+            }
+            this.collectLicenseDetails['typeOfLicense'] = event.target.value.trim();
+						
+						/* Start : Check the Licence Number based on Driving Type before save the Driving Details */
+						
+						let licenseNumberPattern = /^[A-Z0-9]*$/;
+						let licenseNumber;
+						if (this.collectLicenseDetails['licenseNumber'] == null || this.collectLicenseDetails['licenseNumber'] == undefined) {
+								licenseNumber = this.currentLicenceNumber;
+						} else {
+								licenseNumber = this.collectLicenseDetails['licenseNumber'];
+						}
+						let errorMessage = '';
+						if (!licenseNumberPattern.test(licenseNumber) && this.applyLicenseNumberValidation) {
+								errorMessage = 'Licence number must be alphanumeric.';
+						} else {
+								errorMessage = '';
+						}
+
+						if ((licenseNumber.length < 16 || licenseNumber.length > 18) && this.applyLicenseNumberValidation) {
+								errorMessage = 'Licence number must be between 16 and 18 characters.';
+						} else {
+								errorMessage = '';
+						}
+
+						let licenseNumberField = this.template.querySelectorAll('.licenseNumber')[0];
+						licenseNumberField.setCustomValidity(errorMessage);
+						licenseNumberField.reportValidity();
+						/* End : Check the Licence Number based on Driving Type before save the Driving Details */
+        } else if (event.target.type == 'checkbox') {
+            const selectedValues = [];
+            this.template.querySelectorAll('.cBox').forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedValues.push(checkbox.value);
+                }
+            });
+            this.collectLicenseDetails['licenseCategory'] = selectedValues.join(';');
+        } else if (event.target.name == 'licenseNumber') {
+            let licenseNumberPattern = /^[A-Z0-9]*$/;
+            let licenseNumber = event.target.value;
+            let errorMessage = '';
+            if (!licenseNumberPattern.test(licenseNumber) && this.applyLicenseNumberValidation) {
+                errorMessage = 'Licence number must be alphanumeric.';
+            } else {
+                errorMessage = '';
+            }
+
+            if ((licenseNumber.length < 16 || licenseNumber.length > 18) && this.applyLicenseNumberValidation) {
+                errorMessage = 'Licence number must be between 16 and 18 characters.';
+            } else {
+                errorMessage = '';
+            }
+
+            if (errorMessage == '' || errorMessage == null || errorMessage == undefined) {
+                this.collectLicenseDetails['licenseNumber'] = event.target.value.trim();
+            }
+            event.target.setCustomValidity(errorMessage);
+            event.target.reportValidity();
+        } else {
+            this.collectLicenseDetails[event.target.name] = event.target.value.trim();
+        }
+        this.showDrivingValidation = false;
+        this.showDrivingValidationMessage = null;
+    }
+
+    onChangeUploadType(event) {
+        this.isProfileUploadOpned = false;
+        this.showImageCaptureModal = false;
+        this.showFileUploadModal = false;
+        this.showProfileUploadModal = false;
+
+        if (event.target.value == 'Upload Profile') {
+            this.isProfileUploadOpned = true;
+            this.showImageCaptureModal = false;
+            this.showFileUploadModal = false;
+            this.showProfileUploadModal = true;
+        } else if (event.target.value == 'Capture Image') {
+            this.isProfileUploadOpned = true;
+            this.showImageCaptureModal = true;
+            this.showFileUploadModal = false;
+            this.showProfileUploadModal = false;
+        } else if (event.target.value == 'Upload File') {
+            this.isProfileUploadOpned = true;
+            this.showImageCaptureModal = false;
+            this.showFileUploadModal = true;
+            this.showProfileUploadModal = false;
+        }
+        this.uploadType = event.target.value;
+
+    }
+
+    onchangeConfirmSave(event) {
+        this.collectDetails[event.target.name] = event.target.value.trim();
+        let name = event.target.name;
+        if (name == 'signOffersNews' || name == 'GDPRStatement') {
+            this.collectDetails[event.target.name] = event.target.checked;
         }
     }
 
-    async callConfirmForm64(){
-        
+    // ----------------------------- END ---------------------------------------//
 
-        let allFieldsValid = true;
-        const inputFields = this.template.querySelectorAll('.dateOfEntry,.accessCode,.settledStatus,.rtwDoc,.citi_Immi_status,.expiryDate');
-        inputFields.forEach(inputField => {
-            // const value = inputField.value.trim(); // Remove leading and trailing spaces
-            let value = inputField.value;
-            // Exclude "nationality" field from trimming
-            if (!inputField.classList.contains('citi_Immi_status') && !inputField.classList.contains('rtwDoc') && !inputField.classList.contains('settledStatus')) {
-                value = value.trim(); // Remove leading and trailing spaces
-            }
-            inputField.value = value; // Update the input value without leading and trailing spaces
-            inputField.reportValidity(); // Report validity including the trimmed value
-            if (!inputField.checkValidity()) {
-                allFieldsValid = false;
-                inputField.focus(); // Set focus on the first invalid input field
-            }
 
+    opelGDPRModal() {
+        this.opelGDPRModalSection = true;
+    }
+    closeGDPRModal() {
+        this.opelGDPRModalSection = false;
+    }
+
+    handleTabClick1(event) {
+        const selectedTabId = event.target.id.split('__item')[0];
+
+        this.tabs = this.productList.map(tab => {
+            if (tab.tabId.split('__item')[0] === selectedTabId) {
+                tab.isSelected = true;
+                tab.tabClass = 'slds-tabs_default__item slds-is-active';
+                tab.contentClass = 'slds-tabs_default__content slds-show';
+            } else {
+                tab.isSelected = false;
+                tab.tabClass = 'slds-tabs_default__item';
+                tab.contentClass = 'slds-tabs_default__content slds-hide';
+            }
+            return tab;
         });
 
-        // Validate radio group
-        let radioGrpValue;
-         //console.log('this.citizenshipIsEEU-->',this.citizenshipIsEEU);
-        if(this.citizenshipIsEEU){
-            const radioGroup = this.template.querySelector('.biometricEvidence');
-             //console.log('radioGroup-->',radioGroup);
-             //console.log('radioGroup.value-->',radioGroup.value);
-            radioGrpValue = radioGroup.value;
-            if(radioGroup.value === '' || radioGroup.value === undefined ){
-                this.showBioEviError = true;
-            }
-            else{
-                this.showBioEviError = false;
-            }
-        }else{
-            this.showBioEviError = false;
-        }
-        
-
-        
-         //console.log('this.frontDocFiles-->',this.frontDocFiles);
-         //console.log('this.backDocFiles-->',this.backDocFiles);
-         //console.log('this.frontDocFiles.len-->',this.frontDocFiles.length);
-         //console.log('this.backDocFiles.len-->',this.backDocFiles.length);
-
-        // Check if all values in confirmRightToWorkDetails are not null or empty
-        // if ((!this.uploadFileFlag && !this.capturedFileFlag )  && this.showFileUploadCombo) {
-       
-        if(this.frontDocFiles.length == 0 || this.backDocFiles.length == 0){
-            this.fileErrorMessage = true;
-           // this.isProfileUploadOpned = true;
-         }else {
-            this.fileErrorMessage = false;
-           
-         }
-
-        
-         //console.log(' this.fileErrorMessage-->', this.fileErrorMessage);
-         //console.log(' allFieldsValid-->', allFieldsValid);
-         //console.log(' this.showBioEviError-->', this.showBioEviError);
-         //console.log(' citizenshipIsEEU-->', this.citizenshipIsEEU);
-         //console.log(' Condition-->', allFieldsValid && !this.fileErrorMessage && !this.showBioEviError);
-
-        let confirmSuccess = false;
-
-        if (allFieldsValid && !this.showBioEviError) {
-            if (this.citizenshipIsEEU) {
-                if ((radioGrpValue === 'Yes' && !this.fileErrorMessage) || radioGrpValue === 'No') {
-                    confirmSuccess = true;
-                }
+        this.tabs = this.vatRegisteredProducts.map(tab => {
+            if (tab.tabId.split('__item')[0] === selectedTabId) {
+                tab.isSelected = true;
+                tab.tabClass = 'slds-tabs_default__item slds-is-active';
+                tab.contentClass = 'slds-tabs_default__content slds-show';
             } else {
-                if (!this.fileErrorMessage) {
-                    confirmSuccess = true;
-                }
+                tab.isSelected = false;
+                tab.tabClass = 'slds-tabs_default__item';
+                tab.contentClass = 'slds-tabs_default__content slds-hide';
             }
-        }
-       
-        //if ( allFieldsValid && !this.fileErrorMessage && !this.showBioEviError) {
-        if ( confirmSuccess == true) {
-             //console.log(' this.collectForm64Details-->', this.collectForm64Details);
-            this.collectDetails['lastConfirmStage'] = 'Right To Work';
-            this.collectDetails['confirmRightToWorkDetails']=this.collectForm64Details;
-            
-            await this.updateConfirmDetails();
-            if(!this.isError) {
-                this.confirmForm64Page = false;
-                //this.fileErrorMessage = false;
-                
-                
-                //this.confirmBankDetailsPage = true;
-                this.confirmDrivingLicensePage = true;
-            }else {
-                this.showToast('Error', this.updateErrorMessage, 'error');
-            }
-              //console.log(' Data Updated-->');
-            //this.capturedFileFlag = false;
-            //this.uploadFileFlag = false;   
-            //this.uploadType = 'None';
-            //this.fileUploadType = '';
+            return tab;
+        });
+    }
 
-             //console.log(' this.fileErrorMessage-->', this.fileErrorMessage);
-            if(this.fileErrorMessage == false){
-                this.uploadAllFiles();
-                // this.uploadFiles = [...this.frontDocFiles, ...this.backDocFiles];
-                //  //console.log(' this.uploadFiles-->', this.uploadFiles);
-                // this.handleUpload()
-                //     .then(() => {
-                //          //console.log('Files uploaded successfully');
-                //         this.dispatchEvent(
-                //             new ShowToastEvent({
-                //                 title: 'Success',
-                //                 message: 'Images uploaded successfully.',
-                //                 variant: 'success'
-                //             })
-                //         );
-                //     })
-                //     .catch((error) => {
-                //         console.error('Error uploading files:', error.body.message);
-                //         this.dispatchEvent(
-                //             new ShowToastEvent({
-                //                 title: 'Error',
-                //                 message: 'Error uploading images: ' + error.body.message,
-                //                 variant: 'error'
-                //             })
-                //         );
-                //     });
-            }
-            // if(this.capturedFileFlag){
-            //     const imageDataList = this.capturedFiles.map(image => image.url);
-            //      //console.log('imageDataList',imageDataList);
-            //     uploadImages({ recordId: this.recordId, imageDataList: imageDataList })
-            //         .then(() => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Images uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch(error => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading images: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            //  //console.log(' this.profileFlag-->', this.profileFlag);
-            // if(this.profileFlag){
-            //      //console.log('profileFiles>>',this.profileFiles);
-            //     const dataList = this.profileFiles.map(image => image.url);
-            //      //console.log('dataList>>',this.profileFiles);
-            //      //console.log('dataList[0]>>',this.profileFiles[0]);
-            //     saveProfilePhoto({ recordId: this.recordId, base64Data: this.profileFiles[0].base64Data })
-            //         .then(() => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Profile uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch(error => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading profile: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            //  //console.log(' this.uploadFileFlag-->', this.uploadFileFlag);
-            // if(this.uploadFileFlag){
-            //     this.handleUpload()
-            //         .then(() => {
-            //              //console.log('Files uploaded successfully');
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Images uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch((error) => {
-            //             console.error('Error uploading files:', error.body.message);
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading images: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            if (childComp) {
-                childComp.resetFiles();
-            }
-            
-            
-        } 
-        
+
+    handleTabClick(event) {
+        const tabId = event.target.id.split('__item')[0];
+        this.activeTab = tabId;
+        this.updateTabSelection(tabId);
+    }
+
+    updateTabSelection(tabId) {
+        if (tabId === 'tab-default-1') {
+            this.tab1Selected = true;
+            this.tab1Class = 'slds-is-active';
+            this.tab2Class = '';
+            this.tab3Class = '';
+            this.tab2Selected = false;
+            this.tab3Selected = false;
+        } else if (tabId === 'tab-default-2') {
+            this.tab1Class = '';
+            this.tab2Class = 'slds-is-active';
+            this.tab3Class = '';
+            this.tab1Selected = false;
+            this.tab2Selected = true;
+            this.tab3Selected = false;
+        } else if (tabId === 'tab-default-3') {
+            this.tab1Class = '';
+            this.tab2Class = '';
+            this.tab3Class = 'slds-is-active';
+            this.tab1Selected = false;
+            this.tab2Selected = false;
+            this.tab3Selected = true;
+        }
+
+    }
+
+    handleVideoEnd() {
+        this.isButtonDisabled = false;
+    }
+
+    enableEditMode() {
+        this.editMode = false;
+    }
+
+    fetchData(name) {
+
+        if (name === 'addressLine1') {
+            fetchAddress({
+                    searchAddress: this.addressLine1
+                })
+                .then(result => {
+
+                    if (result.Results && result.Results.length > 0) {
+                        this.showCurrentAddress = true;
+                        this.currentAddressOptions = result.Results.map(item => {
+                            return {
+                                label: item.label,
+                                value: item.value
+                            };
+                        });
+                    } else {
+                        this.showCurrentAddress = false;
+                        this.currentAddressOptions = [];
+                        this.selectedCurrentAddress = '';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching address:', error);
+                });
+        } else if (name === 'previousAddressLine1') {
+            fetchAddress({
+                    searchAddress: this.previousAddressLine1
+                })
+                .then(result => {
+
+                    if (result.Results && result.Results.length > 0) {
+                        this.showPreviousAddress = true;
+                        this.previousAddressOptions = result.Results.map(item => {
+                            return {
+                                label: item.label,
+                                value: item.value
+                            };
+                        });
+                    } else {
+                        this.showPreviousAddress = false;
+                        this.previousAddressOptions = [];
+                        this.selectedPreviousAddress = '';
+                    }
+
+                })
+                .catch(error => {
+                    console.error('Error fetching address:', error);
+                });
+        }
+
     }
 
     //uploadde file to save 
     handleUpload() {
         try {
-             //console.log('this.recordId-->>',this.recordId);
             for (const file of this.uploadFiles) {
-               
-                let fileDocName = this.accountName + '_' +this.selectedRTWOption + ' '+  file.docType;
-                 //console.log('fileDocName==> ', fileDocName);
-                uploadFile({ parentId: this.recordId, fileName: fileDocName, base64Data: file.base64Data, contentType: file.fileType });
+
+                let fileDocName = this.accountName + '_' + this.selectedRTWOption + ' ' + file.docType;
+                let docType = null;
+                if (this.selectedRTWOption == 'DL') {
+                    if (file.docType == 'Front') {
+                        docType = 'Driving License Front';
+                    } else {
+                        docType = 'Driving License Back';
+                    }
+                } else {
+                    // if (file.docType == 'Front') {
+                    docType = 'Right To Work Front';
+                    // } else {
+                    //     docType = 'Right To Work Back';
+                    // }
+                }
+                uploadFile({
+                    parentId: this.recordId,
+                    fileName: fileDocName,
+                    base64Data: file.base64Data,
+                    contentType: file.fileType,
+                    docType: docType
+                });
+                this.rtwFilesUploded = true;
+                this.licenseFilesUploded = true;
+                this.showToast('Success', 'Files Uploaded Successfully', 'success');
+
+
             }
-            if(this.displayProfile.size > 0) {
+            if (this.displayProfile.size > 0) {
                 for (const file of this.displayProfile) {
-                    uploadFile({ parentId: this.recordId, fileName: "Profile Picture", base64Data: file.base64Data, contentType: file.contentType });
+                    let docType = 'Profile Picture';
+                    uploadFile({
+                        parentId: this.recordId,
+                        fileName: "Profile Picture",
+                        base64Data: file.base64Data,
+                        contentType: file.contentType,
+                        docType: docType
+                    });
                 }
             }
-            this.showToast('Success', 'Files Uploaded Successfully', 'success');
+            this.selectedRTWOption = null;
         } catch (error) {
+            this.rtwFilesUploded = false;
+            this.licenseFilesUploded = false;
             console.error('Error in handleUpload:', error.body.message);
         }
     }
-    
+
     showToast(title, message, variant) {
         const event = new ShowToastEvent({
             title: title,
@@ -1847,358 +2221,79 @@ export default class ConnectDetails extends LightningElement {
         this.dispatchEvent(event);
     }
 
-    // For Driving License
-    async callConfirmDrivingLicense(){
-        let errorFlag = false;
-        let errorMsg = '';
-       
-        
-
-        // Getting List From Child Comp.
-        const childComp = this.template.querySelector('c-image-capture');
-
-        
-
-        let allFieldsValid = true;
-        const inputFields = this.template.querySelectorAll('.licenseNumber,.pointOfLicense,.licenseExpiryDate,.typeOfLicense');
-        inputFields.forEach(inputField => {
-            // const value = inputField.value.trim(); // Remove leading and trailing spaces
-            let value = inputField.value;
-            // Exclude "nationality" field from trimming
-            if (!inputField.classList.contains('typeOfLicense')) {
-                value = value.trim(); // Remove leading and trailing spaces
-            }
-            inputField.value = value; // Update the input value without leading and trailing spaces
-            inputField.reportValidity(); // Report validity including the trimmed value
-            if (!inputField.checkValidity()) {
-                allFieldsValid = false;
-                inputField.focus(); // Set focus on the first invalid input field
-            }
-
-        });
-
-        // Checkbox Validation 
-        const checkboxes = this.template.querySelectorAll('.licenseCategory');
-        let isChecked = false;
-         //console.log('checkboxes-->', checkboxes);
-        // Check if any checkbox is checked
-        checkboxes.forEach(checkbox => {
-            // //console.log('checkbox-->', checkbox);
-           //  //console.log('checkbox.checked-->', checkbox.checked);
-            if (checkbox.checked) {
-                isChecked = true;
-            }
-        });
-         //console.log('isChecked-->', isChecked);
-        // If none are checked, show error message
-         //console.log('!isChecked-->', !isChecked);
-        this.showCboxCategoryError = !isChecked;
-         //console.log('this.showCboxCategoryError-->', this.showCboxCategoryError);
-
-       
-         //console.log('this.showCboxCategoryError- Confirm-->', this.showCboxCategoryError);
-        // if (!this.uploadFileFlag && !this.capturedFileFlag) {
-        //     this.fileErrorDLMessage = true;
-        //  }else {
-        //     this.fileErrorDLMessage = false;
- 
-        //  }
-        if(this.frontDocFiles.length == 0 || this.backDocFiles.length == 0){
-            this.fileErrorMessage = true;
-           // this.isProfileUploadOpned = true;
-         }else {
-            this.fileErrorMessage = false;
-           
-         }
-        // Check if all values in confirmRightToWorkDetails are not null or empty
-        if ( allFieldsValid && !this.fileErrorMessage && !this.showCboxCategoryError) {
-             //console.log('In IF -->');
-            this.collectDetails['lastConfirmStage'] = 'Driving License';
-            this.collectDetails['confirmDrivingLicenseDetails']=this.collectLicenseDetails;
-            //this.confirmForm64Page = false;
-            
-            
-            await this.updateConfirmDetails();
-            if(!this.isError) {
-                this.confirmBankDetailsPage = true;
-                this.confirmDrivingLicensePage = false;
-            }else {
-                this.showToast('Error', this.updateErrorMessage, 'error');
-            }
-
-            if(this.fileErrorMessage == false){
-                this.selectedRTWOption = 'DL';
-                this.uploadAllFiles();
-                
-            }
-            // if(this.capturedFileFlag){
-            //     const imageDataList = this.capturedFiles.map(image => image.url);
-            //      //console.log('imageDataList',imageDataList);
-            //     uploadImages({ recordId: this.recordId, imageDataList: imageDataList })
-            //         .then(() => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Images uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch(error => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading images: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            //  //console.log(' this.profileFlag-->', this.profileFlag);
-            // if(this.profileFlag){
-            //      //console.log('profileFiles>>',this.profileFiles);
-            //     const dataList = this.profileFiles.map(image => image.url);
-            //      //console.log('dataList>>',this.profileFiles);
-            //      //console.log('dataList[0]>>',this.profileFiles[0]);
-            //     saveProfilePhoto({ recordId: this.recordId, base64Data: this.profileFiles[0].base64Data })
-            //         .then(() => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Profile uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch(error => {
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading profile: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            // if(this.uploadFileFlag){
-            //     this.handleUpload()
-            //         .then(() => {
-            //              //console.log('Files uploaded successfully');
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Success',
-            //                     message: 'Images uploaded successfully.',
-            //                     variant: 'success'
-            //                 })
-            //             );
-            //         })
-            //         .catch((error) => {
-            //             console.error('Error uploading files:', error.body.message);
-            //             this.dispatchEvent(
-            //                 new ShowToastEvent({
-            //                     title: 'Error',
-            //                     message: 'Error uploading images: ' + error.body.message,
-            //                     variant: 'error'
-            //                 })
-            //             );
-            //         });
-            // }
-            
-            if (childComp) {
-                childComp.resetFiles();
-            }
-            
-        } 
-    }
-
-    uploadAllFiles(){
+    uploadAllFiles() {
         this.uploadFiles = [...this.frontDocFiles, ...this.backDocFiles];
-        this.backDocFiles = [];
-        this.frontDocFiles = [];
-         //console.log(' this.uploadFiles-->', this.uploadFiles);
-        this.handleUpload()
-            .then(() => {
-                 //console.log('Files uploaded successfully');
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: 'Success',
-                        message: 'Images uploaded successfully.',
-                        variant: 'success'
-                    })
-                );
-            })
-            .catch((error) => {
-                console.error('Error uploading files:', error.body.message);
-                this.dispatchEvent(
-                    new ShowToastEvent({
-                        title: 'Error',
-                        message: 'Error uploading images: ' + error.body.message,
-                        variant: 'error'
-                    })
-                );
-            });
+        //this.backDocFiles = [];
+        //this.frontDocFiles = [];
+        this.handleUpload();
     }
 
-    async callConfirmBankDetails(){
-        // const isIsuredCorrect = [...this.template.querySelectorAll('.accountNameValid,.accountNoValid,.sortCodeValid')]
-        // .reduce((validSoFar, inputField) => {
-        //     inputField.reportValidity();
-        //     if (!inputField.checkValidity()) {
-                
-        //         inputField.focus(); // Set focus on the first invalid input field
-        //     }
-        //     return validSoFar && inputField.checkValidity();
-        // }, true);
-
-        let allFieldsValid = true;
-
-        const inputFields = this.template.querySelectorAll('.accountNameValid,.accountNoValid,.sortCodeValid,.bankWithNameValid');
-
-        inputFields.forEach(inputField => {
-            const value = inputField.value.trim(); // Remove leading and trailing spaces
-            inputField.value = value; // Update the input value without leading and trailing spaces
-            inputField.reportValidity(); // Report validity including the trimmed value  
-
-            if (!inputField.checkValidity()) {
-                allFieldsValid = false;
-                inputField.focus(); // Set focus on the first invalid input field
-            }
-        });
-        if (allFieldsValid) 
-        {
-            this.collectDetails['lastConfirmStage'] = 'Bank Details';
-            
-            
-            this.collectDetails['confirmBankDetails']=this.collectBankDetails;
-            // this.showCongratsImg = true;
-            await this.updateConfirmDetails();
-            if(!this.isError) {
-                this.confirmBankDetailsPage = false; 
-                this.congratulationsPage = true;
-            }else {
-                this.showToast('Error', this.updateErrorMessage, 'error');
-            }
-        }
-    }
-    
-
-    onchangeConfirmSave(event) {
-        this.collectDetails[event.target.name] = event.target.value.trim();
-        let name = event.target.name;
-        if(name == 'signOffersNews' || name == 'GDPRStatement'){
-            this.collectDetails[event.target.name] = event.target.checked;   
-        }
-         //console.log('current collectDetails:-- ', this.collectDetails);
-    }
-
-    updateConfirmDetails(){
+    updateConfirmDetails() {
         this.spinner = true;
-         //console.log('collectDetails:-- ', this.collectDetails);
-        return updateDetails({outputMap:JSON.stringify(this.collectDetails)})
+
+        return updateDetails({
+                outputMap: JSON.stringify(this.collectDetails)
+            })
             .then((response) => {
-                 //console.log('after Update response:--', response);
                 this.spinner = false;
                 this.isError = false;
-                
+
             })
             .catch((error) => {
-                 //console.log('Error:', error);
                 this.spinner = false;
-                console.log('Error: medssage', error.body.pageErrors[0].message);
                 this.updateErrorMessage = error.body.pageErrors[0].message;
                 this.isError = true;
             });
     }
 
-    clickFrontBackUpload(event){
+    clickFrontBackUpload(event) {
         this.isProfileUploadOpned = true;
         this.showImageCaptureModal = true;
         this.showFileUploadModal = true;
-        this.showProfileUploadModal =false;
+        this.showProfileUploadModal = false;
         this.isFileModuleError = false;
         this.fileModuleError = '';
-        
+        let uploadType = event.target.dataset.uploadtype;
+        this.documentUploadType = event.target.dataset.uploadtype;
+        if (uploadType == 'RTW') {
+            this.showFrontBackRadioBtn = false;
+        } else {
+            this.showFrontBackRadioBtn = true;
+        }
+
     }
-    clickProfileUpload(event){
+    clickProfileUpload(event) {
         this.isProfileUploadOpned = true;
         this.showImageCaptureModal = false;
         this.showFileUploadModal = false;
-        this.showProfileUploadModal =true;
-        this.fileErrorMessage = false;
+        this.showProfileUploadModal = true;
+        //this.fileErrorMessage = false;
+        this.isRtwDocError = false;
+        this.isProfilePicError = false;
+        this.isDlDocError = false;
+        //this.showFrontBackRadioBtn = false;
 
-        
     }
 
-    handleFileCancel(event){
-         //console.log('this.uploadType1-->>', this.uploadType);
+    handleFileCancel(event) {
         this.uploadType = 'None';
-         //console.log('this.uploadType2-->>', this.uploadType);
         this.isProfileUploadOpned = false;
         this.fileUploadType = '';
-        
-        
-
-    }
-
-    onChangeUploadType(event){
-         //console.log('event.target.value-->>', event.target.value);
-        this.isProfileUploadOpned = false;
-        this.showImageCaptureModal = false;
-        this.showFileUploadModal = false;
-        this.showProfileUploadModal = false;
-
-        if(event.target.value == 'Upload Profile'){
-            this.isProfileUploadOpned = true;
-            this.showImageCaptureModal = false;
-            this.showFileUploadModal = false;
-            this.showProfileUploadModal = true;
-        }
-        else if(event.target.value == 'Capture Image'){
-            this.isProfileUploadOpned = true;
-            this.showImageCaptureModal = true;
-            this.showFileUploadModal = false;
-            this.showProfileUploadModal = false;
-        }
-        else if(event.target.value == 'Upload File'){
-            this.isProfileUploadOpned = true;
-            this.showImageCaptureModal = false;
-            this.showFileUploadModal = true;
-            this.showProfileUploadModal = false;
-        }
-           
-        
-         //console.log('this.showImageCaptureModal-->>', this.showImageCaptureModal);
-         //console.log('this.showFileUploadModal-->>', this.showFileUploadModal);
-         //console.log('this.showProfileUploadModal-->>', this.showProfileUploadModal);
-        this.uploadType = event.target.value;
-         //console.log('this.uploadType-->>', this.uploadType);
-
     }
 
     handleFileChange(event) {
         const file = event.target.files[0];
-         //console.log('file:', file);
-         //console.log('file.size:', file.size);
-         //console.log('Confition:', (file && file.size <= 2097152));
         if (file && file.size <= this.MAX_FILE_SIZE) { // Check file size under 5MB
             const reader = new FileReader();
-             //console.log('reader:', reader);
-            
-           // let fileContents = reader.result.split(',')[1];
-           //  //console.log('fileContents:', fileContents);
             reader.onload = () => {
                 this.displayProfile = [{
                     name: file.name,
                     url: reader.result,
                     base64Data: reader.result.split(',')[1],
                     id: Date.now(),
-                    contentType: file.type 
-                    //fileContent: fileContents
+                    contentType: file.type
                 }];
-                 //console.log('reader.result:', reader.result);
-                 //console.log('this.displayProfile-Inside:', this.displayProfile);
             };
-             //console.log('file- Inside:', file);
             reader.readAsDataURL(file);
         } else {
             this.dispatchEvent(
@@ -2209,7 +2304,6 @@ export default class ConnectDetails extends LightningElement {
                 })
             );
         }
-         //console.log('this.displayProfile:', this.displayProfile);
     }
 
     handleRemoveImage(event) {
@@ -2217,120 +2311,348 @@ export default class ConnectDetails extends LightningElement {
         this.displayProfile = [];
     }
 
-    handleSaveProfileFiles(event){
-        // Implement save functionality here
-         //console.log('Saving profile files', this.displayProfile);
+    handleSaveProfileFiles(event) {
         this.uploadFileFlag = false;
         this.profileFlag = false;
         this.capturedFileFlag = false;
-        
 
-
-         // Getting List From Child Comp.
+        // Getting List From Child Comp.
         const childComp = this.template.querySelector('c-image-capture');
 
-         if (childComp) {
-             // For Uploaded Files - Call the method on the child component to get the data
-            //  const data = childComp.getUploadDocs();
-            //  if (data) {
-            //       //console.log('Upload Files Data from child component:', data.uploadFiles.length);
-            //     if(data.uploadFiles.length > 0){
-                     
-            //           //console.log('Selected Files Data from child component:', data.uploadFiles);
-            //          this.uploadFileFlag = true;
-            //          this.uploadFiles = data.uploadFiles;
-            //     }
-            //  } else {
-            //       //console.log('No data returned from child component');
-            //  }
-             //console.log('this.showProfileUploadModal-->', this.showProfileUploadModal);
-            if (this.showProfileUploadModal){
-                // ForProfile Files - Call the method on the child component to get the data 
+        if (childComp) {
+            if (this.showProfileUploadModal) {
                 const profileData = childComp.getProfileDocs();
-                 //console.log('profileData-->', profileData);
                 if (profileData) {
-                     //console.log('ProfilePicLen:', profileData.profileFiles.length);
-                    if(profileData.profileFiles.length > 0){
-                            
-                         //console.log('ProfilePic:', profileData.profileFiles);
-                        //this.profileFlag = true;
+                    if (profileData.profileFiles.length > 0) {
                         this.profileFiles = profileData.profileFiles;
-                    }
-                    else{
+                    } else {
                         this.fileModuleError = 'Please Upload evidence';
                         this.isFileModuleError = true;
                         return;
                     }
                 } else {
-                     //console.log('No data returned from child component');
+                    console.log('No data returned from child component');
                 }
-            }
-            else{
+            } else {
                 const data = childComp.getUploadDocs();
-                 //console.log('data-->',data);
                 if (data) {
-
-                        // if ((data.uploadFrontFiles.length === 0 && data.capturedFrontFiles.length === 0) ||
-                        //     (data.uploadBackFiles.length === 0 && data.capturedBackFiles.length === 0)) {
-                        //     this.fileModuleError = 'Please Upload the related Front & Back Files';
-                        //     this.isFileModuleError = true;
-                        //     return;
-                        // }
-
-                         //console.log('data.uploadFrontFiles.length:', data.uploadFrontFiles.length);
-                         //console.log('data.capturedFrontFiles.length:', data.capturedFrontFiles.length);
-                        if (data.uploadFrontFiles.length > 0 || data.capturedFrontFiles.length > 0) {
-                            this.frontDocFiles = data.uploadFrontFiles.length > 0 ? data.uploadFrontFiles : data.capturedFrontFiles;
+                    if (data.uploadFrontFiles.length > 0 || data.capturedFrontFiles.length > 0) {
+                        this.frontDocFiles = data.uploadFrontFiles.length > 0 ? data.uploadFrontFiles : data.capturedFrontFiles;
+                        if (this.documentUploadType == 'RTW') {
+                            this.RTWFiles = this.frontDocFiles;
+                            this.showFrontBackRadioBtn = false;
                         } else {
-                            this.fileModuleError = 'Please Upload the related Front File';
-                            this.isFileModuleError = true;
-                            return;
+                            this.frontDLFiles = this.frontDocFiles;
                         }
-            
-                         //console.log('data.uploadBackFiles.length:', data.uploadBackFiles.length);
-                         //console.log('data.capturedBackFiles.length:', data.capturedBackFiles.length);
+
+
+                    } else {
+                        this.fileModuleError = 'Please Upload the related Front File';
+                        this.isFileModuleError = true;
+                        return;
+                    }
+                    if (this.showFrontBackRadioBtn && this.documentUploadType != 'RTW') {
                         if (data.uploadBackFiles.length > 0 || data.capturedBackFiles.length > 0) {
                             this.backDocFiles = data.uploadBackFiles.length > 0 ? data.uploadBackFiles : data.capturedBackFiles;
+                            this.backDLFiles = this.backDocFiles;
                         } else {
                             this.fileModuleError = 'Please Upload the related Back File';
                             this.isFileModuleError = true;
                             return;
                         }
-            
-                        
-                         //console.log('this.fileModuleError:', this.fileModuleError);
-                         //console.log('this.isFileModuleError:', this.isFileModuleError);
+                    } else {
+                        this.backDocFiles = [];
+                    }
                 } else {
-                     console.log('No data returned from child component');
+                    console.log('No data returned from child component');
                 }
             }
-            
+        } else {
+            console.log('Child component not found');
+        }
+        this.isProfileUploadOpned = false;
+        //this.fileErrorMessage = false;
+        this.isRtwDocError = false;
+        this.isProfilePicError = false;
+        this.isDlDocError = false;
+    }
 
-            
-             
-             /* -- UNUSED 020824 ----------------------------------------------------------------
-             // For Captured File - Call the method on the child component to get the data
-             const capturedData = childComp.getCapturedDocs();
-              //console.log('capturedData:', capturedData.capturedFiles);
-              //console.log('capturedData2:', capturedData.capturedFiles.length);
-             if (capturedData) {
-                  //console.log('Captured Files Data from child component:', capturedData.capturedFiles.length);
-                if(capturedData.capturedFiles.length > 0){
-                     
-                      //console.log('Selected Files Data from child component:', capturedData.capturedFiles);
-                     this.capturedFileFlag = true;
-                     this.capturedFiles = capturedData.capturedFiles;
+    callBackButton(event) {
+        this.spinner = true;
+        getSubContractorDetails({
+                email: this.email,
+                encryptedKey: this.encryptedKey
+            })
+            .then((response) => {
+
+                const parsedResponse = JSON.parse(response);
+                if (parsedResponse.scAccount.length !== 0) {
+                    let row = parsedResponse.scAccount[0];
+                    this.assignUpdatedData(row);
                 }
-             } else {
-                  //console.log('No data returned from child component');
-             }
-             */
-         } else {
-              console.log('Child component not found');
-         }
-         
-         this.isProfileUploadOpned = false;
-         
+            })
+            .catch((error) => {
+                console.log('Error:', error);
+                this.spinner = false;
+            });
+
+        let currentScreenName = event.target.name;
+        if (currentScreenName == 'profilePicture') {
+            this.confirmBasicDetailsPage = true;
+            this.confirmProfilePicture = false;
+        }
+        if (currentScreenName == 'identifiers') {
+            this.confirmProfilePicture = true;
+            this.confirmNationalInsurancePage = false;
+        }
+        if (currentScreenName == 'drivingLicence') {
+            this.confirmNationalInsurancePage = true;
+            this.confirmDrivingLicensePage = false;
+        }
+        if (currentScreenName == 'drivingLicenceUpload') {
+            this.confirmDrivingLicensePage = true;
+            this.confirmDLUploadPage = false;
+        }
+        if (currentScreenName == 'rtw') {
+            this.confirmDLUploadPage = true;
+            this.confirmForm64Page = false;
+        }
+        if (currentScreenName == 'rtwUpload') {
+            this.confirmForm64Page = true;
+            this.confirmRTWUploadPage = false;
+        }
+        if (currentScreenName == 'govtgateway') {
+            if (this.showFileUploadCombo) {
+                this.confirmRTWUploadPage = true;
+            } else {
+                this.confirmForm64Page = true;
+            }
+            this.confirmGovtGatewayDetailspage = false;
+        }
+        if (currentScreenName == 'addressDetails') {
+            this.confirmGovtGatewayDetailspage = true;
+            this.confirmAddressDetailsPage = false;
+        }
+        if (currentScreenName == 'emergencyDetails') {
+            this.confirmAddressDetailsPage = true;
+            this.confirmEmergencyContactpage = false;
+        }
+        if (currentScreenName == 'bankDetails') {
+            this.confirmEmergencyContactpage = true;
+            this.confirmBankDetailsPage = false;
+        }
+
+
+        this.spinner = false;
+    }
+
+    checkDuplicateAccount() {
+        this.showWelcomeScreen1 = false;
+        this.showWelcomeScreen2 = false;
+        const requestData = JSON.stringify({
+            Email__c: this.email,
+            Driving_Licence_Number__c: this.currentLicenceNumber,
+            National_Insurance_Number__c: this.currentNINumber
+        });
+        searchExistingAccounts({
+                requestData: requestData,
+                appId: this.recordId
+            })
+            .then((result) => {
+                if (result.duplicateFound == true || (result.matchedAccounts != null && result.matchedAccounts != undefined)) {
+                    this.isApplicationDuplicate = 'YES';
+                    this.duplicateAccountId = result.matchAccountId;
+                    this.showProductScreen = false;
+                    this.showWelcomeScreen2 = true;
+                } else if ((result.duplicateFound == false || result.duplicateFound == undefined) && (result.matchedAccounts == null || result.matchedAccounts == undefined)) {
+                    this.isApplicationDuplicate = 'NO';
+                    this.showProductScreen = true;
+                    this.showWelcomeScreen1 = true;
+                }
+
+            })
+            .catch((error) => {
+                console.error(error);
+                this.showToast('Error', error.body?.message || 'Unknown error', 'error');
+            });
+    }
+
+    createAccountRecord() {
+        inserAccount({
+                applicationId: this.recordId,
+                accountId: this.duplicateAccountId
+            })
+            .then(() => {
+                this.confirmServiceTermsDetailsPage = false;
+                this.congratulationsPage = true;
+                this.spinner = false;
+            })
+            .catch(error => {
+                console.error(error);
+                this.showToast('Error', error.body?.message || 'Unknown error', 'error');
+            });
+    }
+
+    // async createAccountRecord() {
+    //     try {
+    //         await inserAccount({ applicationId: this.recordId, accountId: this.duplicateAccountId });
+    //         this.confirmServiceTermsDetailsPage = false;
+    //         this.congratulationsPage = true;
+    //         this.spinner = false;
+    //     } catch (error) {
+    //         console.error(error);
+    //         this.showToast('Error', error.body?.message || 'Unknown error', 'error');
+    //     }
+    // }
+
+    updateAssociationRecord() {
+        this.spinner = true;
+        updateAssociation({
+                applicationId: this.recordId
+            })
+            .then(() => {
+                this.confirmServiceTermsDetailsPage = false;
+                this.congratulationsPage = true;
+                this.spinner = false;
+            })
+            .catch(error => {
+                console.error(error);
+                this.showToast('Error', error.body?.message || 'Unknown error', 'error');
+            });
+    }
+
+    assignUpdatedData(rowData) {
+
+        //this.fileErrorMessage = false;
+        this.editMode = true;
+        this.firstName = rowData.First_Name__c ? rowData.First_Name__c : '';
+        this.lastName = rowData.Last_Name__c ? rowData.Last_Name__c : '';
+        this.email = rowData.Email__c ? rowData.Email__c : '';
+        this.phone = rowData.Phone__c != null ? rowData.Phone__c.replace('+44', '') : '';
+        this.preferredLanguage = rowData.Preffered_Language__c ? rowData.Preffered_Language__c : '';
+        this.cortexNumber = rowData.Amazon_Cortex_Number__c ? rowData.Amazon_Cortex_Number__c : '';
+
+        this.nationality = rowData.Nationality__c ? rowData.Nationality__c : '';
+        this.dateOfBirth = rowData.Date_of_Birth__c ? rowData.Date_of_Birth__c : '';
+        this.nationalInsNumber = rowData.National_Insurance_Number__c ? rowData.National_Insurance_Number__c : '';
+
+        this.typeOfLicense = rowData.Type_of_licence__c ? rowData.Type_of_licence__c : '';
+        this.licenseNumber = rowData.Driving_Licence_Number__c ? rowData.Driving_Licence_Number__c : '';
+        this.licenseExpiryDate = rowData.Driving_Licence_Expiry_Date__c ? rowData.Driving_Licence_Expiry_Date__c : '';
+        this.pointOfLicense = rowData.Points_on_Licence__c ? rowData.Points_on_Licence__c : '';
+        if (rowData.Additional_licence_categories__c != null) {
+            const selectedValues = rowData.Additional_licence_categories__c ?
+                rowData.Additional_licence_categories__c.split(';') : [];
+            this.licenseCategory_option = this.licenseCategory_option.map(item => {
+                return {
+                    ...item,
+                    checked: selectedValues.includes(item.value)
+                };
+            });
+        }
+        this.citi_Immi_status = rowData.Citizenship_Immigration_status__c ? rowData.Citizenship_Immigration_status__c : '';
+        this.rtwDoc = rowData.Right_to_work_document__c ? rowData.Right_to_work_document__c : '';
+        this.settledStatus = rowData.Settled_Status__c ? rowData.Settled_Status__c : '';
+        this.dateOfEntry = rowData.Date_of_Entry__c ? rowData.Date_of_Entry__c : '';
+        this.expiryDate = rowData.RTW_Expiry_Date__c ? rowData.RTW_Expiry_Date__c : '';
+        this.accessCode = rowData.Access_Code__c ? rowData.Access_Code__c : '';
+        this.biometricEvidence = rowData.Biometric_Evidence__c ? rowData.Biometric_Evidence__c : '';
+
+        if (this.citi_Immi_status != null) {
+            if (this.citi_Immi_status == 'EU/EEA/Swiss Citizen') {
+                this.citizenshipIsEEU = true;
+                this.isRTWDoc = false;
+                this.showFileUploadCombo = false;
+                this.showAccessCode = false;
+                this.showRTWExpiryDate = false;
+
+            } else {
+                this.citizenshipIsEEU = false;
+                this.isRTWDoc = true;
+                this.showFileUploadCombo = false;
+                this.showAccessCode = false;
+
+                if (this.rtwDoc != null) {
+                    if (this.rtwDoc == 'British passport') {
+                        this.selectedRTWOption = 'Passport';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'British Birth or Adoption Certificate') {
+                        this.selectedRTWOption = 'Adoption';
+                        this.showRTWExpiryDate = false;
+                    } else if (this.rtwDoc == 'Naturalisation') {
+                        this.selectedRTWOption = 'Naturalisation';
+                        this.showRTWExpiryDate = false;
+                    } else if (this.rtwDoc == 'Work Visa') {
+                        this.selectedRTWOption = 'Visa';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'Work Permit') {
+                        this.selectedRTWOption = 'Permit';
+                        this.showRTWExpiryDate = true;
+                    } else if (this.rtwDoc == 'Other') {
+                        this.selectedRTWOption = 'Other';
+                        this.showRTWExpiryDate = true;
+                    }
+                    this.showFileUploadCombo = true;
+                }
+            }
+        }
+
+
+        if (this.biometricEvidence != null && this.biometricEvidence != '') {
+            if (this.biometricEvidence == 'Yes') {
+                this.showFileUploadCombo = true;
+                this.showAccessCode = false;
+                this.selectedRTWOption = 'Biometric';
+            } else {
+                this.showFileUploadCombo = false;
+                this.showAccessCode = true;
+            }
+        }
+
+
+
+        this.bankAccountName = rowData.Bank_Account_Name__c ? rowData.Bank_Account_Name__c : '';
+        this.bankAccountNo = rowData.Bank_Account_No__c ? rowData.Bank_Account_No__c : '';
+        this.sortCode = rowData.Sort_Code__c ? rowData.Sort_Code__c : '';
+        this.bankWithName = rowData.Who_do_you_bank_with__c ? rowData.Who_do_you_bank_with__c : '';
+
+
+        this.uniqueTaxRefNumber = rowData.Do_You_Have_Unique_Tax_Reference_Number__c ? rowData.Do_You_Have_Unique_Tax_Reference_Number__c : '';
+        this.URTNumberEntry = rowData.URT_Number_Entry__c ? rowData.URT_Number_Entry__c : '';
+        this.VATNumber = rowData.Do_You_Have_VAT_Number__c ? rowData.Do_You_Have_VAT_Number__c : '';
+        this.VATNumberEntry = rowData.VAT_Registration_Number__c ? rowData.VAT_Registration_Number__c : '';
+        this.KnowGovtGatewayDetails = rowData.know_Govt_Gateway_details__c ? rowData.know_Govt_Gateway_details__c : '';
+        this.govtGatewayUsername = rowData.Govt_Gateway_Username__c ? rowData.Govt_Gateway_Username__c : '';
+        this.govtGatewayPassword = rowData.Govt_Gateway_Password__c ? rowData.Govt_Gateway_Password__c : '';
+
+
+        this.EmergencyContactName = rowData.Emergency_Contact_Name__c ? rowData.Emergency_Contact_Name__c : '';
+        this.EmergencyContactRelation = rowData.Emergency_Contact_Relationship__c ? rowData.Emergency_Contact_Relationship__c : '';
+        this.EmergencyContactNumber = rowData.Emergency_Contract_Telephone_Number__c ? rowData.Emergency_Contract_Telephone_Number__c.replace('+44', '') : '';
+
+
+        this.addressLine1 = rowData.Address_Line_1__c ? rowData.Address_Line_1__c : '';
+        this.addressLine2 = rowData.Address_Line_2__c ? rowData.Address_Line_2__c : '';
+        this.town = rowData.Town__c ? rowData.Town__c : '';
+        this.country = rowData.Country__c ? rowData.Country__c : '';
+        this.postCode = rowData.Postcode__c ? rowData.Postcode__c : '';
+
+        this.previousAddressLine1 = rowData.Previous_Address_Line_1__c ? rowData.Previous_Address_Line_1__c : '';
+        this.previousAddressLine2 = rowData.Previous_Address_Line_2__c ? rowData.Previous_Address_Line_2__c : '';
+        this.previousTown = rowData.Previous_Town__c ? rowData.Previous_Town__c : '';
+        this.previousCountry = rowData.Previous_Country__c ? rowData.Previous_Country__c : '';
+        this.previousPostCode = rowData.Previous_Postcode__c ? rowData.Previous_Postcode__c : '';
+        this.dateSCMoved = rowData.Date_Moved_to_Current_Address__c ? rowData.Date_Moved_to_Current_Address__c : '';
+        if (rowData.Date_Moved_to_Current_Address__c != null) {
+            const threeYearsAgo = new Date();
+            threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
+            if (rowData.Date_Moved_to_Current_Address__c >= threeYearsAgo) {
+                this.previosAddressVisible = false;
+            } else {
+                this.previosAddressVisible = true;
+            }
+        }
+
     }
 
 }

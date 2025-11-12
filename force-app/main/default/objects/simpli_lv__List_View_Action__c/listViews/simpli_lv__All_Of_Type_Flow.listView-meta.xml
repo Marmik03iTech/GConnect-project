@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>simpli_lv__All_Of_Type_Flow</fullName>
+    <columns>NAME</columns>
+    <columns>simpli_lv__Label__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>simpli_lv__Selected_Record_Visibility__c</columns>
+    <columns>simpli_lv__Apex_Class_Name__c</columns>
+    <columns>simpli_lv__Object_Type__c</columns>
+    <columns>simpli_lv__Is_Active__c</columns>
+    <columns>simpli_lv__Permissions__c</columns>
+    <columns>simpli_lv__Flow_API_Name__c</columns>
+    <columns>simpli_lv__Flow_Frame_Height__c</columns>
+    <columns>simpli_lv__Flow_Frame_Width__c</columns>
+    <columns>simpli_lv__Flow_Type__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>simpli_lv__Is_Flow__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>All Of Type Flow</label>
+</ListView>

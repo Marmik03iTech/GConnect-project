@@ -3,7 +3,6 @@
     <fullName>aedCn7__CL_VAT_Financial_Year__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <label>Financial Year</label>
     <referenceTo>aed0n7__Financial_Year__c</referenceTo>
     <relationshipLabel>Flat Rate Tax Period</relationshipLabel>

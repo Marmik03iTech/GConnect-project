@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Style Decoration --></label>
+    <name>simpli_lv__Style_Decoration__c</name>
+    <picklistValues>
+        <masterLabel>Line through</masterLabel>
+        <translation><!-- Line through --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Overline</masterLabel>
+        <translation><!-- Overline --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Underline</masterLabel>
+        <translation><!-- Underline --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

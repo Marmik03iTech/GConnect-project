@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Identifies whether this action is a hyperlink. If this is checked an action parameter named &quot;URL&quot; must exist identifying the location that the user is sent to. --></help>
+    <label><!-- Is Hyperlink --></label>
+    <name>simpli_lv__Is_Hyperlink__c</name>
+</CustomFieldTranslation>

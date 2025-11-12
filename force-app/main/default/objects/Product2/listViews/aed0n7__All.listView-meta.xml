@@ -8,6 +8,7 @@
     <columns>aed0n7__Sales_VAT_Code__c</columns>
     <columns>aed0n7__Purchase_VAT_code__c</columns>
     <columns>aed0n7__Company__c</columns>
+    <columns>Hours__c</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>

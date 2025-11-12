@@ -2,8 +2,10 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>aed0n7__All</fullName>
     <columns>ACCOUNT.NAME</columns>
+    <columns>aed0n7__Email__c</columns>
     <columns>ACCOUNT.RECORDTYPE</columns>
     <columns>Generate_Product_Type__c</columns>
+    <columns>Main_Contractor__c</columns>
     <columns>SC_Product__c</columns>
     <columns>URT_Number_Entry__c</columns>
     <columns>Have_Tax_Reference_UTR_Number__c</columns>
@@ -11,10 +13,9 @@
     <columns>VAT_Number__c</columns>
     <columns>aed0n7__VAT_Treatment__c</columns>
     <columns>aed0n7__Bank_Account_Name__c</columns>
-    <columns>Bank_Account_Name__c</columns>
     <columns>SC_Status__c</columns>
     <columns>aed0n7__Company__c</columns>
-    <columns>Job_Title__c</columns>
+    <columns>aedCn7__VAT_Registered__c</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>

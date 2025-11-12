@@ -241,17 +241,26 @@
 .download:hover .button_title{
     color: #CFE5FA;
 }
+.onbording {
+    cursor: pointer !important;
+}
 .onbording .button_title{
     color: #9142B7;
 }
 .onbording:hover .button_title{
     color: #ECCFFA;
 }
+.dashboard {
+    cursor: pointer !important;
+}
 .dashboard .button_title{
     color: #53BD6A;
 }
 .dashboard:hover .button_title{
     color: #CFFAD8;
+}
+.reporting {
+    cursor: pointer !important;
 }
 .reporting .button_title{
     color: #666EC9;

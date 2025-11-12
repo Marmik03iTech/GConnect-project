@@ -3,7 +3,6 @@
     <fullName>aed0n7__Sales_Recurring_sales_invoices__c</fullName>
     <defaultValue>false</defaultValue>
     <deprecated>false</deprecated>
-    <externalId>false</externalId>
     <fieldManageability>DeveloperControlled</fieldManageability>
     <label>Sales-Recurring sales invoices</label>
     <type>Checkbox</type>
