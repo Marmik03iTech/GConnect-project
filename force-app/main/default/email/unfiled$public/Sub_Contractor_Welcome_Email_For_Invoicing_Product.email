@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template</title>
+</head>
+
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+    <table cellpadding="0" cellspacing="0" width="100%" style="background-color: #F5E1DC;">
+        <tr>
+            <td align="center">
+                <table cellpadding="0" cellspacing="0" width="800" style="background-color: white; padding: 30px;">
+
+                    <tr>
+                        <td style=" font-weight: bold;">
+                            <div>
+                                Dear {!Application__c.First_Name__c},
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="margin-top: 20px;">Thank you for choosing Generate Connect and for choosing our GConnect Accountancy product.</div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="margin-top: 20px;margin-bottom: 15px;">For your reference, please note your Generate Connect reference number: <span
+                                    style="color:orange">{!Application__c.G_Number__c}<span>.
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="margin-top: 30px;">As part of our commitment to support your self-employed journey, here's what we will manage for you:
+                            </div>
+                            <div>
+                                <ul>
+                                    <li>Raise your weekly invoices to your Main Contractor.</li>
+                                    <li>Set up and manage your account, ensuring you receive financial statements
+                                        quarterly.</li>
+                                    <li>Register for self-assessment to keep you compliant with HMRC requirements
+                                        Submit your self-employment tax returns accurately and on time.</li>
+                                    <li>Liaise with HMRC on your behalf to ensure all communications are handled professionally.</li>
+                                    <li>File your expenses effectively to maximise your tax efficiency.</li>
+                                </ul>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div style="margin-top: 20px;">We look forward to working with you, helping you focus more on your business and less on the paperwork.
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="margin-top: 20px;margin-bottom: 20px;">
+                                Best regards,
+                                <br>
+                                The Generate Connect Team
+                                <br />
+                                support@generateconnect.co.uk
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="text-align: center;">
+                            <div style="margin-top: 30px;"> Powered by</div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; ">
+                            <div style="margin-top: 20px;margin-bottom: 20px;"></div>
+                            <img alt="Connect Logo"
+                                src="https://inspiration-customer-3409--dev.sandbox.my.salesforce.com/sfc/dist/version/download/?oid=00D26000000HyLd&ids=068260000032s5OAAQ&d=/a/26000000DpjO/67IZP73mPJ7XIThFJfvWYTjp.BxWkzFTKLkP6Hm1Yik&operationContext=DELIVERY&viewId=05H26000000FMOtEAO&dpt="
+                                width="200">
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

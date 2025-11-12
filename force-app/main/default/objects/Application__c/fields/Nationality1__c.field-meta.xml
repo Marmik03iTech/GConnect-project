@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nationality1__c</fullName>
+    <label>Nationality1</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>U.S</fullName>
+                <default>false</default>
+                <label>U.S</label>
+            </value>
+            <value>
+                <fullName>U.K</fullName>
+                <default>false</default>
+                <label>U.K</label>
+            </value>
+            <value>
+                <fullName>India</fullName>
+                <default>false</default>
+                <label>India</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

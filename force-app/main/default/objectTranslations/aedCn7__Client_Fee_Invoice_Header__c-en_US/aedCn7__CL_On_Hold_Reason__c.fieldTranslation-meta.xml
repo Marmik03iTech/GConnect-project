@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- On Hold Reason --></label>
+    <name>aedCn7__CL_On_Hold_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Credit Dispute</masterLabel>
+        <translation><!-- Credit Dispute --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delivery Dispute</masterLabel>
+        <translation><!-- Delivery Dispute --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Applicable</masterLabel>
+        <translation><!-- Not Applicable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quantity Dispute</masterLabel>
+        <translation><!-- Quantity Dispute --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Referred to Debt Collectors</masterLabel>
+        <translation><!-- Referred to Debt Collectors --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Referred to Lawyers</masterLabel>
+        <translation><!-- Referred to Lawyers --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

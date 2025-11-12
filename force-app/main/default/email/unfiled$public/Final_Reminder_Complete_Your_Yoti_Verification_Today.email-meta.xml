@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Final Reminder: Complete Your Yoti Verification Today</name>
+    <style>none</style>
+    <subject>Final Reminder: Complete Your Yoti Verification Today</subject>
+    <textOnly>Complete Your Yoti Registration Email Template
+
+Hi {!YotiIDV__IDV_Session__c.Account_First_Name__c},
+
+This is your final reminder to complete your Yoti registration for AML and KYC checks. Without this, we won’t be able to fully activate your account. Please have your ID and proof of address ready.
+
+Documents needed:
+
+- Passport, Driving Licence, or National ID for identity verification.
+
+- Council Tax Bill, Utility Bill, Phone Bill, or Bank Statement for address verification.
+
+Complete the process now using this link:  {!YotiIDV__IDV_Session__c.YotiIDV__Session_URL__c}
+
+If you need any support, don’t hesitate to contact us.
+
+Thank you,
+
+The Generate Connect Team
+
+Generate Connect
+
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

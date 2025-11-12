@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This Email Used for send Dynamic Email to Selected Client Account</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Client Account Email</name>
+    <style>none</style>
+    <subject>Welcome to Generate Connect</subject>
+    <textOnly>Email Template
+
+Greetings {!AccountName},
+Welcome to Generate Connect, and thank you for choosing us!
+{!emailBody}
+Best regards,
+The Generate Connect Team
+support@generateconnect.co.uk
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

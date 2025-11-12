@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template</title>
+  </head>
+  <body style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+    <table cellpadding="0" cellspacing="0" width="100%" style="background-color: #F5E1DC;">
+      <tr>
+        <td align="center">
+          <table cellpadding="0" cellspacing="0" width="800" style="background-color: white; padding: 30px;">
+
+            <tr>
+              <td style=" font-weight: bold;">
+                <div >
+                  <b> Dear {!AccountName},</b>
+                </div>
+
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="margin-top: 20px;">We have attempted to register you for a Unique Taxpayer Reference (UTR) with HMRC. However, the information provided does not match HMRC’s records for the National Insurance Number submitted.</div>
+
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="margin-top: 20px;">To proceed, please confirm the following details:
+                </div>
+                <div>
+                  <ul>
+                    <li>Title (Mr, Mrs, Miss)</li>
+                    <li>Full legal name</li>
+                    <li>Date of birth</li>
+                    <li>Current address & previous address</li>
+                    <li>National Insurance Number</li>
+                  </ul>
+                </div>
+
+              </td>
+            </tr>
+
+            <tr>
+              <td >
+                <div><b>Additionally, if you already have a Unique Taxpayer Reference (UTR), please urgently provide it to us.</b>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="margin-top: 20px;margin-bottom: 20px;">
+                  Kind regards,
+                  <br>
+                  Generate Connect
+
+                </div>
+
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+
+  </body>
+</html>

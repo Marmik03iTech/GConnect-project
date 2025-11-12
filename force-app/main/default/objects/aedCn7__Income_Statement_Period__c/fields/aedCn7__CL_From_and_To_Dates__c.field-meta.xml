@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_From_and_To_Dates__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>LPAD(TEXT(DAY(aedCn7__CL_From_Date__c )),2,&quot;0&quot;)&amp;&quot;/&quot;&amp;LPAD(TEXT(MONTH(aedCn7__CL_From_Date__c )),2,&quot;0&quot;)&amp;&quot;/&quot;&amp;TEXT(YEAR(aedCn7__CL_From_Date__c ))&amp;&quot; - &quot;&amp;
+ 
+LPAD(TEXT(DAY(aedCn7__CL_To_Date__c )),2,&quot;0&quot;) &amp;&quot;/&quot;&amp;LPAD(TEXT(MONTH(aedCn7__CL_To_Date__c )),2,&quot;0&quot;)&amp;&quot;/&quot;&amp;TEXT(YEAR(aedCn7__CL_To_Date__c ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>From and To Dates</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

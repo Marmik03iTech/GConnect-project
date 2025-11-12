@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Period__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Period</label>
+    <referenceTo>aed0n7__Period__c</referenceTo>
+    <relationshipLabel>Scheduled Sales Invoice Headers</relationshipLabel>
+    <relationshipName>Scheduled_Sales_Invoice_Headers</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

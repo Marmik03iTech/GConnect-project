@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>UTR Email - More Information Required</name>
+    <style>none</style>
+    <subject>UTR Registration Issue - More Information Required</subject>
+    <textOnly>Email Template
+
+Dear {!AccountName},
+We have attempted to register you for a Unique Taxpayer Reference (UTR) with HMRC. However, the information provided does not match HMRC’s records for the National Insurance Number submitted.
+To proceed, please confirm the following details:
+
+Title (Mr, Mrs, Miss)
+Full legal name
+Date of birth
+Current address &amp; previous address
+National Insurance Number
+
+Additionally, if you already have a Unique Taxpayer Reference (UTR), please urgently provide it to us.
+Kind regards,
+Generate Connect</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

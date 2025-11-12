@@ -1,0 +1,55 @@
+<apex:page docType="html-5.0" standardController="Account" extensions="clientKWFromAccBulkPost" recordSetVar="siList">
+    <apex:form >
+	<apex:pageBlock >
+    	<apex:pageBlockTable value="{!selected}" var="trans">
+            <apex:column value="{!trans.Name}"/>
+            <apex:column value="{!selectedAmount}"/>
+    	</apex:pageBlockTable>
+        <br/><br/>
+        <div align="center">
+          
+                <table>
+                    <tr>
+                        <td>
+                            <center>Payment Date: &nbsp; &nbsp; <apex:input type="date" value="{!selectedDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                               Bank Account: &nbsp; &nbsp;
+                                      <apex:selectList value="{!selectedPicklistValue}" size="1" required="true">
+                                        <apex:selectOptions value="{!items}"/>
+                                    </apex:selectList>
+                               Withdrawal Description: &nbsp; &nbsp; <apex:input type="text" value="{!selectedJournalDescription}" required="true"/> <p/>&nbsp; &nbsp; &nbsp; &nbsp;
+                                
+        					<br/>
+                           	<apex:commandButton value="Create" action="{!generateKW}" oncomplete="showSuccessToast()"/>
+                           </center>
+                            <script>
+                                function showSuccessToast(){
+                                    sforce.one.showToast({
+                                        "title": "Success!",
+                                        "message":  "{!siCount} Remittances created.",
+                                        "type": "Success"
+                                    });
+                                    window.history.back();
+                                }
+                            </script>
+
+                            <!-- Error Handling -->
+                            <apex:outputPanel rendered="{!isErrorReturn}">
+                                <script>
+                                    function showErrorToast(){
+                                        sforce.one.showToast({
+                                            "title": "Error!",
+                                            "message":   'Error',
+                                            "type": "Error"
+                                        });
+                                    }
+                                </script>
+                            </apex:outputPanel>
+                        </td>
+                    </tr>
+                </table>
+           
+        </div>
+	</apex:pageBlock>
+        </apex:form>
+    
+</apex:page>

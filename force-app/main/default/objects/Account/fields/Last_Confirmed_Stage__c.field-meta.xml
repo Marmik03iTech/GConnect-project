@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Confirmed_Stage__c</fullName>
+    <label>Last Confirmed Stage</label>
+    <required>true</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sign Up</fullName>
+                <default>true</default>
+                <label>Sign Up</label>
+            </value>
+            <value>
+                <fullName>Basic Details</fullName>
+                <default>false</default>
+                <label>Basic Details</label>
+            </value>
+            <value>
+                <fullName>Address Details</fullName>
+                <default>false</default>
+                <label>Address Details</label>
+            </value>
+            <value>
+                <fullName>Emergency Contact</fullName>
+                <default>false</default>
+                <label>Emergency Contact</label>
+            </value>
+            <value>
+                <fullName>GovtGateway Details</fullName>
+                <default>false</default>
+                <label>GovtGateway Details</label>
+            </value>
+            <value>
+                <fullName>Profile Picture</fullName>
+                <default>false</default>
+                <label>Profile Picture</label>
+            </value>
+            <value>
+                <fullName>Right To Work</fullName>
+                <default>false</default>
+                <label>Right To Work</label>
+            </value>
+            <value>
+                <fullName>Driving License</fullName>
+                <default>false</default>
+                <label>Driving License</label>
+            </value>
+            <value>
+                <fullName>Bank Details</fullName>
+                <default>false</default>
+                <label>Bank Details</label>
+            </value>
+            <value>
+                <fullName>Video</fullName>
+                <default>false</default>
+                <label>Video</label>
+            </value>
+            <value>
+                <fullName>Service Plan</fullName>
+                <default>false</default>
+                <label>Service Plan</label>
+            </value>
+            <value>
+                <fullName>Service AddOn Plan</fullName>
+                <default>false</default>
+                <label>Service AddOn Plan</label>
+            </value>
+            <value>
+                <fullName>Service Terms</fullName>
+                <default>false</default>
+                <label>Service Terms</label>
+            </value>
+            <value>
+                <fullName>Form 64</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Form 64</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

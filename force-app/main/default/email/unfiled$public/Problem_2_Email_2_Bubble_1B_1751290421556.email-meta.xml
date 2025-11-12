@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Problem 2 Bubble 1B</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Problem 2 - Email 2: Bubble 1B</name>
+    <relatedEntityType>aed0n7__Sales_Gain_Header__c</relatedEntityType>
+    <style>none</style>
+    <subject>The VAT Audit - Would You Pass?</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

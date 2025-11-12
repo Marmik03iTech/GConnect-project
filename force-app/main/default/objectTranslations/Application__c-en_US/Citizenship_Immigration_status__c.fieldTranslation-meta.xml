@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Citizenship/Immigration status --></label>
+    <name>Citizenship_Immigration_status__c</name>
+    <picklistValues>
+        <masterLabel>British passport/UK National</masterLabel>
+        <translation><!-- British passport/UK National --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EU/EEA/Swiss Citizen</masterLabel>
+        <translation><!-- EU/EEA/Swiss Citizen --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rest Of The World</masterLabel>
+        <translation><!-- Rest Of The World --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

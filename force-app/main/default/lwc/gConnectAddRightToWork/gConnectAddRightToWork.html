@@ -1,0 +1,136 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open add-rtw-modal">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header dialogueHeader">
+                <button class="close-button" onclick={closeModal}>×</button>
+                <h2 class="slds-text-heading_medium custom-header">Right To Work</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium ">
+                <div class="slds-grid slds-wrap form64Details">
+
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-combobox label="Citizenship status" class="citi_Immi_status" name="citi_Immi_status"
+                            value={citi_Immi_status} onchange={onChangeForm64Details} options={cIStatus_option}
+                            placeholder="Select" required="true"
+                            message-when-value-missing="Please select Citizenship status"></lightning-combobox>
+                    </div>
+                    <template if:true={isRTWDoc}>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                            <lightning-combobox label="Right To Work Document" class="rtwDoc" name="rtwDoc" value={rtwDoc}
+                                onchange={onChangeForm64Details} options={rtw_option} placeholder="Select" required="true"
+                                message-when-value-missing="Please select RTW Document"></lightning-combobox>
+                        </div>
+                    </template>
+                    <template if:true={showRTWExpiryDate}>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                            <lightning-input label="Expiry Date" class="expiryDate"
+                                message-when-value-missing="Please add Date of Expiry" required="true"
+                                placeholder="DD/MM/YYYY" date-style="short" type="date" name="expiryDate"
+                                onchange={onChangeForm64Details} max={maxDate} value={expiryDate}></lightning-input>
+                        </div>
+                    </template>
+                    <template if:true={citizenshipIsEEU}>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                            <lightning-input label="Date Of Entry" class="dateOfEntry"
+                                message-when-value-missing="Please add Date of Entry" required="true"
+                                placeholder="DD/MM/YYYY" date-style="short" type="date" name="dateOfEntry"
+                                onchange={onChangeForm64Details} max={maxDate} value={dateOfEntry}></lightning-input>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                            <lightning-combobox label="Settled status" class="settledStatus" name="settledStatus"
+                                value={settledStatus} onchange={onChangeForm64Details} options={settledStatus_option}
+                                placeholder="Select" required="true"
+                                message-when-value-missing="Please select Settled status"></lightning-combobox>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small biometric-radio">
+                            <lightning-radio-group label="Biometric Evidence" name="biometricEvidence"
+                                value={biometricEvidence} options={bioEvi_option} type="horizontal" 
+                                onchange={onChangeForm64Details} required="true"
+                                message-when-value-missing="Please add Sort Code"
+                                class="lightning-radio-online biometricEvidence"></lightning-radio-group>
+                            <div style="color: red;" if:true={showBioEviError}>Please select an option</div>
+                        </div>
+                    </template>
+                    <template if:true={showAccessCode}>
+                        <div
+                            class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                            <lightning-input label="Access Code" max-length="9" type="text" name="accessCode"
+                                class="accessCode" onchange={onChangeForm64Details} value={accessCode} required="true"
+                                message-when-value-missing="Please add Access Code"
+                                placeholder="984DZ5GHM"></lightning-input>
+                        </div>
+                    </template>
+                    <template if:true={showFileUploadCombo}>
+                        <div class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small"
+                            style="padding-top: 31px;">
+                            <lightning-button icon-name="utility:upload" variant="brand" class="fileBtn" name="uploadType"
+                                label="File Upload" onclick={clickFrontBackUpload}>
+                            </lightning-button>
+                            <div style="color: red;" if:true={fileErrorMessage}>Please upload RTW Document
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+            <footer class="slds-modal__footer dialogueFooter">
+                <div class="custom-button-group modal-footer">
+                    <button name="reject" class="custom-button cancel-button"  onclick={closeModal}>Cancel</button>
+                    <button name="validate" class="custom-button validate-button" onclick={callConfirmForm64}>Save</button>
+                </div>
+            </footer>
+        </div>
+        
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+    <template if:true={isProfileUploadOpned}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-7" class="fileUploadModal slds-modal slds-fade-in-open">
+            <div class="file_upload slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleFileCancel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-12" class="slds-text-heading_medium slds-hyphenate custom-header">Upload Documents</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-12">
+
+
+                    <div class="slds-grid slds-var-m-around_small">
+                        <div class="slds-col slds-size_6-of-6">
+                            <c-image-capture record-id={recordId} show-file-upload={showFileUploadModal}
+                                show-profile={showProfileUploadModal} show-capture-file={showImageCaptureModal}
+                                show-doc-error={isFileModuleError} show-error-message={fileModuleError}
+                                show-front-back-radio-btn={showFrontBackRadioBtn}>
+                            </c-image-capture>
+
+                        </div>
+                    </div>
+
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer deleteModal">
+                    <button class="slds-button slds-button_neutral cancel-button" onclick={handleFileCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand btncolor validate-button"
+                        onclick={handleSaveFiles}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

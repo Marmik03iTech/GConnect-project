@@ -1,0 +1,63 @@
+<template>
+    <div class="task-list-container">
+        <!-- Header Section -->
+        <div class="task-header">
+            <span class="taskTitle">Tasks List</span>
+            <span class="titleTotal"> {totalEngagedContractor} In Total</span>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" style={progressBarAllTask}></div> <!-- Example progress of 70% -->
+        </div>
+
+        <!-- Task Table Section -->
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>Task Name</th>
+                    <th>Task Type</th>
+                    <th>Overall Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={tasks} for:item="task">
+                    <tr key={task.id}>
+                        <td>
+                            <a href={task.link} class="task-link">{task.name}</a>
+                        </td>
+                        <td>{task.type}</td>
+                        <td>
+                            <div class="score-container">
+                                <div class="score-bar">
+                                    <div class="score-progress" style={task.progressStyle}></div>
+                                </div>
+                                <div class="mainprofilePicContainer">
+                                    <template if:true={task.value}>
+                                        <template for:each={task.profilePics} for:item="profileTask" for:index="index">
+                                            <div key={profileTask.id} class="profilePicContainer">
+                                                <template if:true={profileTask.ProfilePic}>
+                                                    <img class="profilePic" src={profileTask.ProfilePic} alt="Profile Picture"></img>
+                                                </template>
+
+                                                <template if:false={profileTask.ProfilePic}>
+                                                    <lightning-avatar class="profilePic" variant="circle" size="small"
+                                                        fallback-icon-name="standard:user"></lightning-avatar>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:false={task.hideMore}>
+                                                
+                                        <div class="score-value">{task.score}</div>
+                                        </template>
+
+                                    </template>
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</template>

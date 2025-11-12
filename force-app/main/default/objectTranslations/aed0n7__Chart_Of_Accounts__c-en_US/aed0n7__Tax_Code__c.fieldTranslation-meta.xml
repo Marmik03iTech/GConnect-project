@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Tax Code --></label>
+    <name>aed0n7__Tax_Code__c</name>
+    <picklistValues>
+        <masterLabel>5% (VAT on Expenses)</masterLabel>
+        <translation><!-- 5% (VAT on Expenses) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>P1 Standard Rate Purchases</masterLabel>
+        <translation><!-- P1 Standard Rate Purchases --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>P2 Exempt Expenses</masterLabel>
+        <translation><!-- P2 Exempt Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>S1 Standard Rate Sales</masterLabel>
+        <translation><!-- S1 Standard Rate Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>X No-VAT</masterLabel>
+        <translation><!-- X No-VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Zero Rated Expenses</masterLabel>
+        <translation><!-- Zero Rated Expenses --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

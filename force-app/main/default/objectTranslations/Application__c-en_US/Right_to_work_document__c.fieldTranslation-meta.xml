@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Right to work document --></label>
+    <name>Right_to_work_document__c</name>
+    <picklistValues>
+        <masterLabel>Biometric Evidence</masterLabel>
+        <translation><!-- Biometric Evidence --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>British Birth or Adoption Certificate</masterLabel>
+        <translation><!-- British Birth or Adoption Certificate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>British passport</masterLabel>
+        <translation><!-- British passport --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Naturalisation</masterLabel>
+        <translation><!-- Naturalisation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Work Permit</masterLabel>
+        <translation><!-- Work Permit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Work Visa</masterLabel>
+        <translation><!-- Work Visa --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

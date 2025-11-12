@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Sub Contractor Email</name>
+    <style>none</style>
+    <subject>Action Required: Please Complete Your Onboarding with {!Application__c.Main_Contractor_Name__c}</subject>
+    <textOnly>Document
+
+Dear {!Account.First_Name__c}
+Excited to have you on the {!Account.Name} team!
+To complete your onboarding and ensure you&apos;re rewarded for your hard work, please complete our short setup process and payment details setup.
+Complete your onboarding
+What&apos;s Needed from You?
+1) Complete Your Onboarding: Just a few quick steps to introduce you to our system.
+2) Set Up Your Payment Details: So we can ensure you&apos;re paid promptly and securely for your services.
+Welcome to the team!
+Best regards,
+The {!Account.Name} Onboarding Team
+Complete your onboarding
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

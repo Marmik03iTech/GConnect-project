@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Defines where the Nominal Code will be grouped within the Financial Reports --></help>
+    <label><!-- Standard Grouping --></label>
+    <name>aed0n7__Standard_Grouping__c</name>
+    <picklistValues>
+        <masterLabel>Cost of Sales</masterLabel>
+        <translation><!-- Cost of Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Current Asset</masterLabel>
+        <translation><!-- Current Asset --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Current Liability</masterLabel>
+        <translation><!-- Current Liability --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Equity &amp; Reserves</masterLabel>
+        <translation><!-- Equity &amp; Reserves --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fixed Asset</masterLabel>
+        <translation><!-- Fixed Asset --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Long-Term Liability</masterLabel>
+        <translation><!-- Long-Term Liability --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Overheads</masterLabel>
+        <translation><!-- Overheads --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales</masterLabel>
+        <translation><!-- Sales --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

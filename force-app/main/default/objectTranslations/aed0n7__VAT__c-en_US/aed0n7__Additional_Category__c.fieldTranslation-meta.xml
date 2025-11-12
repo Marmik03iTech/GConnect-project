@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Allows for additional EC Categories --></help>
+    <label><!-- Additional Category --></label>
+    <name>aed0n7__Additional_Category__c</name>
+    <picklistValues>
+        <masterLabel>Acquisition Tax</masterLabel>
+        <translation><!-- Acquisition Tax --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Domestic Reverse Charge</masterLabel>
+        <translation><!-- Domestic Reverse Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Applicable</masterLabel>
+        <translation><!-- Not Applicable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OSS/IOSS</masterLabel>
+        <translation><!-- OSS/IOSS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PIVA Reverse Charge</masterLabel>
+        <translation><!-- PIVA Reverse Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Charge</masterLabel>
+        <translation><!-- Reverse Charge --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

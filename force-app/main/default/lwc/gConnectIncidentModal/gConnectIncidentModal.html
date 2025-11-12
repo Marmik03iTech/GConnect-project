@@ -1,0 +1,168 @@
+<template>
+    <template if:true={isIncidentInputDetailsModal}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal file-upload-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">Create an Incident</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium  inputbold">
+
+                    <lightning-input class="slds-m-bottom_medium" label="Title" placeholder="e.g N/S damage to door"
+                        name="title" value={incidentDetails.title} onchange={handleInputChange}
+                        message-when-value-missing="Please enter the Title" required="true"
+                        data-id="title"></lightning-input>
+
+                    <lightning-input class="slds-m-bottom_medium" type="date" label="Date of Incident"
+                        name="dateOfIncident" value={incidentDetails.dateOfIncident} onchange={handleInputChange}
+                        message-when-value-missing="Please select the Date of Incident" required="true"
+                        data-id="dateOfIncident"></lightning-input>
+
+                    <lightning-combobox class="slds-m-bottom_medium" label="Type" name="type"
+                        value={incidentDetails.type} onchange={handleInputChange} options={type_option}
+                        placeholder="Select" required="true"
+                        message-when-value-missing="Please select Type"></lightning-combobox>
+
+                    <lightning-input class="slds-m-bottom_medium" label="Comment (Optional)" name="comment"
+                        value={incidentDetails.comment} onchange={handleInputChange}
+                        data-id="comment"></lightning-input>
+
+                    <c-g-connect-evidence-upload section-name="Incident"
+                        existing-evidence={uploadedImages}></c-g-connect-evidence-upload>
+                    <template if:true={isFileModuleError}>
+                        <div style="color: red;">{fileModuleError}</div>
+                    </template>
+
+
+
+
+                </div>
+
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="custom-button-group file-upload-footer">
+                        <button class="slds-button slds-button_brand continue-button"
+                            onclick={handleContinueClick}>Continue</button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isConfirmationModalOpen}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal file-upload-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">CONFIRMATION DETAILS</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Title:</strong></p>
+                            <p>{incidentDetails.title}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Date Of Incident:</strong></p>
+                            <p>{incidentDetails.dateOfIncident}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Type:</strong></p>
+                            <p>{incidentDetails.type}</p>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Comment:</strong></p>
+                            <p>{incidentDetails.comment}</p>
+                        </div>
+                    </div>
+
+                    <div class="preview_div">
+                        <div class="image_container_right">
+                            <div class="image_container_right_data" style="display: flex;flex-wrap: wrap;width: 100%;">
+                                <template for:each={uploadedImages} for:item="file">
+                                    <div key={file.id} class="items">
+                                        <template if:true={file.isImage}>
+                                            <img src={file.preview} class="preview_image" />
+                                        </template>
+                                        <template if:false={file.isImage}>
+                                            <!-- <p style="text-overflow: ellipsis; overflow: hidden;">{file.name}</p> -->
+                                            <img src={pdfIcon} class="preview_image" />
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="custom-button-group file-upload-footer">
+                        <button class="slds-button slds-button_neutral" onclick={goBackbtn}>Go Back</button>
+                        <button class="slds-button slds-button_brand continue-button"
+                            onclick={handleSubmit}>Submit</button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isSuccessOpenModal}>
+        <div class="overrideStyle"></div>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal success-modal">
+            <div class="slds-modal__container" style="width: 500px; height: 500px;">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={closeSuccessModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-text-align_center"
+                    style="padding-top: 77px; width: 500px; height: 394px;">
+                    <img src={successArrow} alt="Success" class="success-icon" />
+                    <h2 class="slds-text-heading_medium custom-header" style="color: black;">SUCCESS</h2>
+                    <p style="font-weight: 500; font-size: 18px; padding: 10px;">The incident <strong
+                            style="color:#D5493E">{incidentname}</strong> has been logged. Please add a deduction to notify the subcontractor.</p>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

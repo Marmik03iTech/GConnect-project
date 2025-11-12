@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Scheduled_Journals_Header__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Scheduled Journals Header</label>
+    <referenceTo>aed0n7__Scheduled_Journals_Header__c</referenceTo>
+    <relationshipLabel>Scheduled JournalsTransaction</relationshipLabel>
+    <relationshipName>Scheduled_JournalsTransaction</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

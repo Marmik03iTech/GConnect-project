@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Fx_Tax_Payable</fullName>
+    <active>false</active>
+    <description>Fx Tax Payable cannot be less than zero.</description>
+    <errorConditionFormula>aed0n7__Fx_Tax_Payable__c &lt; 0</errorConditionFormula>
+    <errorMessage>Fx Tax Payable cannot be less than zero.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Flat Rate Classification --></label>
+    <name>Flat_Rate_Classification__c</name>
+    <picklistValues>
+        <masterLabel>Accountancy or book-keeping</masterLabel>
+        <translation><!-- Accountancy or book-keeping --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advertising</masterLabel>
+        <translation><!-- Advertising --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Agricultural services</masterLabel>
+        <translation><!-- Agricultural services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Any other activity not listed elsewhere</masterLabel>
+        <translation><!-- Any other activity not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Architect, civil and structural engineer or surveyor</masterLabel>
+        <translation><!-- Architect, civil and structural engineer or surveyor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Boarding or care of animals</masterLabel>
+        <translation><!-- Boarding or care of animals --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business services not listed elsewhere</masterLabel>
+        <translation><!-- Business services not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Catering services including restaurants and takeaways before 15 July 2020</masterLabel>
+        <translation><!-- Catering services including restaurants and takeaways before 15 July 2020 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Catering services including restaurants and takeaways from 1 April 2022</masterLabel>
+        <translation><!-- Catering services including restaurants and takeaways from 1 April 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Catering services including restaurants and takeaways from 1 October 2021 to 31 March 2022</masterLabel>
+        <translation><!-- Catering services including restaurants and takeaways from 1 October 2021 to 31 March 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Catering services including restaurants and takeaways from 15 July 2020 to 30 September 2021</masterLabel>
+        <translation><!-- Catering services including restaurants and takeaways from 15 July 2020 to 30 September 2021 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Computer and IT consultancy or data processing</masterLabel>
+        <translation><!-- Computer and IT consultancy or data processing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Computer repair services</masterLabel>
+        <translation><!-- Computer repair services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entertainment or journalism</masterLabel>
+        <translation><!-- Entertainment or journalism --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Estate agency or property management services</masterLabel>
+        <translation><!-- Estate agency or property management services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Farming or agriculture not listed elsewhere</masterLabel>
+        <translation><!-- Farming or agriculture not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Film, radio, television or video production</masterLabel>
+        <translation><!-- Film, radio, television or video production --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Financial services</masterLabel>
+        <translation><!-- Financial services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Forestry or fishing</masterLabel>
+        <translation><!-- Forestry or fishing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General building or construction services*</masterLabel>
+        <translation><!-- General building or construction services* --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hairdressing or other beauty treatment services</masterLabel>
+        <translation><!-- Hairdressing or other beauty treatment services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hiring or renting goods</masterLabel>
+        <translation><!-- Hiring or renting goods --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hotel or accommodation before 15 July 2020</masterLabel>
+        <translation><!-- Hotel or accommodation before 15 July 2020 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hotel or accommodation from 1 April 2022</masterLabel>
+        <translation><!-- Hotel or accommodation from 1 April 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hotel or accommodation from 1 October 2021 to 31 March 2022</masterLabel>
+        <translation><!-- Hotel or accommodation from 1 October 2021 to 31 March 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hotel or accommodation from 15 July 2020 to 30 September 2021</masterLabel>
+        <translation><!-- Hotel or accommodation from 15 July 2020 to 30 September 2021 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Investigation or security</masterLabel>
+        <translation><!-- Investigation or security --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Labour-only building or construction services*</masterLabel>
+        <translation><!-- Labour-only building or construction services* --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Laundry or dry-cleaning services</masterLabel>
+        <translation><!-- Laundry or dry-cleaning services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lawyer or legal services</masterLabel>
+        <translation><!-- Lawyer or legal services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Library, archive, museum or other cultural activity</masterLabel>
+        <translation><!-- Library, archive, museum or other cultural activity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Management consultancy</masterLabel>
+        <translation><!-- Management consultancy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manufacturing fabricated metal products</masterLabel>
+        <translation><!-- Manufacturing fabricated metal products --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manufacturing food</masterLabel>
+        <translation><!-- Manufacturing food --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manufacturing not listed elsewhere</masterLabel>
+        <translation><!-- Manufacturing not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manufacturing yarn, textiles or clothing</masterLabel>
+        <translation><!-- Manufacturing yarn, textiles or clothing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Membership organisation</masterLabel>
+        <translation><!-- Membership organisation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mining or quarrying</masterLabel>
+        <translation><!-- Mining or quarrying --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Packaging</masterLabel>
+        <translation><!-- Packaging --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Photography</masterLabel>
+        <translation><!-- Photography --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Post offices</masterLabel>
+        <translation><!-- Post offices --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Printing</masterLabel>
+        <translation><!-- Printing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Publishing</masterLabel>
+        <translation><!-- Publishing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pubs before 15 July 2020</masterLabel>
+        <translation><!-- Pubs before 15 July 2020 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pubs from 1 April 2022</masterLabel>
+        <translation><!-- Pubs from 1 April 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pubs from 1 October 2021 to 31 March 2022</masterLabel>
+        <translation><!-- Pubs from 1 October 2021 to 31 March 2022 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pubs from 15 July 2020 to 30 September 2021</masterLabel>
+        <translation><!-- Pubs from 15 July 2020 to 30 September 2021 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Real estate activity not listed elsewhere</masterLabel>
+        <translation><!-- Real estate activity not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Repairing personal or household goods</masterLabel>
+        <translation><!-- Repairing personal or household goods --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Repairing vehicles</masterLabel>
+        <translation><!-- Repairing vehicles --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retailing food, confectionery, tobacco, newspapers or children’s clothing</masterLabel>
+        <translation><!-- Retailing food, confectionery, tobacco, newspapers or children’s clothing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retailing not listed elsewhere</masterLabel>
+        <translation><!-- Retailing not listed elsewhere --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retailing pharmaceuticals, medical goods, cosmetics or toiletries</masterLabel>
+        <translation><!-- Retailing pharmaceuticals, medical goods, cosmetics or toiletries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retailing vehicles or fuel</masterLabel>
+        <translation><!-- Retailing vehicles or fuel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Secretarial services</masterLabel>
+        <translation><!-- Secretarial services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Social work</masterLabel>
+        <translation><!-- Social work --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sport or recreation</masterLabel>
+        <translation><!-- Sport or recreation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Transport or storage, including couriers, freight, removals and taxis</masterLabel>
+        <translation><!-- Transport or storage, including couriers, freight, removals and taxis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Travel agency</masterLabel>
+        <translation><!-- Travel agency --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Veterinary medicine</masterLabel>
+        <translation><!-- Veterinary medicine --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wholesaling agricultural products</masterLabel>
+        <translation><!-- Wholesaling agricultural products --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wholesaling food</masterLabel>
+        <translation><!-- Wholesaling food --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wholesaling not listed elsewhere</masterLabel>
+        <translation><!-- Wholesaling not listed elsewhere --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

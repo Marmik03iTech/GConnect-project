@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SAI</fullName>
+                <default>false</default>
+                <label>SAI</label>
+            </value>
+            <value>
+                <fullName>SUI</fullName>
+                <default>false</default>
+                <label>SUI</label>
+            </value>
+            <value>
+                <fullName>PAI</fullName>
+                <default>false</default>
+                <label>PAI</label>
+            </value>
+            <value>
+                <fullName>PUI</fullName>
+                <default>false</default>
+                <label>PUI</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

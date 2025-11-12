@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Import_Transactions</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Import Transactions</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/lightning/n/aed0n7__Upload_Transactions?c__inputObjectApiName=aed0n7__Sales_POA_Header__c&amp;c__childObjectApiName=aed0n7__Sales_POA_Transaction__c&amp;c__templateName=SalesPOA</url>
+</WebLink>

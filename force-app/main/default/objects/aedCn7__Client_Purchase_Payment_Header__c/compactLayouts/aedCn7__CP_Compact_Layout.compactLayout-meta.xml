@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CP_Compact_Layout</fullName>
+    <fields>aedCn7__CL_Status__c</fields>
+    <label>CP Compact Layout</label>
+</CompactLayout>

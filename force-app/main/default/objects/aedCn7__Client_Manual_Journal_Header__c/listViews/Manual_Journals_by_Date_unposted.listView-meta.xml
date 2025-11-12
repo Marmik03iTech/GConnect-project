@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Journals_by_Date_unposted</fullName>
+    <columns>NAME</columns>
+    <columns>aedCn7__CL_Date__c</columns>
+    <columns>Pay_Sheet__c</columns>
+    <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>G_Number__c</columns>
+    <columns>aedCn7__Journal_Description__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>aedCn7__Debit__c</columns>
+    <columns>aedCn7__Credit__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aedCn7__Journal_Description__c</field>
+        <operation>equals</operation>
+        <value>Greenmile Wk40</value>
+    </filters>
+    <filters>
+        <field>aedCn7__CL_Date__c</field>
+        <operation>equals</operation>
+        <value>11/3/2025</value>
+    </filters>
+    <filters>
+        <field>aedCn7__CL_Posting_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft</value>
+    </filters>
+    <label>Manual Journals by Date (unposted)</label>
+</ListView>

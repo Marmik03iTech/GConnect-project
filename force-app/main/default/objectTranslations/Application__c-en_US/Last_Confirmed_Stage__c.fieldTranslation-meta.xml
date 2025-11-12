@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Last Confirmed Stage --></label>
+    <name>Last_Confirmed_Stage__c</name>
+    <picklistValues>
+        <masterLabel>Address Details</masterLabel>
+        <translation><!-- Address Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bank Details</masterLabel>
+        <translation><!-- Bank Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Basic Details</masterLabel>
+        <translation><!-- Basic Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DL Upload</masterLabel>
+        <translation><!-- DL Upload --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Driving Licence</masterLabel>
+        <translation><!-- Driving Licence --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Emergency Contact</masterLabel>
+        <translation><!-- Emergency Contact --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>GovtGateway Details</masterLabel>
+        <translation><!-- GovtGateway Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>National Insurance</masterLabel>
+        <translation><!-- National Insurance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Profile Picture</masterLabel>
+        <translation><!-- Profile Picture --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RTW Upload</masterLabel>
+        <translation><!-- RTW Upload --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Right To Work</masterLabel>
+        <translation><!-- Right To Work --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service AddOn Plan</masterLabel>
+        <translation><!-- Service AddOn Plan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Plan</masterLabel>
+        <translation><!-- Service Plan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Terms</masterLabel>
+        <translation><!-- Service Terms --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sign Up</masterLabel>
+        <translation><!-- Sign Up --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Video</masterLabel>
+        <translation><!-- Video --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

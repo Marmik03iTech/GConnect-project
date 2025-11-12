@@ -1,0 +1,56 @@
+<apex:page docType="html-5.0" standardController="Pay_Sheet__c" extensions="clientKMHoldFRSICreate" recordSetVar="paysheetList">
+    <apex:form >
+	<apex:pageBlock >
+    	<apex:pageBlockTable value="{!selected}" var="trans">
+             <apex:column value="{!trans.Name}"/>
+            <apex:column value="{!trans.G_Number__c}"/>
+            <apex:column value="{!trans.Client_Account__c}"/>
+            <apex:column value="{!trans.Main_Contractor__c}"/>
+            <apex:column value="{!trans.Depot_Code__c}"/>
+            <apex:column value="{!trans.Time_Period__c}"/>
+            <apex:column value="{!trans.Net_Remittance_Amount__c}"/>
+    	</apex:pageBlockTable>
+        <br/><br/>
+        <div align="center">
+          
+                <table>
+                    <tr>
+                        <td>
+                            <center>Payment Date: &nbsp; &nbsp; <apex:input type="date" value="{!selectedDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                               		Journal Description: &nbsp; &nbsp; <apex:input type="text" value="{!selectedJournalDescription}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                            	   <p/>
+                            
+        					<br/>
+                           	<apex:commandButton value="Create" action="{!generateKM}" oncomplete="showToast()"/>
+                           </center>
+                            <script>
+                               function showToast(){
+                                    sforce.one.showToast({
+                                    "title": "Success!",
+                                    "message":  "Remittances are created once for each Paysheet.",
+                                    "type": "Success"
+                                    });
+                                    window.history.back();
+                               }
+                                </script>	
+                             <apex:outputPanel rendered="{!isErrorReturn}">
+                                <script>
+                                    function showToast(){
+                                        sforce.one.showToast({
+                                            "title": "Error!",
+                                            "message":   '{!errorMessageReturn}',
+                                            "type": "Error"
+                                        });
+                                    }
+                                 //window.history.back();
+                                </script>
+                            </apex:outputPanel>
+                        </td>
+                    </tr>
+                </table>
+           
+        </div>
+	</apex:pageBlock>
+        </apex:form>
+    
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Makes debit balances negative and credit balances positive in the Financial Reports --></help>
+    <label><!-- Reverse Sign in Management Reports --></label>
+    <name>aed0n7__Reverse_Sign_in_Management_Reports__c</name>
+</CustomFieldTranslation>

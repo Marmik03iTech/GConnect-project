@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__Payment_of_the_VAT_Liability__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Payment of the VAT Liability</label>
+    <referenceTo>aedCn7__Payment_of_the_VAT_Liability__c</referenceTo>
+    <relationshipLabel>Payment of the VAT Liability Transaction</relationshipLabel>
+    <relationshipName>VAT_Payment_2_Transactions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

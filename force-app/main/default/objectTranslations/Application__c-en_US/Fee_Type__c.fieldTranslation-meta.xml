@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Fee Type --></label>
+    <name>Fee_Type__c</name>
+    <picklistValues>
+        <masterLabel>Deduct From FRS</masterLabel>
+        <translation><!-- Deduct From FRS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Invoice</masterLabel>
+        <translation><!-- Direct Invoice --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

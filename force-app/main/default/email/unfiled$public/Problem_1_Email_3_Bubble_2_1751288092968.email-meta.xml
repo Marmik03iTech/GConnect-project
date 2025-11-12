@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Second Bubble Email</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Problem 1 - Email 3: Bubble 2</name>
+    <relatedEntityType>aed0n7__Sales_Gain_Header__c</relatedEntityType>
+    <style>none</style>
+    <subject>Avoiding the ‘Trust Trap’</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Generate_Product_Type__c</fullName>
+    <label>Generate Product Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Invoice &amp; Payments</fullName>
+                <default>false</default>
+                <label>Invoice &amp; Payments</label>
+            </value>
+            <value>
+                <fullName>Full Accountancy without VAT</fullName>
+                <default>false</default>
+                <label>Full Accountancy without VAT</label>
+            </value>
+            <value>
+                <fullName>Full Accountancy with VAT</fullName>
+                <default>false</default>
+                <label>Full Accountancy with VAT</label>
+            </value>
+            <value>
+                <fullName>Essential</fullName>
+                <default>false</default>
+                <label>Essential</label>
+            </value>
+            <value>
+                <fullName>Plus</fullName>
+                <default>false</default>
+                <label>Plus</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

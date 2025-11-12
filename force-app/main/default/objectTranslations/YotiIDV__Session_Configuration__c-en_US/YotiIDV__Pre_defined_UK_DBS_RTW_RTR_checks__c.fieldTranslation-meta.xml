@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Pre defined UK DBS/RTW/RTR checks --></label>
+    <name>YotiIDV__Pre_defined_UK_DBS_RTW_RTR_checks__c</name>
+</CustomFieldTranslation>

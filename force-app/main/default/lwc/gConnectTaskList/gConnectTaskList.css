@@ -1,0 +1,150 @@
+.task-list-container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-task-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+}
+
+
+.taskTitle{
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 21px;                  
+    font-family: var(--color-font-primary);
+}
+
+.titleTotal{
+    color: var(--color-body-font);
+    font-weight: bold;
+    font-size: 10px;
+    font-family: var(--color-font-secondary);
+}
+
+
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 10px;
+    height: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    /* background-color: var(--color-button-verify-pending-bg); */
+    border-radius: 5px;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    /* font-family: 'calibri' !important; */
+    font-family: var(--color-font-secondary);
+    font-size: 14px;
+}
+
+.task-table th, .task-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    /* font-family: var(--color-font-primary); */
+    color: var(--color-primary);
+}
+
+.task-link {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.task-link:hover {
+    text-decoration: underline;
+}
+
+.score-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+}
+
+.score-indicator {
+    width: 100%;
+    height: 25px;
+    border-radius: 5px;
+    margin-right: 8px;
+}
+
+
+
+
+.score-bar {
+    width: 100px; /* Adjust the width as needed */
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin-right: 8px;
+    position: relative;
+}
+
+.score-progress {
+    height: 100%;
+    border-radius: 5px;
+    height: 20px;
+}
+
+
+.profilePicContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.profilePic {
+    width: 27px; /* Fixed width for profile pictures */
+    height: 27px; /* Fixed height for profile pictures */
+    border-radius: 50%; /* Makes the image circular */
+    margin-left: -8px; /* Negative margin to create the overlap effect */
+    border: 2px solid white; /* Adds a white border around the image */
+    z-index: 1; /* Stack images properly */
+    position: relative; /* Allows z-index to function */
+    object-fit: cover; /* Ensures the image maintains aspect ratio and doesn't shrink */
+}
+
+.lightning-avatar.profilePic {
+    width: 28px; /* Ensure size is fixed */
+    height: 28px; /* Ensure size is fixed */
+    margin-left: -8px; /* Creates the overlap effect */
+    border-radius: 50%; /* Keeps the circular shape */
+    border: 2px solid white; /* Adds a white border around each avatar */
+    z-index: 1; /* Ensure correct stacking */
+    position: relative; /* Allows z-index to function */
+}
+
+/* Style for the score-value */
+.score-value {
+    width: 28px; /* Fixed width for score */
+    height: 28px; /* Fixed height for score */
+    border-radius: 50%; /* Makes the score circular */
+    margin-left: -8px; /* Negative margin to create overlap effect */
+    background-color: #ffffff; /* Background color for the score */
+    display: flex;
+    align-items: center; /* Centers the score text vertically */
+    justify-content: center; /* Centers the score text horizontally */
+    font-size: 12px; /* Adjust the font size */
+    font-weight: bold; /* Makes the score bold */
+    color: #333; /* Score text color */
+    border: 2px solid white; /* Adds a white border around the score */
+    position: relative; /* Allows overlap to work correctly */
+    z-index: 1; /* Ensure score is behind profile pics */
+}
+
+img {
+    max-width: 100px;
+}
+
+.mainprofilePicContainer{
+    display: flex;
+    justify-content: center;
+}

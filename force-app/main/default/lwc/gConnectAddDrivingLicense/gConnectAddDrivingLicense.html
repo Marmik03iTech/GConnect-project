@@ -1,0 +1,120 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open add-rtw-modal">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header dialogueHeader">
+                <button class="close-button" onclick={closeModal}>×</button>
+                <h2 class="slds-text-heading_medium custom-header">Driving Licence</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium ">
+                <div class="slds-grid slds-wrap form64Details">
+
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-combobox label="Type of licence" name="typeOfLicense" class="typeOfLicense"
+                            value={typeOfLicense} onchange={onChangeLicenseDetails} options={licenseTypes_option}
+                            placeholder="Select Type" required="true"
+                            message-when-value-missing="Please select"></lightning-combobox>
+                    </div>
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Driving Licence Number" max-length="18" type="text" name="licenseNumber"
+                            onchange={onChangeLicenseDetails} value={licenseNumber} class=licenseNumber required="true"
+                            message-when-value-missing="Please add Licence number"
+                            placeholder="Licence Number"></lightning-input>
+                    </div>
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Points on Licence" type="text" name="pointOfLicense"
+                            onchange={onChangeLicenseDetails} value={pointOfLicense} class=pointOfLicense
+                            placeholder="Add points here"></lightning-input>
+                    </div>
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small">
+                        <lightning-input label="Licence Expiry Date"
+                            message-when-value-missing="Please add Licence Expiry Date" required="true"
+                            placeholder="DD/MM/YYYY" date-style="short" type="date" name="licenseExpiryDate"
+                            class="licenseExpiryDate" onchange={onChangeLicenseDetails}
+                            value={licenseExpiryDate}></lightning-input>
+                    </div>
+
+                    <div
+                        class="slds-col slds-large-size_6-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-small biometric-radio">
+
+                        <label class="slds-p-top_x-small">Additional Licence Categories</label>
+                        <div class="slds-p-around_xxx-small checkbox-inline">
+                            <template if:true={licenseCategory_option}>
+                                <template for:each={licenseCategory_option} for:item="cbOption">
+                                    <lightning-input type="checkbox" label={cbOption.value} value={cbOption.value}
+                                        key={cbOption.value} onchange={onChangeLicenseDetails}
+                                        class="cBox licenseCategory" name="licenseCategory"></lightning-input>
+                                </template>
+                            </template>
+                        </div>
+                        <div style="color: red;" if:true={showCboxCategoryError}>Please select at least one checkbox
+                        </div>
+                    </div>
+                    <div
+                        class="slds-col slds-large-size_3-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-top_x-large">
+                        <lightning-button icon-name="utility:upload" variant="brand" class="fileBtn" name="uploadType"
+                            label="File Upload" onclick={clickFrontBackUpload}>
+                        </lightning-button>
+                        <div style="color: red;" if:true={fileErrorMessage}>Please upload Front and Back Documents</div>
+                    </div>
+
+                </div>
+            </div>
+            <footer class="slds-modal__footer dialogueFooter">
+                <div class="custom-button-group modal-footer">
+                    <button name="reject" class="custom-button cancel-button"  onclick={closeModal}>Cancel</button>
+                    <button name="validate" class="custom-button validate-button" onclick={callConfirmDrivingLicense}>Save</button>
+                </div>
+            </footer>
+        </div>
+        
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+    <template if:true={isProfileUploadOpned}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-7" class="fileUploadModal slds-modal slds-fade-in-open">
+            <div class="file_upload slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleFileCancel}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-12" class="slds-text-heading_medium slds-hyphenate custom-header">Upload Documents</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-12">
+
+
+                    <div class="slds-grid slds-var-m-around_small">
+                        <div class="slds-col slds-size_6-of-6">
+                            <c-image-capture record-id={recordId} show-file-upload={showFileUploadModal}
+                                show-profile={showProfileUploadModal} show-capture-file={showImageCaptureModal}
+                                show-doc-error={isFileModuleError} show-error-message={fileModuleError}
+                                show-front-back-radio-btn={showFrontBackRadioBtn}>
+                            </c-image-capture>
+
+                        </div>
+                    </div>
+
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer deleteModal">
+                    <button class="slds-button slds-button_neutral cancel-button" onclick={handleFileCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand btncolor validate-button"
+                        onclick={handleSaveFiles}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+</template>

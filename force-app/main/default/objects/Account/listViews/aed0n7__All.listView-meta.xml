@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__All</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Generate_ID__c</columns>
+    <columns>ACCOUNT.RECORDTYPE</columns>
+    <columns>Generate_Product_Type__c</columns>
+    <columns>SC_Product__c</columns>
+    <columns>URT_Number_Entry__c</columns>
+    <columns>Have_Tax_Reference_UTR_Number__c</columns>
+    <columns>VAT_Number__c</columns>
+    <columns>Bank_Account_Name__c</columns>
+    <columns>SC_Status__c</columns>
+    <columns>Job_Title__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aed0n7__Account_Type__c</field>
+        <operation>equals</operation>
+        <value>Supplier,Customer</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__isRecordVisible__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>$User.aed0n7__Current_Logged_In_Company__c =  CASESAFEID(aed0n7__Company__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>isRecordVisible</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

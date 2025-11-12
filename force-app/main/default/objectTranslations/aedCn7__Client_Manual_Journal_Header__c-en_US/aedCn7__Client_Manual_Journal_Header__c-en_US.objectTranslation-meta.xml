@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <validationRules>
+        <errorMessage><!-- Total Debit not equal to Total Credit --></errorMessage>
+        <name>aedCn7__Imbalanced_Journal</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Bulk_Unpost --></label>
+        <name>Bulk_Unpost</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Delete --></label>
+        <name>Delete</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bulk_Post --></label>
+        <name>aedCn7__Bulk_Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Post --></label>
+        <name>aedCn7__Post</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unpost --></label>
+        <name>aedCn7__Unpost</name>
+    </webLinks>
+</CustomObjectTranslation>

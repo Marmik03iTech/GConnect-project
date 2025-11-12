@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Determines grouping in the Financial Reports --></help>
+    <label><!-- Reporting Class --></label>
+    <name>aed0n7__Reporting_Class__c</name>
+    <picklistValues>
+        <masterLabel>Accountancy, Legal &amp; Other Professional Fees</masterLabel>
+        <translation><!-- Accountancy, Legal &amp; Other Professional Fees --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accounts Payable</masterLabel>
+        <translation><!-- Accounts Payable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accounts Receivable</masterLabel>
+        <translation><!-- Accounts Receivable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accruals</masterLabel>
+        <translation><!-- Accruals --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advertising Costs</masterLabel>
+        <translation><!-- Advertising Costs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bad Debt Expense</masterLabel>
+        <translation><!-- Bad Debt Expense --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bank Charges</masterLabel>
+        <translation><!-- Bank Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Building Costs</masterLabel>
+        <translation><!-- Building Costs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Buildings</masterLabel>
+        <translation><!-- Buildings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Entertaining Costs</masterLabel>
+        <translation><!-- Business Entertaining Costs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CIS Sub-Contractors</masterLabel>
+        <translation><!-- CIS Sub-Contractors --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>COS</masterLabel>
+        <translation><!-- COS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Car, Van &amp; Travel Expenses</masterLabel>
+        <translation><!-- Car, Van &amp; Travel Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cash &amp; Bank</masterLabel>
+        <translation><!-- Cash &amp; Bank --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cash &amp;amp; Bank</masterLabel>
+        <translation><!-- Cash &amp;amp; Bank --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cash Payments</masterLabel>
+        <translation><!-- Cash Payments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cash and Bank</masterLabel>
+        <translation><!-- Cash and Bank --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Ledger</masterLabel>
+        <translation><!-- Client Ledger --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Corporation Tax</masterLabel>
+        <translation><!-- Corporation Tax --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Costs of Goods</masterLabel>
+        <translation><!-- Costs of Goods --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deferred Expense</masterLabel>
+        <translation><!-- Deferred Expense --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deferred Tax</masterLabel>
+        <translation><!-- Deferred Tax --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Depreciation</masterLabel>
+        <translation><!-- Depreciation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Wages</masterLabel>
+        <translation><!-- Direct Wages --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Directors Loan</masterLabel>
+        <translation><!-- Directors Loan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Directors Loan Accounts</masterLabel>
+        <translation><!-- Directors Loan Accounts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Directors Loan Expense</masterLabel>
+        <translation><!-- Directors Loan Expense --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dividends</masterLabel>
+        <translation><!-- Dividends --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Drawings</masterLabel>
+        <translation><!-- Drawings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FX Gains &amp; Losses</masterLabel>
+        <translation><!-- FX Gains &amp; Losses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finance Charges</masterLabel>
+        <translation><!-- Finance Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fixed Assets</masterLabel>
+        <translation><!-- Fixed Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp; Losses  on Disposal of Intangible Assets</masterLabel>
+        <translation><!-- Gains &amp; Losses  on Disposal of Intangible Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp; Losses on Disposal of Fixed Assets</masterLabel>
+        <translation><!-- Gains &amp; Losses on Disposal of Fixed Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp; Losses on Disposal of Investments</masterLabel>
+        <translation><!-- Gains &amp; Losses on Disposal of Investments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp; Losses on the Revaluation of Investments</masterLabel>
+        <translation><!-- Gains &amp; Losses on the Revaluation of Investments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp;amp; Losses  on Disposal of Intangible Assets</masterLabel>
+        <translation><!-- Gains &amp;amp; Losses  on Disposal of Intangible Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp;amp; Losses on Disposal of Investments</masterLabel>
+        <translation><!-- Gains &amp;amp; Losses on Disposal of Investments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gains &amp;amp; Losses on the Revaluation of Investments</masterLabel>
+        <translation><!-- Gains &amp;amp; Losses on the Revaluation of Investments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Expenses</masterLabel>
+        <translation><!-- General Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>IT  &amp; Telephone</masterLabel>
+        <translation><!-- IT  &amp; Telephone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Income Relating to Finance</masterLabel>
+        <translation><!-- Income Relating to Finance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Income from Land &amp; Buildings</masterLabel>
+        <translation><!-- Income from Land &amp; Buildings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Indirect Wages &amp; Salaries</masterLabel>
+        <translation><!-- Indirect Wages &amp; Salaries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Input VAT</masterLabel>
+        <translation><!-- Input VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insurance</masterLabel>
+        <translation><!-- Insurance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Intangible Assets</masterLabel>
+        <translation><!-- Intangible Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Intangibles</masterLabel>
+        <translation><!-- Intangibles --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Intangibles Amortiziation</masterLabel>
+        <translation><!-- Intangibles Amortiziation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Intercompany</masterLabel>
+        <translation><!-- Intercompany --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Interest Expense</masterLabel>
+        <translation><!-- Interest Expense --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Interest Income</masterLabel>
+        <translation><!-- Interest Income --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Investment Management Expenses</masterLabel>
+        <translation><!-- Investment Management Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Investments</masterLabel>
+        <translation><!-- Investments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>K-Allowable Expenses</masterLabel>
+        <translation><!-- K-Allowable Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>K-Current Asset</masterLabel>
+        <translation><!-- K-Current Asset --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>K-Disallowable Expenses</masterLabel>
+        <translation><!-- K-Disallowable Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>K-Trading Income</masterLabel>
+        <translation><!-- K-Trading Income --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>K-VAT Liability</masterLabel>
+        <translation><!-- K-VAT Liability --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lease Payments</masterLabel>
+        <translation><!-- Lease Payments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Loans</masterLabel>
+        <translation><!-- Loans --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Losses on Disposal of Fixed Assets</masterLabel>
+        <translation><!-- Losses on Disposal of Fixed Assets --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Motor Expenses</masterLabel>
+        <translation><!-- Motor Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Office Ledger</masterLabel>
+        <translation><!-- Office Ledger --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Accruals</masterLabel>
+        <translation><!-- Other Accruals --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Debtors</masterLabel>
+        <translation><!-- Other Debtors --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Expenses</masterLabel>
+        <translation><!-- Other Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Income</masterLabel>
+        <translation><!-- Other Income --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Liabilities</masterLabel>
+        <translation><!-- Other Liabilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Trading Expenses</masterLabel>
+        <translation><!-- Other Trading Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Output VAT</masterLabel>
+        <translation><!-- Output VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Overdrafts &amp; Credit Cards</masterLabel>
+        <translation><!-- Overdrafts &amp; Credit Cards --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payroll Liabilities</masterLabel>
+        <translation><!-- Payroll Liabilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Phone, Fax, IT, Stationery &amp; Other Costs</masterLabel>
+        <translation><!-- Phone, Fax, IT, Stationery &amp; Other Costs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prepayments</masterLabel>
+        <translation><!-- Prepayments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Professional Fees</masterLabel>
+        <translation><!-- Professional Fees --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Property Business Expenses</masterLabel>
+        <translation><!-- Property Business Expenses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Realised FX Gains &amp; Losses</masterLabel>
+        <translation><!-- Realised FX Gains &amp; Losses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Realised FX Gains &amp;amp; Losses</masterLabel>
+        <translation><!-- Realised FX Gains &amp;amp; Losses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rent, Rates, Utilities &amp; Insurance Costs</masterLabel>
+        <translation><!-- Rent, Rates, Utilities &amp; Insurance Costs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Repairs &amp; Maintenance</masterLabel>
+        <translation><!-- Repairs &amp; Maintenance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retained Earnings</masterLabel>
+        <translation><!-- Retained Earnings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales</masterLabel>
+        <translation><!-- Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales &amp; Marketing</masterLabel>
+        <translation><!-- Sales &amp; Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Share Capital</masterLabel>
+        <translation><!-- Share Capital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stock</masterLabel>
+        <translation><!-- Stock --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Suspense</masterLabel>
+        <translation><!-- Suspense --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trading Income</masterLabel>
+        <translation><!-- Trading Income --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Travel</masterLabel>
+        <translation><!-- Travel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VAT</masterLabel>
+        <translation><!-- VAT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VAT Liability</masterLabel>
+        <translation><!-- VAT Liability --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wages</masterLabel>
+        <translation><!-- Wages --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

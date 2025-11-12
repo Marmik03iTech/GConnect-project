@@ -1,0 +1,53 @@
+<!--
+  @description       : 
+  @author            : Dhruv Javiya
+  @group             : 
+  @last modified on  : 04-15-2024
+  @last modified by  : Dhruv Javiya
+-->
+<template>
+
+    <div class="overrideStyle"></div>
+    <template if:true={spinner}>
+        <div class="slds-align--absolute-center">
+            <lightning-spinner variant="brand" size="small"></lightning-spinner>
+        </div>
+    </template>
+    <div class="header_section">
+        <div class="header_section_img">
+            <!-- <img src={connectRedandBlacklogo} class="slds-border_right slds-p-right_medium connectlogoimg"> -->
+            <img src={DSPNavbarLogo}>
+        </div>
+        
+        <div class="slds-form-element userdispalyicon">
+            <div class="searchBarMC">
+                <lightning-input variant="label-hidden" type="text" onkeypress={onSearchKeyPress} placeholder="Search SubContractor Name" value={searchValue} name="searchValue" onchange={onSearchTermChange} ></lightning-input>
+                <lightning-button-icon onclick={handleSearchKeyword} class="searchbtn" size="large"  icon-name="utility:search">
+                </lightning-button-icon>
+            </div>
+
+            <div class="notifi_logo">
+                <lightning-icon icon-name="utility:notification" alternative-text="Notification" title="Notification" size="small"></lightning-icon>
+            </div>
+            <div class="user-profile" onclick={userDropdown}>
+                <div class="logo-container">
+                    <img src={DSPNavbarLogo}>
+                </div>
+                <!-- <lightning-icon icon-name="action:user" alternative-text="User" title="User" size="small"></lightning-icon> -->
+                <div class={dropdownClass}>
+                    <ul>
+                        <li>
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.4 15.1C9.4 15.3387 9.49482 15.5676 9.6636 15.7364C9.83239 15.9052 10.0613 16 10.3 16H14.5C14.8978 16 15.2794 15.842 15.5607 15.5607C15.842 15.2794 16 14.8978 16 14.5V2.5C16 2.10218 15.842 1.72064 15.5607 1.43934C15.2794 1.15804 14.8978 1 14.5 1H10.3C10.0613 1 9.83239 1.09482 9.6636 1.2636C9.49482 1.43239 9.4 1.66131 9.4 1.9C9.4 2.13869 9.49482 2.36761 9.6636 2.5364C9.83239 2.70518 10.0613 2.8 10.3 2.8H14.2V14.2H10.3C10.0613 14.2 9.83239 14.2948 9.6636 14.4636C9.49482 14.6324 9.4 14.8613 9.4 15.1ZM1.26325 7.86325L4.26325 4.86325C4.43233 4.69417 4.66164 4.59919 4.90075 4.59919C5.13986 4.59919 5.36917 4.69417 5.53825 4.86325C5.70733 5.03233 5.80231 5.26164 5.80231 5.50075C5.80231 5.73986 5.70733 5.96917 5.53825 6.13825L4.075 7.6H10.3C10.5387 7.6 10.7676 7.69482 10.9364 7.8636C11.1052 8.03239 11.2 8.26131 11.2 8.5C11.2 8.7387 11.1052 8.96761 10.9364 9.1364C10.7676 9.30518 10.5387 9.4 10.3 9.4H4.075L5.539 10.8632C5.70808 11.0323 5.80306 11.2616 5.80306 11.5007C5.80306 11.7399 5.70808 11.9692 5.539 12.1383C5.36993 12.3073 5.14061 12.4023 4.9015 12.4023C4.66239 12.4023 4.43308 12.3073 4.264 12.1383L1.264 9.13825C1.18005 9.05469 1.11342 8.95537 1.06793 8.846C1.02244 8.73663 0.998985 8.61936 0.998916 8.50091C0.998846 8.38245 1.02216 8.26515 1.06752 8.15573C1.11288 8.04631 1.1794 7.94691 1.26325 7.86325Z" fill="#FCFCFC" stroke="#0C101F" stroke-width="0.5"/>
+                            </svg>
+                            <div onclick={handleLogout}>Logout</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+</template>

@@ -1,0 +1,263 @@
+.custom-header {
+    color: #D5493E; 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    margin: 0;
+}
+
+.file-upload-footer{
+    display: flex;
+    justify-content: center;
+    
+}
+
+.custom-modal .slds-modal__container {
+    max-width: 40rem; 
+}
+
+.dialogueHeader {
+    border-bottom-style: none !important;
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+}
+
+.dialogueFooter {
+    border-top-style: none !important;
+    border-bottom-left-radius: 15px !important;
+    border-bottom-right-radius: 15px !important;
+}
+.file-upload-modal .slds-modal__container{
+    max-width: 28rem !important; 
+}
+.evidencepart label {
+    font-weight: bold !important;
+    color:#fff;;
+}
+.close-button {
+    /* background-color: black; */
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    position: absolute; /* Position the button relative to the modal container */
+    right: 1rem; /* Keep the button inside the modal box */
+    top: 1rem; /* Vertically align the button with the header */
+}
+
+.slds-modal__header {
+    display: flex;
+    justify-content: flex-start; /* Align the header text to the left */
+    padding: 0.75rem 1.5rem;
+    border-bottom: none;
+    position: relative; /* Ensure the close button can be positioned inside the header */
+}
+
+
+/* .close-button {
+    float: right; 
+    background-color: black;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative;
+    top: -1rem;
+}
+
+.slds-modal__header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border-bottom: none;
+} */
+
+/* .upload-description {
+    text-align: center;
+    font-size: 0.875rem;
+    color: #888;
+} */
+
+.centered-footer {
+    text-align: center; /* Center the continue button */
+}
+
+.continue-button {
+    background-color: #80E9BF;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+
+.upload-container {
+    display: flex;
+    justify-content: center;
+    /* margin-top: 1rem; */
+    margin-top: 0.5rem;
+}
+
+.upload-area {
+    border: 2px dashed #d3d3d3;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    width: 100%; /* Set the width of the dashed area */
+}
+
+
+.upload-description {
+    font-size: 0.875rem;
+    color: #888;
+    margin-top: 0.5rem;
+}
+
+.file-upload-footer {
+    display: flex;
+    justify-content: center;
+}
+
+.file-preview-item {
+    display: inline-block;
+    position: relative;
+    margin: 10px;
+    max-width: 100px;
+}
+
+.file-preview-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.file-upload-box {
+    border: 2px dashed #9C9EAD; /* Dashed border as shown in the image */
+    border-radius: 8px; /* Rounded corners */
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    min-height: 200px;
+    background-color: #F9F9F9;
+}
+
+/* .upload-icon-wrapper {
+    position: relative;
+    display: inline-block;
+} */
+
+.fileupload {
+    
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    /* opacity: 0;
+    z-index: 2; */
+}
+
+
+
+
+.upload-icon {
+    width: 40px; /* Adjust the size of the icon */
+    height: 40px;
+    display: block;
+    margin: 0 auto; /* Center the icon horizontally */
+}
+
+.upload_text{
+  margin-top: 5px;
+}
+
+.text_main {
+  color: #111111;
+  font-size: 14px;
+  margin-top: 8px; 
+  font-weight: bold;
+}
+
+.text_second{
+  color: #9C9EAD;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+
+.upload-format {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.evidence_file{
+  height: 0;
+  overflow: hidden;
+  width: 0;
+}
+
+.evidence_file_label{
+    background: #D5493E;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    outline: none;
+    padding: 10px 40px;
+    position: relative;
+    transition: all 0.3s;
+    vertical-align: middle;
+}
+
+.upload_btn{
+  margin-top: 25px;
+}
+
+.preview_div{
+    margin-top: 12px;
+  }
+  
+  .image_container_right {
+    padding: 0px 20px;
+  }
+  
+  .image_container_right_data {
+    /* justify-content: center; */
+    width: 100%;
+  }
+  
+  .preview-image {
+    height: 250px;
+    margin-bottom: 10px;
+    /* object-fit: cover;  */
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+  
+  .items {
+    position: relative;
+    padding-right: 12px;
+    margin-bottom: 10px;
+    width: 50%;
+  }
+  
+  .items img{
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }

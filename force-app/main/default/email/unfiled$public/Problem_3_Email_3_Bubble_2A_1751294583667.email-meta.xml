@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Bubble 2A</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Problem 3 - Email 3: Bubble 2A</name>
+    <relatedEntityType>aed0n7__Sales_Gain_Header__c</relatedEntityType>
+    <style>none</style>
+    <subject>This shouldn’t be a black box</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

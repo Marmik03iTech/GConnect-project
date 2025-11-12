@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- VAT Return Status --></label>
+    <name>VAT_Return_Status__c</name>
+    <picklistValues>
+        <masterLabel>Awaiting client confirmation</masterLabel>
+        <translation><!-- Awaiting client confirmation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Complete.</masterLabel>
+        <translation><!-- Complete. --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Started</masterLabel>
+        <translation><!-- Not Started --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Spend confirmed</masterLabel>
+        <translation><!-- Spend confirmed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Spend request</masterLabel>
+        <translation><!-- Spend request --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

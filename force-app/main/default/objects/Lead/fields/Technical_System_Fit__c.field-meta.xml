@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technical_System_Fit__c</fullName>
+    <label>Technical / System Fit</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Simple user interface</fullName>
+                <default>false</default>
+                <label>Simple user interface</label>
+            </value>
+            <value>
+                <fullName>Integration with existing systems</fullName>
+                <default>false</default>
+                <label>Integration with existing systems</label>
+            </value>
+            <value>
+                <fullName>White-labelled experience</fullName>
+                <default>false</default>
+                <label>White-labelled experience</label>
+            </value>
+            <value>
+                <fullName>Data security &amp; GDPR compliance</fullName>
+                <default>false</default>
+                <label>Data security &amp; GDPR compliance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

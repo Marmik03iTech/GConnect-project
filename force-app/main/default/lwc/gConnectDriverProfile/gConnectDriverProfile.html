@@ -1,0 +1,1104 @@
+<template>
+    <div class="overrideStyle"></div>
+    <div class="target-div" style="position: relative;">
+        <template if:true={recordData}>
+            
+            <div class="pageContainer slds-p-top_large slds-p-right_xx-large slds-p-left_xx-large">
+                <div class="left-right-section ">
+                    <div class="left-panel">
+                        <div class="left-panel-inside" style="font-family: var(--color-font-secondary);">
+                            <div class="profile-details">
+                                <div class="profile-image">
+                                    <template if:true={recordData.hasProfilePic}>
+                                        <img class="profilePic" src={recordData.ProfilePic_Base64}></img>
+                                    </template>
+                                    <template if:false={recordData.hasProfilePic}>
+                                        <lightning-avatar variant="circle" size="large"
+                                            fallback-icon-name="standard:user"></lightning-avatar>
+                                    </template>
+                                </div>
+                                <div class="profile-name">
+                                    <label class="slds-text-heading_small">{recordData.Client_Name__c}</label>
+                                </div>
+                                <div style="font-family: var(--color-font-secondary);color: #9C9EAD;">
+                                    <label class="field-name">Contractor Status:&nbsp;</label> <label class="field-value"><b>
+                                            {recordData.App_SC_Status__c}</b> </label>
+                                </div>
+                                <div class="depot-info">
+                                    <!-- <template if:true={recordData.hasdepotIcon}>
+                                        <img class="depotIcon field-name" src={recordData.Depot_logo__c}></img>
+                                    </template>
+                                    <template if:false={recordData.hasdepotIcon}>
+                                        <label class="field-name">N/A</label>
+                                    </template> -->
+                                    <label class="field-value" style="text-align: left;width: 45%;">{recordData.End_User_Name__c}</label>
+                                    <label class="field-value" style="width: 45%;text-align: right;">{recordData.Depot_Name__c}</label>
+                                </div>
+                            </div>
+                            <template if:true={recordData.isStatusEngaged}>
+                                <div class="contractor-number">
+                                    <label>Contractor Number</label> <label><b>{recordData.Generate_ID__c}</b></label>
+                                </div>
+                            </template>
+                            <div class="contractor-info">
+                                <div class="section-title">Contractor Information</div>
+                                <div class="section-data">
+                                    <div class="data">
+                                        <label class="field-name">Phone</label> <label
+                                            class="field-value">{recordData.Phone}</label>
+                                    </div>
+                                    <div class="data">
+                                        <label class="field-name">Email</label> <label
+                                            class="field-value">{recordData.Email__c}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="compliance-info">
+                                <div class="section-title">Compliance Information</div>
+                                <div class="section-data">
+                                    <div class="data">
+                                        <label class="field-name">NI Number</label> <label
+                                            class="field-value">{recordData.National_Insurance_Number__c}</label>
+                                    </div>
+                                    <div class="data">
+                                        <label class="field-name">UTR Number</label> <label
+                                            class="field-value">{recordData.URT_Number_Entry__c}</label>
+                                    </div>
+                                    <div class="data">
+                                        <label class="field-name">VAT Number</label> <label
+                                            class="field-value">{recordData.VAT_Number_Entry__c}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <template if:true={isContractorSelect}>
+                                <div class="engagement-info">
+                                    <div class="section-title">Engagement Details</div>
+                                    <div class="section-data">
+                                        <div class="data">
+                                            <label class="field-name">Engaged Date</label> <label
+                                                class="field-value">{recordData.Engaged_Date}</label>
+                                        </div>
+                                        <div class="data">
+                                            <label class="field-name">Disengaged Date</label> <label
+                                                class="field-value">{recordData.Disengaged_Date}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <!-- <div class="contact-info">
+                                <div class="section-title">Contact Information</div>
+                                <div class="section-data">
+                                    <table>
+                                        <tr>
+                                            <td style="width: 80%;">
+                                                <div>
+                                                    <div class="field-name" style="margin-bottom: 10px;">Background Check</div> 
+                                                    <div class="field-name" style="margin-bottom: 10px;">Toxicology Check</div> 
+                                                    <div class="field-name" style="margin-bottom: 10px;">DVLA Check</div>   
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <div style="margin-bottom: 10px;">
+                                                        <template if:true={recordData.hasBGCheckAvailable}>
+                                                            <template if:true={recordData.isBGCheckPassed}>
+                                                                <div class="Passed-Download">
+                                                                    <div><label class="field-value" style="color: #24D495;font-weight: bold;">{recordData.Background_Check_Status__c}</label></div>
+                                                                    <div><img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="BgCheck"
+                                                                        onclick={handleDownloadDoc}></img></div>
+                                                                    
+                                                                </div>
+                                                            </template>
+                                                            <template if:false={recordData.isBGCheckPassed}>
+                                                                <label class="field-value" style="color: #D5493D;font-weight: bold;">{recordData.Background_Check_Status__c}</label>
+                                                            </template>
+                                                        </template>
+                                                        <template if:false={recordData.hasBGCheckAvailable}>
+                                                            <label class="field-value" style="font-weight: bold;">PENDING</label>
+                                                        </template>
+                                                        
+                                                    </div>
+                                                    <div style="margin-bottom: 10px;">
+                                                        <template if:true={recordData.hasToxicAvailable}>
+                                                            <template if:true={recordData.isToxicPassed}>
+                                                                <div class="Passed-Download">
+                                                                    <div><label class="field-value" style="color: #24D495;font-weight: bold;">{recordData.Toxicology_Status__c}</label></div>
+                                                                    <div><img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="TxCheck"
+                                                                        onclick={handleDownloadDoc}></img></div>
+                                                                </div>
+                                                            </template>
+                                                            <template if:false={recordData.isToxicPassed}>
+                                                                <label class="field-value" style="color: #D5493D;font-weight: bold;">{recordData.Toxicology_Status__c}</label>
+                                                            </template>
+                                                        </template>
+                                                        <template if:false={recordData.hasToxicAvailable}>
+                                                            <label class="field-value" style="font-weight: bold;">PENDING</label>
+                                                        </template>
+                                                    </div>
+                                                    <div style="margin-bottom: 10px;">
+                                                        <template if:true={recordData.isDVLAPassed}>
+                                                            <div class="Passed-Download">
+                                                                <label class="field-value" style="color: #24D495;font-weight: bold;">PASSED</label>
+                                                                <img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="DvlaCheck"
+                                                                            onclick={handleDownloadDoc}></img>
+                                                            </div>
+                                                        </template>
+                                                        <template if:false={recordData.isDVLAPassed}>
+                                                            <label class="field-value" style="color: #D5493D;font-weight: bold;">FAIL</label>
+                                                        </template>
+                                                    </div>
+    
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                     <div class="data">
+                                        <label class="field-name">Background Check</label> 
+                                        <div>
+                                            <template if:true={recordData.isBGCheckPassed}>
+                                                <div class="Passed-Download">
+                                                    <div><label class="field-value" style="color: #24D495;font-weight: bold;">{recordData.Background_Check_Status__c}</label></div>
+                                                    <div><img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="BgCheck"
+                                                        onclick={handleDownloadDoc}></img></div>
+                                                    
+                                                </div>
+                                                
+                                            </template>
+                                            <template if:false={recordData.isBGCheckPassed}>
+                                                <label class="field-value" style="color: #D5493D;font-weight: bold;">{recordData.Background_Check_Status__c}</label>
+                                            </template>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="data">
+                                        <label class="field-name">Toxicology Check</label>  
+                                        <div>
+                                            <template if:true={recordData.isToxicPassed}>
+                                                <div class="Passed-Download">
+                                                    <div><label class="field-value" style="color: #24D495;font-weight: bold;">{recordData.Toxicology_Status__c}</label></div>
+                                                    <div><img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="TxCheck"
+                                                        onclick={handleDownloadDoc}></img></div>
+                                                </div>
+                                                
+                                            </template>
+                                            <template if:false={recordData.isToxicPassed}>
+                                                <label class="field-value" style="color: #D5493D;font-weight: bold;">{recordData.Toxicology_Status__c}</label>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="data">
+                                        <label class="field-name">DVLA Check</label>  
+                                        <template if:true={recordData.isDVLAPassed}>
+                                            <div class="Passed-Download">
+                                                <label class="field-value" style="color: #24D495;font-weight: bold;">PASSED</label>
+                                                <img class="fileDownload-btn" src={fileDownloadIcon} data-doc-type="DvlaCheck"
+                                                            onclick={handleDownloadDoc}></img>
+                                            </div>
+                                        </template>
+                                        <template if:false={recordData.isDVLAPassed}>
+                                            <label class="field-value" style="color: #D5493D;font-weight: bold;">FAIL</label>
+                                        </template>
+                                    </div> 
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="right-panel" >
+                        <div class="tab-section">
+                            <ul style="display: flex; font-family: var(--color-font-primary);font-size: 16px;" class="tabMenu-list">
+                                <template for:each={tabMenu} for:item="tabItem">
+                                    <template if:true={tabItem.selected}>
+                                        <li key={tabItem.id} class="Information activeMenuTab"
+                                            data-tab-name={tabItem.label} onclick={handleTabItemClick}
+                                            data-menuid={tabItem.id}>
+                                            <div class="tab">{tabItem.label}</div>
+                                        </li>
+                                    </template>
+                                    <template if:false={tabItem.selected}>
+                                        <li key={tabItem.id} class="Information" data-tab-name={tabItem.label}
+                                            onclick={handleTabItemClick} data-menuid={tabItem.id}>
+                                            <div class="tab">{tabItem.label}</div>
+                                        </li>
+                                    </template>
+
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="tabMenu-section" style="font-family: var(--color-font-secondary);">
+
+                            <template if:true={isContractorSelect}>
+
+                                
+                                    <div class="section-button">
+                                        <template if:true={recordData.isStatusEngaged}>
+                                            <div class="profile_btn"><button onclick={handleNewDepot}>Assign New Depot</button></div>
+                                        </template>
+                                        
+                                        <template if:true={recordData.isStatusDisengaged}>
+                                            <div class="profile_btn"><button onclick={handleDisengage}>Disengage</button></div>
+                                        </template>
+                                    </div>
+
+                                <div class="Personal-section">
+                                    <div class="slds-p-around_medium">
+                                        <div class="menu-section-title">Personal Information</div>
+                                        <div class=menu-section-data>
+                                            <div class="slds-grid slds-wrap">
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">First Name</div>
+                                                        <div>{recordData.First_Name__c}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">Last Name</div>
+                                                        <div>{recordData.Last_Name__c}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">Date of Birth</div>
+                                                        <div>{recordData.Date_of_Birth}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slds-grid slds-wrap">
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">Driver Role</div>
+                                                        <div>{recordData.Role__c}</div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">External Id</div>
+                                                        <div>N/A</div>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="slds-col slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-size_4-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">Preferred Language
+                                                        </div>
+                                                        <div>
+                                                            {recordData.Preffered_Language__c}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slds-grid slds-wrap">
+                                                <div
+                                                    class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                                                    <div class="contractor-field">
+                                                        <div class=" field-title">Main Contractor Notes
+                                                        </div>
+                                                        <lightning-textarea rows="1" class="admin_note" onchange={handleContractorChange}
+                                                            name="adminNotes" value={recordData.Admin_Notes__c} message-when-value-missing="Please Enter Admin Note" required="true"
+                                                            style="width: 100%;">{recordData.Admin_Notes__c}
+                                                        </lightning-textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="save-button">
+                                            <button class="slds-button btnSave"
+                                                onclick={handleSaveContractor}>Save</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="Address-section">
+                                    <div class="slds-p-around_medium" style="display: flex; width: 100%">
+                                        <div class="current-address">
+                                            <div class="menu-section-title">Current Address Details</div>
+                                            <div class=menu-section-data>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Address Line 1
+                                                            </div>
+                                                            <div>
+                                                                {recordData.Address_Line_1__c}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Address Line 2
+                                                            </div>
+                                                            <div>
+                                                                {recordData.Address_Line_2__c}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Town</div>
+                                                            <div>{recordData.Town__c}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Country</div>
+                                                            <div>{recordData.Country__c}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Postcode</div>
+                                                            <div>{recordData.Postcode__c}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <template if:true={recordData.showPreviousAddress}>
+                                            <div class="previous-address">
+                                                <div class="menu-section-title">Previous Address Details</div>
+                                                <div class=menu-section-data>
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Address Line 1
+                                                                </div>
+                                                                <div>
+                                                                    {recordData.Previous_Address_Line_1__c}</div>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Address Line 2
+                                                                </div>
+                                                                <div>
+                                                                    {recordData.Previous_Address_Line_2__c}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Town</div>
+                                                                <div>
+                                                                    {recordData.Previous_Town__c}</div>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Country</div>
+                                                                <div>
+                                                                    {recordData.Previous_Country__c}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Postcode</div>
+                                                                <div>
+                                                                    {recordData.Previous_Postcode__c}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+
+                                    </div>
+                                </div>
+
+                            </template>
+
+                            <template if:true={isFinacialSelect}>
+
+                                <div class="finacialContainer">
+                                    <c-g-connect-driver-finance-info record-id={recordId}></c-g-connect-driver-finance-info>
+                                </div>
+                            </template>
+
+                            <!-- <template if:true={isVehicleSelect}>
+                                <div class="comingsoon-section">
+                                    <c-g-connect-coming-soon></c-g-connect-coming-soon>
+                                </div>
+                            </template> -->
+
+                            <template if:true={isIncidentsSelect}>
+            
+                                <div class="section-button">
+                                    <div class="search-section">
+                                        <lightning-input placeholder="Search By Ref." class ="search_btn" variant="label-hidden" name="SearchName" type="search"
+                                        onchange={onchangeincidentDetails} style="width: 100%;" value={incidentSearchValue}></lightning-input>
+                                    </div>   
+                                    <div class="profile_btn"><button onclick={handleNewIncident}>+ New Incident</button></div>
+                                </div>
+    
+                                <div class="incident-log-data">
+                                    <div class="incident-log-div">
+                                        <table class="incident-log-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="table-col" style="width: 10%;">Ref.</th>
+                                                    <th scope="table-col" style="width: 10%;">End User</th>
+                                                    <th scope="table-col" style="width: 20%;">Type</th>
+                                                    <th scope="table-col" style="width: 20%;">Requested</th>
+                                                    <th scope="table-col" style="width: 10%;">Accepted</th>
+                                                    <th scope="table-col" style="width: 10%;">Status</th>
+                                                    <!-- <th scope="table-col" style="width: 10%;">Deduction</th> -->
+                                                    <th scope="table-col" style="width: 4%;">
+                                                        <div class="table-col" ></div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="incident-record-data">
+                                                <template if:true={incidentLogsAvailiable}>
+                                                    <template for:each={incidentLogList} for:item="record" for:index="index">
+                                                        <tr key={record.Id}>    
+                                                            <td>{record.Name}</td>
+                                                            <td>{record.End_User__r.Name}</td>
+                                                            <td>{record.Type__c}</td>
+                                                            <td>{record.DateofIncident}</td>
+                                                            <td>{record.Accepted_Date__c}</td>
+                                                            <td>{record.Status__c}</td>
+                                                            <td>
+                                                                <div class="record-menu-div">
+                                                                    <div>
+                                                                        <img class="record-menu" src={recordMenuIcon} onclick={handleIncidentMenuClick} data-selected-id={record.Id} data-index={index}></img>
+                                                                    </div>
+                                                                    <template if:true={record.visibleRecordMenu}>
+                                                                        <div class="dropdownMenuIncident">
+                                                                            <ul class="dropdownMenuList">
+                                                                                <li class="dropdownMenuItem" onclick={handleIncidentViewEditClick} data-selected-id={record.Id} data-action-type="view">
+                                                                                    <div class="menu-item">
+                                                                                         <img src={viewIcon} alt="View Icon" class="menu-icon" />
+                                                                                        <span>View Incident</span>
+                                                                                    </div>
+                                                                                </li>
+                                                                                
+                                                                                <!-- <li class="dropdownMenuItem" onclick={handleIncidentViewEditClick} data-selected-id={record.Id} data-action-type="edit">
+                                                                                     <div class="menu-item">
+                                                                                        <img src={editIcon} alt="Edit Icon" class="menu-icon" />
+                                                                                        <span>Edit Details</span>
+                                                                                    </div>
+                                                                                </li>
+                                                                                
+                                                                                <li class="dropdownMenuItem" onclick={handleIncidentDeleteClick} data-selected-id={record.Id} data-action-type="delete">
+                                                                                    <div class="menu-item">
+                                                                                        <img src={deleteIcon} alt="Delete Icon" class="menu-icon" />
+                                                                                        <span>Delete Incident</span>
+                                                                                    </div>
+                                                                                </li> -->
+                                                                            </ul>
+                                                                        </div>
+                                                                    </template>
+                                                                </div>
+            
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </template>
+                                                <template if:false={incidentLogsAvailiable}>
+                                                    <tr>
+                                                        <td colspan="6">No incident logs available.</td>
+                                                    </tr>
+                                                </template>                                               
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <template if:true={showViewIncidentModal}>
+                                <c-g-connect-view-edit-incident incident-id={selectedIncidentId} 
+                                                incident-data={incidentViewRecord}
+                                                edit-mode-enabled={showEditIncidentModal}
+                                                view-mode-enabled={showViewIncidentModal}
+                                                oncallclosemethod={closeIncidentModal}>
+                                </c-g-connect-view-edit-incident>
+                                    <!-- <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-incident-modal">
+
+                                        <div class="slds-modal__container">
+                                            <header class="slds-modal__header dialogueHeader">
+                                                <h2 class="slds-text-heading_medium custom-header">VIEW INCIDENT DETAILS</h2>
+                                                <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close" onclick={closeViewIncidentModal}>
+                                                    <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                                                </button>
+                                            </header>
+
+                                            <div class="slds-modal__content slds-p-around_medium">
+                                                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                                                    <div class="slds-col slds-size_1-of-2 ">
+                                                        <p><strong>Ref.:</strong></p> <p>{incidentViewRecord.Name}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2 ">
+                                                        <p><strong>Title:</strong></p> <p>{incidentViewRecord.Title__c}</p>
+                                                    </div>
+                                                 </div>
+
+                                                 <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                                                    <div class="slds-col slds-size_1-of-2 ">
+                                                        <p><strong>Type:</strong></p> <p>{incidentViewRecord.Type__c}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <p><strong>Requested Date:</strong></p> <p>{incidentViewRecord.Requested_Date__c}</p>
+                                                    </div>
+                                                 </div>
+
+                                                 <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <p><strong>Accepted Date:</strong></p> <p>{incidentViewRecord.Accepted_Date__c}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <p><strong>Comment:</strong></p> <p>{incidentViewRecord.Comment__c}</p>
+                                                    </div>
+                                                 </div>
+
+                                                 <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <p><strong>Status:</strong></p> <p>{incidentViewRecord.Status__c}</p>
+                                                    </div>    
+                                                 </div>   
+                                            </div>
+
+                                            
+                                            <footer class="slds-modal__footer centered-footer dialogueFooter">
+                                                <button class="slds-button slds-button_brand closeFooter-button" onclick={closeViewIncidentModal}>Close</button>
+                                            </footer>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open"></div> -->
+                            </template>
+
+
+                            <template if:true={showEditIncidentModal}>
+                                <c-g-connect-view-edit-incident incident-id={selectedIncidentId} 
+                                                incident-data={incidentViewRecord}
+                                                edit-mode-enabled={showEditIncidentModal}
+                                                view-mode-enabled={showViewIncidentModal}
+                                                oncallclosemethod={closeIncidentModal}>
+                                </c-g-connect-view-edit-incident>
+                                <!-- <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal">
+                                    <div class="slds-modal__container">
+                                        
+                                        <header class="slds-modal__header dialogueHeader">
+                                            <h2 class="slds-text-heading_medium custom-header">Edit Incident</h2>
+                                            <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close" onclick={closeEditIncidentModal}>
+                                                <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                                            </button>
+                                        </header>
+
+                                        
+                                        <div class="slds-modal__content slds-p-around_medium">
+                                            <lightning-input
+                                                label="Ref."
+                                                value={incidentViewRecord.Name}
+                                                onchange={handleInputChange}
+                                                data-field="Name"
+                                            ></lightning-input>
+
+                                            <lightning-input
+                                                label="Title"
+                                                value={incidentViewRecord.Title__c}
+                                                onchange={handleInputChange}
+                                                data-field="Title__c"
+                                                message-when-value-missing="Please select the Title" required="true"
+                                            ></lightning-input>
+
+                                            <lightning-combobox
+                                                label="Type"
+                                                value={incidentViewRecord.Type__c}
+                                                placeholder="Select Type"
+                                                options={type_option}
+                                                onchange={handleInputChange}
+                                                data-field="Type__c"
+                                                message-when-value-missing="Please select the Type" required="true"
+                                            ></lightning-combobox>
+
+                                            <lightning-input
+                                                type="date"
+                                                label="Requested Date"
+                                                value={incidentViewRecord.Requested_Date__c}
+                                                onchange={handleInputChange}
+                                                data-field="Requested_Date__c"
+                                            ></lightning-input>
+
+                                            <lightning-input
+                                                type="date"
+                                                label="Accepted Date"
+                                                value={incidentViewRecord.Accepted_Date__c}
+                                                onchange={handleInputChange}
+                                                data-field="Accepted_Date__c"
+                                            ></lightning-input>
+
+                                            <lightning-textarea
+                                                label="Comment"
+                                                value={incidentViewRecord.Comment__c}
+                                                onchange={handleInputChange}
+                                                data-field="Comment__c"
+                                            ></lightning-textarea>
+
+                                            <lightning-combobox
+                                                label="Status"
+                                                value={incidentViewRecord.Status__c}
+                                                placeholder="Select a Status"
+                                                options={status_option}
+                                                onchange={handleInputChange}
+                                                data-field="Status__c"
+                                            ></lightning-combobox>
+                                        </div>
+
+                                        
+                                        <footer class="slds-modal__footer centered-footer dialogueFooter">
+                                            <button class="slds-button slds-button_brand continue-button" onclick={handleSaveIncident}>Save</button>
+                                            <button class="slds-button slds-button_neutral" onclick={closeEditIncidentModal}>Cancel</button>
+                                        </footer>
+                                    </div>
+                                </section>
+                                <div class="slds-backdrop slds-backdrop_open"></div> -->
+                            </template>
+
+
+
+                            
+
+                            <template if:true={isInvoicesSelect}>
+                                <div class="comingsoon-section">
+                                    <c-g-connect-coming-soon></c-g-connect-coming-soon>
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="down-Panel">
+                    <template if:true={isContractorSelect}>
+                        <div class="doctab-menu">
+                            <ul style="display: flex;font-family: var(--color-font-primary);font-size: 17px;" class="docMenu-list" >
+                                <template for:each={tabDocMenu} for:item="tabItem">
+                                    <template if:true={tabItem.selected}>
+                                        <li key={tabItem.id} class="activeDocMenu" data-tab-name={tabItem.label}
+                                            onclick={handleDocTabItemClick} data-docmenuid={tabItem.id}>
+                                            <div class="tab">{tabItem.label}</div>
+                                        </li>
+                                    </template>
+                                    <template if:false={tabItem.selected}>
+                                        <li key={tabItem.id} data-tab-name={tabItem.label}
+                                            onclick={handleDocTabItemClick} data-docmenuid={tabItem.id}>
+                                            <div class="tab">{tabItem.label}</div>
+                                        </li>
+                                    </template>
+
+                                </template>
+                            </ul>
+                        </div>
+
+                        <template if:true={isDocumentSelect}>
+
+                            <div class="doc-menu-title">Contractor Documentation</div>
+                            <div class="document-menu-section">
+                                <div class="image-section" style="display: flex;">
+
+                                    <!-- DL data -->
+                                    <div class="image-section-data dl-section">
+                                        <div class="customHeaderFlex">  
+                                            <p class="image-section-title">Driving Licence</p>
+                                        
+                                            <button class="slds-button btnDwl" data-doctype="GConnect DL"
+                                                onclick={handleDownload}>Download</button>
+                                        
+                                        </div>
+                                        <template if:true={showError}>
+                                            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                                                <div class="slds-modal__container">
+                                                    <!-- Modal Header -->
+                                                    <header class="slds-modal__header slds-theme_error">
+                                                        <h2 class="slds-modal__title slds-hyphenate">Error</h2>
+                                                    </header>
+                                        
+                                                    <!-- Modal Body -->
+                                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id">
+                                                        <p>{errorMessage}</p>
+                                                    </div>
+                                        
+                                                    <!-- Modal Footer -->
+                                                    <footer class="slds-modal__footer">
+                                                        <button class="slds-button slds-button_neutral" onclick={closeErrorModal}>Close</button>
+                                                    </footer>
+                                                </div>
+                                            </section>
+                                            <!-- Backdrop -->
+                                            <div class="slds-backdrop slds-backdrop_open"></div>
+                                        </template>
+        
+                                        <div class="driving-licence-details">
+                                            <div class="driving-licence-images">
+                                                <div class="imageDiv">
+                                                    <template if:true={hasFrontDLImage}>
+                                                        <img src={dlFrontImage} class="frontImage"></img>
+                                                    </template>
+                                                    <template if:false={hasFrontDLImage}>
+                                                        <div class="imageNotAvaContainer">
+                                                                Image Not Available
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                <div class="imageDiv">
+                                                    <template if:true={hasBackDLImage}>
+                                                        <img src={dlBackImage} class="backImage"></img>
+                                                    </template>
+                                                    <template if:false={hasBackDLImage}>
+                                                        <div class="imageNotAvaContainer">
+                                                                Image Not Available
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                            <div class="driving-licence-data">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Driving Licence
+                                                                Country</div>
+                                                            <div>N/A</div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">DVLA Check</div>
+                                                            <div>N/A</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Driving Licence
+                                                                Number</div>
+                                                            <div>
+                                                                {recordData.Driving_Licence_Number__c}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Last Checked</div>
+                                                            <div>N/A</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Driving Licence
+                                                                Expiry</div>
+                                                            <div>
+                                                                {recordData.Driving_Licence_Expiry_Date__c}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Next Check</div>
+                                                            <div>N/A</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Driving Licence
+                                                                Type</div>
+                                                            <div>
+                                                                {recordData.Type_of_licence__c}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Points on Licence
+                                                            </div>
+                                                            <div>
+                                                                {recordData.Points_on_Licence__c}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Vehicles Can Drive
+                                                            </div>
+                                                            <div>N/A</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- RTW data -->
+                                    <div class="image-section-data rtw-section">
+                                        <div class="customHeaderFlex">
+                                            <div class="image-section-title">Right to Work</div>
+                                            <button class="slds-button btnDwl" data-doctype="GConnect RTW"
+                                            onclick={handleDownload}>Download</button>
+                                        </div>
+                                      
+
+
+                                        <div class="rtw-details">
+                                            <div class="rtw-images">
+                                                <template if:true={recordData.hasAccessCode}>
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                            <div class="contractor-field">
+                                                                <div class=" field-title">Access Code
+                                                                </div>
+                                                                <div>
+                                                                    {recordData.Access_Code__c}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <template if:false={recordData.hasAccessCode}>
+                                                    <div class="imageDiv">
+                                                        <template if:true={hasFrontRTWImage}>
+                                                            <img src={rtwFrontImage} class="frontImage"></img>
+                                                        </template>
+                                                        <template if:false={hasFrontRTWImage}>
+                                                            <div class="imageNotAvaContainer">
+                                                                Image Not Available
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                    <!-- <div class="imageDiv">
+                                                        <template if:true={hasBackRTWImage}>
+                                                            <img src={rtwBackImage} class="backImage"></img>
+                                                        </template>
+                                                        <template if:false={hasBackRTWImage}>
+                                                            <div class="imageNotAvaContainer">
+                                                                Image Not Available
+                                                            </div>
+                                                        </template>
+                                                    </div> -->
+                                                </template>
+                                            </div>
+                                            <div class="rtw-data">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">
+                                                                Citizenship/Immigration Status</div>
+                                                            <div>
+                                                                {recordData.Citizenship_Immigration_status__c}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Settled Status
+                                                            </div>
+                                                            <template if:true={recordData.hasSettledStatus}>
+                                                                <div>
+                                                                    {recordData.Settled_Status__c}</div>
+                                                            </template>
+                                                            <template if:false={recordData.hasSettledStatus}>
+                                                                <div>N/A</div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Biometric Evidence
+                                                            </div>
+                                                            <template if:true={recordData.hasBiometric}>
+                                                                <div>
+                                                                    {recordData.Biometric_Evidence__c}</div>
+                                                            </template>
+                                                            <template if:false={recordData.hasBiometric}>
+                                                                <div>N/A</div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Date Of Entry</div>
+                                                            <template if:true={recordData.hasEntryDate}>
+                                                                <div>
+                                                                    {recordData.Date_of_Entry__c}</div>
+                                                            </template>
+                                                            <template if:false={recordData.hasEntryDate}>
+                                                                <div>N/A</div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Right to work
+                                                                document</div>
+                                                            <template if:true={recordData.hasRTWDoc}>
+                                                                <div>
+                                                                    {recordData.Right_to_work_document__c}</div>
+                                                            </template>
+                                                            <template if:false={recordData.hasRTWDoc}>
+                                                                <div>N/A</div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_6-of-12">
+                                                        <div class="contractor-field">
+                                                            <div class=" field-title">Date Of Expiry
+                                                            </div>
+                                                            <template if:true={recordData.hasExpiryDate}>
+                                                                <div>
+                                                                    {recordData.RTW_Expiry_Date__c}</div>
+                                                            </template>
+                                                            <template if:false={recordData.hasExpiryDate}>
+                                                                <div>N/A</div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+
+
+                        </template>
+
+                        <template if:true={isContractSelect}>
+                            <div class="contract-section">
+                                <c-file-zip-download-button record-id={recordId}></c-file-zip-download-button>
+                            </div>
+                        </template>
+                    </template>
+                    <!-- <template if:true={isFinacialSelect}>
+                        <c-g-connect-driver-perfomance></c-g-connect-driver-perfomance>
+                    </template> -->
+                </div>
+            </div>
+        </template>
+        <template if:false={recordData}>
+            <div class="content-container">
+                <template if:true={isSpinner}>
+                    <div class="overlay">
+                        <lightning-spinner alternative-text="Uploading" size="small"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+
+    <template if:true={openNewDepotModal}>
+        <template if:true={isSpinner}>
+            <div class="overlay">
+                <lightning-spinner alternative-text="Uploading" size="small"></lightning-spinner>
+            </div>
+        </template>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width:100%">
+
+                <header class="slds-modal__header" style="padding: 0;">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeDepotModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                <div class="slds-modal__content">
+                    <template if:true={showDepotData}>
+                        <div class="new_depot_modal">
+                            <div class="depot_modal_title">Assign New Depot </div>
+                            <div class="depot_modal_data">
+                                <div class="slds-grid slds-wrap" style="font-family: var(--color-font-secondary);">
+                                    <div
+                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                                        <lightning-combobox label="Select End User" name="SelectedEndUser" value={SelectedEndUser}
+                                            options={depotOptions} class="SelectEndUserValid"
+                                            message-when-value-missing="Please Select End User" required="true"
+                                            onchange={onchangeDepotDetails}> </lightning-combobox>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                                        <lightning-combobox label="Select Depot" name="selectedDepot" value={selectedDepot}
+                                            options={relatedDepotOptions} required="true" class="depotValid"
+                                            message-when-value-missing="Please Select Depot" onchange={onchangeDepotDetails}>
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                        
+                                <div class="new_depot_save">
+                                    <button onclick={submitAssignedDepot}>Assign Depot</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showSuccessMessage}>
+                        <div style="text-align: center;padding: 40px 0px;">
+                            <div style="font-weight: bold;font-size: 20px;text-align: center;margin-bottom: 10px;color: green;">{depotMessage}</div>
+                        </div>
+                    </template>
+                    
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <template if:true={openNewIncident}>
+        <c-g-connect-incident-modal record-id={recordId} contact-id={contactId} oncallclosemethod={closehandleNewIncident} onnewincidentrecord={handleNewIncidentRecord} onclosesuccess={handleCloseSuccessModal}> </c-g-connect-incident-modal>
+    </template>
+
+</template>

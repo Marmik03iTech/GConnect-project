@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- VAT Registration Status --></label>
+    <name>VAT_Registration__c</name>
+    <picklistValues>
+        <masterLabel>De-registered</masterLabel>
+        <translation><!-- De-registered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HMRC Info</masterLabel>
+        <translation><!-- HMRC Info --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Registered</masterLabel>
+        <translation><!-- Not Registered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation><!-- Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qualified</masterLabel>
+        <translation><!-- Qualified --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Registered</masterLabel>
+        <translation><!-- Registered --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Income_Gross__c</fullName>
+    <externalId>false</externalId>
+    <formula>Income_1_Gross__c + Income_2_Gross__c + Income_3_Gross__c + Income_4_Gross__c + Income_5_Gross__c + Income_6_Gross__c +
+Income_7_Gross__c + Income_8_Gross__c + Income_9_Gross__c + Income_10_Gross__c + Income_11_Gross__c + Income_12_Gross__c + Income_13_Gross__c + Income_14_Gross__c + Income_15_Gross__c + Income_16_Gross__c + Income_17_Gross__c + Income_18_Gross__c +
+Income_19_Gross__c + Income_20_Gross__c + Income_21_Gross__c + Income_22_Gross__c + Income_23_Gross__c + Income_24_Gross__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Income Gross</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

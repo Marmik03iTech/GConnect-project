@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Role --></label>
+    <name>YotiIDV__Role__c</name>
+    <picklistValues>
+        <masterLabel>Admin User</masterLabel>
+        <translation><!-- Admin User --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business User</masterLabel>
+        <translation><!-- Business User --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yoti User</masterLabel>
+        <translation><!-- Yoti User --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

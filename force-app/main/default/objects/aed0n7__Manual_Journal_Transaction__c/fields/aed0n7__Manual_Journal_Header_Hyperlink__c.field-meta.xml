@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Manual_Journal_Header_Hyperlink__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&apos;/&apos; &amp;  aed0n7__Manual_Journal_Header__c ,   aed0n7__Manual_Journal_Header__r.Name , &apos;_blank&apos;)</formula>
+    <label>Manual Journal Header Hyperlink</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,117 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-incident-modal">
+        <div class="slds-modal__container">
+            <!--incidentViewRecord Modal Header -->
+            <header class="slds-modal__header dialogueHeader">
+                <div class="main-header">
+                    <h2 class="slds-text-heading_medium custom-header">INCIDENT REPORT</h2>
+                </div>
+                <div class="close-icon">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close" onclick={closeIncidentModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </div>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium inputbold">
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2 ">
+                        <p><strong>Incident Number:</strong></p> <p>{incidentData.Name}</p>
+                    </div>
+                    
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2 ">
+                        
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Title Of Incident:</strong></p> 
+                            <p>{incidentData.Title__c}</p>
+                        </template>
+                        <template if:true={editModeEnabled}>
+                            <lightning-input class="slds-m-bottom_medium" label="Title Of Incident" placeholder="e.g N/S damage to door"
+                                name="title" value={incidentData.Title__c} onchange={handleInputChange}
+                                message-when-value-missing="Please enter the Title" required="true"
+                                data-id="title" data-field="Title__c">
+                            </lightning-input>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2">
+                         
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Date Of Incident:</strong></p>
+                            <p>{incidentData.Date_of_Incident__c}</p>
+                        </template>
+                        <template if:true={editModeEnabled}>
+                            <lightning-input class="slds-m-bottom_medium" type="date" label="Date Of Incident" 
+                                name="dateOfIncident" value={incidentData.Date_of_Incident__c} onchange={handleInputChange}
+                                message-when-value-missing="Please select the Date of Incident" required="true"
+                                data-id="dateOfIncident" data-field="Date_of_Incident__c">
+                            </lightning-input>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_2-of-2">
+                        <template if:true={viewModeEnabled}>
+                            <p><strong>Comment:</strong></p>
+                            <p>{incidentData.Comment__c}</p>
+                        </template>
+                        <template if:true={editModeEnabled}>
+                            <lightning-textarea class="slds-m-bottom_medium" name="comment" label="Comment" 
+                                value={incidentData.Comment__c} onchange={handleInputChange}
+                                data-id="comment" data-field="Comment__c">
+                            </lightning-textarea>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters incidentViewSpace">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>Linked Deduction:</strong></p> <p>DED001</p>
+                    </div>    
+                </div>   
+
+                    
+                <p class="slds-col slds-size_1-of-2 incidentViewSpace"><strong>Evidence:</strong></p> 
+                <div class="preview_div">
+                    <div class="image_container_right">
+                        <div class="image_container_right_data" style="display: flex;flex-wrap: wrap;width: 100%;">
+                            <template for:each={evidenceList} for:item="evidence" for:index="index">
+                                <div key={evidence.index} class="items">
+                                    <template if:true={evidence.isImage}>
+                                        <img src={evidence.fileLink} class="preview_image" alt="Evidence Image"/>
+                                    </template>
+                                    <template if:false={evidence.isImage}>
+                                        <!-- <p style="text-overflow: ellipsis; overflow: hidden;">{file.name}</p> -->
+                                        <img src={pdfIcon} class="preview_image" alt="Evidence Image"/>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer centered-footer dialogueFooter">
+                <button class="slds-button slds-button_neutral cancel-button" onclick={closeIncidentModal}>Cancel</button>
+                <template if:true={viewModeEnabled}>
+                    <button class="slds-button slds-button_brand submit-button" onclick={handleEditIncident}>Edit Incident</button>
+                </template>
+                <template if:true={editModeEnabled}>
+                    <button class="slds-button slds-button_brand submit-button" onclick={handleSaveIncident}>Save</button>
+                </template>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    
+</template>

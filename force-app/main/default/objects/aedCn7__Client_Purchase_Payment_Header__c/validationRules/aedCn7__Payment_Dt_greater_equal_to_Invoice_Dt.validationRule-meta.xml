@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__Payment_Dt_greater_equal_to_Invoice_Dt</fullName>
+    <active>true</active>
+    <errorConditionFormula>aedCn7__CL_Payment_Date__c &lt; aedCn7__Client_Purchase_Invoice_Header__r.aedCn7__CL_Invoice_Date__c</errorConditionFormula>
+    <errorMessage>Payment Date cannot be prior to Invoice Date</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Duplicate_SortOrder_Checking</fullName>
+    <active>false</active>
+    <description>Checks the duplicate TaxTreatment name with Sort Code.</description>
+    <errorConditionFormula>OR( UPPER(  aed0n7__Tax_Legislation__r.Name )  =  UPPER(  aed0n7__Tax_Legislation__r.Name ), ABS( aed0n7__Sort_Order__c )  =  ABS( aed0n7__Sort_Order__c  )  ,OR(ISNEW(),ISCHANGED( aed0n7__Sort_Order__c ) ))</errorConditionFormula>
+    <errorMessage>Sort Code is already Exist</errorMessage>
+</ValidationRule>

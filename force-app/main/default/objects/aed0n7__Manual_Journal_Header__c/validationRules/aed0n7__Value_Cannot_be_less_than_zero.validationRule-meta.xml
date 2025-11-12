@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Value_Cannot_be_less_than_zero</fullName>
+    <active>true</active>
+    <description>Not to allow the Negative numbers in credit and debit fields.</description>
+    <errorConditionFormula>OR(aed0n7__Debit__c &lt; 0, aed0n7__Credit__c &lt; 0)</errorConditionFormula>
+    <errorMessage>Value cannot be less than zero.</errorMessage>
+</ValidationRule>

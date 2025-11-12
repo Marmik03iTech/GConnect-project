@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Duplicate_Account_Name_Checking</fullName>
+    <active>false</active>
+    <description>Checks the duplicate Account name.</description>
+    <errorConditionFormula>AND( UPPER( Name) =  UPPER( Name )  , OR( ISNEW() , ISCHANGED( Name)))</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>Account name already exists.</errorMessage>
+</ValidationRule>

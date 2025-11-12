@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Core_Frustrations__c</fullName>
+    <label>Core Frustrations</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Compliance</fullName>
+                <default>false</default>
+                <label>Compliance</label>
+            </value>
+            <value>
+                <fullName>Driver Churn</fullName>
+                <default>false</default>
+                <label>Driver Churn</label>
+            </value>
+            <value>
+                <fullName>Lack of Service</fullName>
+                <default>false</default>
+                <label>Lack of Service</label>
+            </value>
+            <value>
+                <fullName>Manual Onboarding</fullName>
+                <default>false</default>
+                <label>Manual Onboarding</label>
+            </value>
+            <value>
+                <fullName>Recruitment</fullName>
+                <default>false</default>
+                <label>Recruitment</label>
+            </value>
+            <value>
+                <fullName>Slow Onboarding</fullName>
+                <default>false</default>
+                <label>Slow Onboarding</label>
+            </value>
+            <value>
+                <fullName>Transparency</fullName>
+                <default>false</default>
+                <label>Transparency</label>
+            </value>
+            <value>
+                <fullName>Trust</fullName>
+                <default>false</default>
+                <label>Trust</label>
+            </value>
+            <value>
+                <fullName>VAT Risk</fullName>
+                <default>false</default>
+                <label>VAT Risk</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

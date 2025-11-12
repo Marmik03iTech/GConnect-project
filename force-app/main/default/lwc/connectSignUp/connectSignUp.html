@@ -1,0 +1,217 @@
+<template>
+    <div class="overrideStyle"></div>
+    <template if:true={spinner}>
+        <div class="slds-align--absolute-center">
+            <lightning-spinner variant="brand" size="small"></lightning-spinner>
+        </div>
+    </template>
+    <template if:true={landingPage}>
+            <template if:true={mainPage}>
+                <div class="header">
+                    <div class="container">
+                        <div class="header_info">
+                            <template if:true={signUpButtonVisible}>
+                                <div><img src={DSPNavbarLogo} alt={mainContractorName}></div>
+                            </template>
+                            <template if:false={signUpButtonVisible}>
+                                <div><h3>{mainContractorName}</h3></div>
+                            </template>
+                            
+                            <template if:true={signUpButtonVisible}>
+                                <div class="signUp_btn" onclick={callSignUp}>Sign Up</div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero_section">
+                    <div class="container">
+                        <div class="hero_connect_img">
+                            <img src={connectWhitelogo}>
+                        </div>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12">
+                                <div>
+                                    <!-- <div class="hero_amazon_img">
+                                        <img src={DSPHeroSectionLogo} alt="Loading...">
+                                    </div> -->
+                                    <div class="hero_message">
+                                        {DSPContent}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12">
+                                <div class="hero_right">
+                                    <div class="hero_right_content">
+                                        <div>
+                                            <h2 class="primaryContent">Getting Started</h2>
+                                        </div>
+                                        <div class="getting_para1 secondaryContent">Use the button below to set up your account for payments with optional accountancy services.</div>
+                                        <div class="getting_para2 secondaryContent">Please note that having the following information readily available would be helpful (if applicable), but it is not mandatory:</div>
+                                        <div class="getting_icon">
+                                            <div class="icon_part">
+                                                <svg width="15"
+                                                    height="18" viewBox="0 0 22 18" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                                        fill="#DB4237" />
+                                                </svg>
+                                                <div class="getting_svg_right secondaryContent"> National Insurance Number</div>
+                                            </div>
+                                            <div class="icon_part">
+                                                <svg width="15"
+                                                    height="18" viewBox="0 0 22 18" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                                        fill="#DB4237" />
+                                                </svg>
+                                                <div class="getting_svg_right secondaryContent">Unique Tax Reference (UTR) Number</div>
+                                            </div>
+                                            <div class="icon_part">
+                                                <svg width="15"
+                                                    height="18" viewBox="0 0 22 18" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M21.9975 1.94579C21.9716 1.38861 21.7119 0.884492 21.3224 0.513037C20.9328 0.141581 20.4135 -0.0441467 19.8682 0.00891836C19.3228 0.0354509 18.8294 0.300776 18.4918 0.698764L8.10454 12.6384L3.35234 8.23401C2.96282 7.86255 2.44346 7.67683 1.89812 7.70336C1.35279 7.72989 0.859393 7.96868 0.521806 8.36667C0.15825 8.76466 -0.0235273 9.29531 0.0024409 9.85249C0.0284091 10.4097 0.262123 10.9138 0.651647 11.2587L6.90999 17.0693C7.27355 17.4143 7.76695 17.6 8.26034 17.6H8.36422H8.39018C8.90955 17.5735 9.40295 17.3347 9.79247 16.9102L21.5301 3.40508C21.8417 3.0071 22.0235 2.47645 21.9975 1.94579Z"
+                                                        fill="#DB4237" />
+                                                </svg>
+                                                <div class="getting_svg_right secondaryContent">VAT Number</div>
+                                            </div>
+                                        </div>
+                                        <div class="getting_btn">
+                                            <button onclick={callSignUp}>Let’s Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image_section">
+                    <div class="container">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12">
+                                <img src={secondSectionImage}>
+                            </div>
+                            <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12">
+                                <div class="img_section_right">
+                                    <h2 class="primaryContent" >
+                                        <span style="color: #1DC079;"><b>Elevating</b>  </span>  Your Financial Management
+                                    </h2>
+                                    <div class="img_section_right_para secondaryContent">
+                                        At Generate Connect, we're committed to helping you keep on top of managing your finances. Our expert team offers comprehensive services to handle your self-assessment, manage invoices, and ensure timely weekly payments.  Stay tax-savvy year-round and streamline your paperwork effortlessly, ensuring compliance and peace of mind for your business operations.
+                                    </div>
+                                    <!-- <div class="img_section_right_para secondaryContent">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                        incididunt ut labore et dolore magna aliqua.
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider_section">
+                    <div class="slider_section_top">
+                        <h2 class="primaryContent">Boost Your Financial Confidence with Generate Connect</h2>
+                        <div class="para secondaryContent">
+                            <!-- Whilst working with Warrior Logistics, Generate Connect will help you elevate your financial management. Discover how we can help you streamline your operations and empower you to thrive: -->
+                            {carouselContent}
+                        </div>
+                    </div>
+
+
+                    
+                     <div class="swiper-container swiper mySwiper">
+                            <div class="swiper-wrapper">
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel1Url} alt="">
+                                    </div>
+                                    <div class="slider_title">Payments Set-Up</div>
+                                    <div class="slider_para secondaryContent"> Configure your payment preferences with Generate Connect for seamless transactions</div>
+                                </div>
+                                
+                              </div>
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel2Url} alt="">
+                                    </div>
+                                    <div class="slider_title">Sign Your {mainContractorName} Documents</div>
+                                    <div class="slider_para secondaryContent">Complete your documentation swiftly and securely through Generate Connect to kickstart your partnership with {mainContractorName}.</div>
+                                </div>
+                                
+                              </div>
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel3Url} alt="">
+                                    </div>
+                                    <div class="slider_title">Invoicing</div>
+                                    <div class="slider_para secondaryContent">Simplify your weekly invoicing process with Generate Connect, we'll gather the information from your DSP
+                                    </div>
+                                </div>
+                                
+                              </div>
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel4Url} alt="">
+                                    </div>
+                                    <div class="slider_title">Self-Assessment Registration</div>
+                                    <div class="slider_para secondaryContent">Let Generate Connect guide you through the process of registering for self-assessment, ensuring compliance and peace of mind.</div>
+                                </div>
+                                
+                              </div>
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel5Url} alt="">
+                                    </div>
+                                    <div class="slider_title">Manage Expenses</div>
+                                    <div class="slider_para secondaryContent">Ensure your expenses are taken care of and filed with your tax returns with Generate Connect.</div>
+                                </div>
+                                
+                              </div>
+                              <div class="swiper-slide">
+                                <div class="slider_swiper">
+                                    <div class="slider_img">
+                                        <img src={carousel6Url} alt="">
+                                    </div>
+                                    <div class="slider_title">File Your Tax</div>
+                                    <div class="slider_para secondaryContent">Trust Generate Connect to simplify the tax filing process, ensuring accuracy and compliance every step of the way.
+                                    </div>
+                                </div>
+                                
+                              </div>
+                              
+                              
+                            </div>
+                            
+                          </div>
+                </div>                
+            </template>    
+            <template if:true={connectDetailsVisible}>
+                <div class="header">
+                    <div class="container">
+                        <div class="header_info">
+                            <div><img src={DSPNavbarLogo}></div>
+                            <template if:true={signUpButtonVisible}>
+                                <div class="signUp_btn" onclick={callSignUp}>Sign Up</div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <c-connect-details></c-connect-details>
+            </template>   
+        </template>
+        <template if:false={landingPage}>
+                    <div class="page_not_found">
+                        <img src={pageNotFound} width="600">
+                        <h2 class="primaryContent" style="color: #303143;font-size: 30px;margin-top: 10px;"><strong >Page Not Found</strong></h2>
+                    </div>
+               
+    </template>
+</template>

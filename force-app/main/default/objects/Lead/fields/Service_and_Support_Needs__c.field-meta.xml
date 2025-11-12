@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_and_Support_Needs__c</fullName>
+    <label>Service and Support Needs</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customisable to our workflows</fullName>
+                <default>false</default>
+                <label>Customisable to our workflows</label>
+            </value>
+            <value>
+                <fullName>Fast implementation / setup support</fullName>
+                <default>false</default>
+                <label>Fast implementation / setup support</label>
+            </value>
+            <value>
+                <fullName>Flexibility to evolve with business</fullName>
+                <default>false</default>
+                <label>Flexibility to evolve with business</label>
+            </value>
+            <value>
+                <fullName>Ongoing human support (not just ticketing)</fullName>
+                <default>false</default>
+                <label>Ongoing human support (not just ticketing)</label>
+            </value>
+            <value>
+                <fullName>References / case studies available</fullName>
+                <default>false</default>
+                <label>References / case studies available</label>
+            </value>
+            <value>
+                <fullName>Trusted account manager</fullName>
+                <default>false</default>
+                <label>Trusted account manager</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

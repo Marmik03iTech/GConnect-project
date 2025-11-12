@@ -1,0 +1,511 @@
+<apex:page renderAs="pdf"  applyBodyTag="false" standardController="aedCn7__Client_Sales_Invoice_Header__c" extensions="InvoicesController" >
+    
+    <head>
+        <style type="text/css" media="print">
+            @font-face {
+            font-family: 'Calibri';
+            src: url('{!URLFOR($Resource.CustomFonts, "Calibri.ttf")}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+            
+            @page {
+            size: A4; 
+            margin: 50px .1in 1.1in .1in;
+            @top-center {
+            content: element(header);
+            }
+            @bottom-left {
+            content: element(footer);
+            }
+            }
+            div.header {
+            padding: 10px;
+            position: running(header);
+            }
+            div.footer {
+            display: block;
+            padding: 10px;
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }
+            .page-break {
+            page-break-before: always;
+            }
+            
+            table {
+            width: 100%;    
+            }
+            .content {
+            padding-bottom: 10px;
+            font-size: 14px;
+            }
+            .contentPage2 {
+            padding-bottom: 30px;
+            font-size: 14px;
+            }
+            .contentPage3 {
+            padding-bottom: 30px;
+            font-size: 14px;
+            }
+            body {
+            font-family: sans-serif;
+            }
+            @page firstPage {
+            margin: 60px .1in 0.6in .1in;
+            }
+            
+            .page1 {
+            page: firstPage;
+            }
+            
+            .watermark {
+            position: fixed;
+            top: 20%; 
+            left: 25%;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+            }
+            .watermark img {
+            max-width: 100%;
+            max-height: 100%;
+            }
+            
+        </style>
+    </head>
+    <div class="header">  
+        <table style="border: none;margin-bottom: 10px;border-collapse: collapse;"> 
+            <tr style="color: white ;background-color: #083D2B;border-collapse: collapse;">
+                <td style="width: 43%;color: white;font-size: 20px;text-align: left;font-weight: bolder;padding: 2px 15px">Remittance Advice</td>
+                <td style="text-align: left;padding: 2px 15px">
+                    <apex:image url="{!URLFOR($Resource.GConnectWhitelogo)}" height="15" />
+                </td>
+                <td style="width: 30%;vertical-align: top;padding: 2px 15px">
+                    <div style="color: white;font-size: 20px;padding: 3px;text-align: right;">{!IF(ISBLANK(salesInvoice.Pay_Sheet__r.Remittance_invoice_number__c), 'Not Applicable', salesInvoice.Pay_Sheet__r.Remittance_invoice_number__c)}</div> 
+                </td>
+            </tr>
+            <tr style="background-color: #1DC079">
+                <td style="padding: 3px 15px"></td>
+                <td style="padding: 3px 15px"></td>
+                <td style="padding: 3px 15px"></td>
+            </tr>
+        </table>
+        
+    </div>  
+    <div class="footer" style="white-space: nowrap;">
+        <table style="border-collapse:collapse;width:100%;font-size:11px;">
+            <tr>
+                <td style="width:20%;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <td colspan="2" style="text-align: left;font-weight: bolder;">Client Information:</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;text-align: left;">G-Number:</td>
+                            <td style="text-align: right;">{!accountData.Generate_ID__c}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="width:15%;"></td>
+                <td style="width:20%;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <td style="font-weight: bolder;text-align: left;">UTR Number:</td>
+                            <td style="text-align: right;">{!IF(ISBLANK(accountData.URT_Number_Entry__c), 'Not Applicable', accountData.URT_Number_Entry__c)}</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;text-align: left;">VAT Number:</td>
+                            <td style="text-align: right;">{!IF(ISBLANK(accountData.aed0n7__VAT_Registration_Number__c), 'Not Applicable', accountData.aed0n7__VAT_Registration_Number__c)}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="width:15%;"></td>
+                <td style="width:20%;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <td style="font-weight: bolder;text-align: left;">Sort Code:</td>
+                            <td style="text-align: right;">{!IF(ISBLANK(accountData.Sort_Code__c), 'Not Applicable', accountData.Sort_Code__c)}</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;text-align: left;">Account No.:</td>
+                            <td style="text-align: right;">{!IF(ISBLANK(accountData.Bank_Account_No__c), 'Not Applicable', accountData.Bank_Account_No__c)}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table> 
+        <table style="border-collapse:collapse;width:100%;font-size:14px;color:white;background-color: #083D2B;margin-top:10px;">
+            <tr>
+                <td style="width:20%;text-align: left;padding:8px 15px;">Support@generateconnect.co.uk</td>
+                <td style="width:10%;padding:8px 15px;"></td>
+                <td style="width:25%;padding:8px 15px;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <td style="text-align: left;">Phone:</td>
+                            <td style="text-align: right;">0208 282 8218</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="width:22%;padding:8px 15px;"></td>
+                <td style="width:15%;text-align: center;padding:8px;">
+                    <apex:image url="{!URLFOR($Resource.connectRedandWhitelogo)}" height="27"/>
+                </td>
+            </tr>
+        </table>
+    </div> 
+    <div class="content" >
+        <table style="border-collapse:collapse;width:100%;color:black;font-size:11px;">
+            <tr>
+                <td style="background-color: #C4F0E2;width:40%;padding:0px;">
+                    <table style="padding:8px;">
+                        <tr>
+                            <td colspan="2" style="font-weight: bolder;padding:0px;">{!IF(ISBLANK(accountData.Main_Contractor__r.Name), 'Not Applicable', accountData.Main_Contractor__r.Name)}</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;padding:0px;width:25%;">Period:</td>
+                            <td style="padding:0px;width:75%;">{!IF(ISBLANK(salesInvoice.Pay_Sheet__r.Time_Period__r.Name), 'Not Applicable', salesInvoice.Pay_Sheet__r.Time_Period__r.Name)}</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;padding:0px;">End User:</td>
+                            <td style="padding:0px;">{!IF(ISBLANK(accountData.End_User__r.Name), 'Not Applicable', accountData.End_User__r.Name)}</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bolder;padding:0px;">Location:</td>
+                            <td style="padding:0px;">{!salesInvoice.aedCn7__CL_Analysis_1__r.Name}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="width:60%;text-align: right;padding:0px;">
+                    <table>
+                        <tr style="vertical-align: top;">
+                            <td style="padding:0px;">{!IF(ISBLANK(accountData.Name), 'Not Applicable', accountData.Name)}</td>
+                        </tr>
+                        <tr style="height:26px;">
+                            <td style="padding:0px;"></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px;">{!IF(ISBLANK(accountData.Email__c), 'Not Applicable', accountData.Email__c)}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:0px;">{!IF(ISBLANK(accountData.Main_Contractor__r.Name), 'Not Applicable',  accountData.SC_Product__r.Name)}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        
+        <table style="border-collapse:collapse;width:100%;color:black;margin-top:10px;">
+            <tr>
+                <td style="background-color: #C4F0E2;width:50%;font-size:11px;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <th style="text-align: center;width:50%;">Invoice Date:</th>
+                            <th style="text-align: center;width:50%;">Due Date:</th>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">{!IF(ISBLANK(invoiceDate), 'Not Applicable', invoiceDate)}</td>
+                            <td style="text-align: center;">{!IF(ISBLANK(remittanceDate), 'Not Applicable', remittanceDate)}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td style="background-color: #1DC079;width:50%;font-size:16px;">
+                    <table style="border-collapse:collapse;width:100%;">
+                        <tr>
+                            <td style="text-align: left;width:70%;">
+                                <div style="padding-left:15px">Net Remittance Amount:</div>
+                            </td>
+                            <td style="text-align: right;width:30%;">
+                                <div style="padding-right:15px">
+                                    <apex:outputText value="{0, number, £###,##0.00}">
+                                        <apex:param value="{!netTotalAmount}" />
+                                    </apex:outputText>
+                                </div>
+                                
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table> 
+          
+        <table class="tableborder" style="border-collapse:collapse;width:100%;margin-top:10px;">
+            <tr>
+                <td style="color:white;background-color: #0B7A4C;font-size:16px;padding: 2px 5px;width:22%">Sales Invoice:</td>
+                <td style="color:white;background-color: #0B7A4C;font-size:16px;padding: 2px 5px;width:8%">{!salesInvoice.Name}</td>
+                <td style="width:10%"></td>
+                <td style="width:10%"></td>
+                <td style="width:10%"></td>
+                <td style="width:13%"></td>
+                <td style="width:10%"></td>
+                <td style="width:17%"></td>
+            </tr>
+            <tr style="color: Black;font-size:11px;">
+                <th colspan="2" style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: left;">Product Description </th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Quantity</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Price</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">VAT Rate</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Net (£)</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">VAT (£)</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Gross (£)</th>
+            </tr>
+            <apex:repeat value="{!incomeProductList}" var="transaction">
+                <tr style="color: Black;font-size:11px;">
+                    <td colspan="2" style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: left;">
+                        <apex:outputText value="{!transaction.incomeProductName}" />
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="{0, number,###,##0.00}">
+                            <apex:param value="{!transaction.quantity}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="£{!transaction.price}" />
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        
+                        <apex:outputText value="{0, number, ###,##0.00}%">
+                            <apex:param value="{!IF(transaction.netAmount != 0, (transaction.vatRate / transaction.netAmount) * 100, 0)}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!transaction.netAmount}" />
+                        </apex:outputText>
+                    </td> 
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        
+                        <apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!(transaction.vatRate)}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        
+                        <apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!(transaction.grossAmount)}" />
+                        </apex:outputText>
+                    </td>
+                </tr> 
+                
+            </apex:repeat>
+            
+            <tr style="color: Black;font-size:11px;">
+                <td colspan="4" style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">Total</td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!totalProductNet}" />
+                    </apex:outputText>
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!totalProductTax}" />
+                    </apex:outputText>
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!totalProductGross}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr rendered="{!NOT(ISNULL(deductionsProductList))}">
+                <td colspan="2" style="color:white;background-color: #0B7A4C;font-size:16px;padding: 2px 5px;">Deductions</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr value="{!deductionsProductList}" style="color: Black;font-size:11px;">
+                <th colspan="2" style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: left;">Deductions </th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Quantity</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Price</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">VAT Rate</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Net (£)</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">VAT (£)</th>
+                <th style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">Gross (£)</th>
+            </tr>
+            <apex:repeat value="{!deductionsProductList}" var="DPList">
+                
+                <tr style="color: Black;font-size:11px;">
+                    <td colspan="2" style="border-top: 1px solid #0B7A4C;padding: 3px;">
+                        <apex:outputText value="{!DPList.deductionProductName}" />
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!DPList.quantity}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="£{!DPList.price}" />
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">0.00%</td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        <apex:outputText value="{0, number, ###,##0.00}">
+                            <apex:param value="{!(DPList.quantity * DPList.price)}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">0.00</td>
+                    <td style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                        
+                        <apex:outputText value="{0, number, -###,##0.00}">
+                            <apex:param value="{!(DPList.quantity * DPList.price)}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </apex:repeat>
+            <tr style="color: Black;font-size:11px;">
+                <td colspan="4" style="border-top: 1px solid #0B7A4C;padding: 3px;text-align: right;">
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">Total</td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!totalDeduction}" />
+                    </apex:outputText>
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    0.00
+                </td>
+                <td style="border-top: 1px solid #0B7A4C;border-bottom: 1px solid #0B7A4C;padding: 3px;text-align: right;font-weight: bolder;">
+                    <apex:outputText value="{0, number, -###,##0.00}">
+                        <apex:param value="{!totalDeduction}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr style="height:15px;">
+                <td style="padding: 6px;" colspan="8"></td>
+            </tr>
+            <tr style="color: Black;font-size:14px;">
+                <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                <td style="padding: 0px;text-align: left;" colspan="3">Gross Sales:</td>
+                <td style="padding: 0px;text-align: center;"></td>
+                <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                    <table style="border-right: 8px solid #0B7A4C;">
+                        <tr>
+                            <td>
+                                <apex:outputText value="{0, number, £###,##0.00}">
+                                    <apex:param value="{!totalProductGross}" />
+                                </apex:outputText>
+                            </td>
+                            <!--<td style="width: 6px;background: #0B7A4C;height: 20px;"></td>-->
+                        </tr>
+                    </table> 
+                </td>
+            </tr>
+            <tr style="color: Black;font-size:14px;">
+                <apex:outputPanel layout="none" rendered="{!showDeduction}">
+                    <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                    <td style="padding: 0px;text-align: left;" colspan="3">Less Deductions:</td>
+                    <td style="padding: 0px;text-align: center;"></td>
+                    <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                        <table style="border-right: 8px solid #0B7A4C;">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{0, number, -£###,##0.00}">
+                                        <apex:param value="{!totalDeduction}" />
+                                    </apex:outputText>
+                                </td>
+                                <!--<td style="width: 6px;background: #7030A0;height: 20px;"></td>-->
+                            </tr>
+                        </table> 
+                    </td>
+                </apex:outputPanel>
+            </tr>
+            <tr  style="color: Black;font-size:14px;">
+                <apex:outputPanel layout="none" rendered="{!showLessVAT}">
+                    <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                    <td style="padding: 0px;text-align: left;" colspan="3">Less VAT Held on Account:</td>
+                    <td style="padding: 0px;text-align: center;"></td>
+                    <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                        <table style="border-right: 8px solid #0B7A4C;">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{0, number, -£###,##0.00}">
+                                        <apex:param value="{!totalProductTax}" />
+                                    </apex:outputText>
+                                </td>
+                                <!--<td style="width: 6px;background: #61CBF3;height: 20px;"></td>-->
+                            </tr>
+                        </table> 
+                    </td>
+                </apex:outputPanel>
+            </tr>
+            <tr style="color: Black;font-size:14px;">
+                <apex:outputPanel layout="none" rendered="{!showFeeRemittanceData}">
+                    <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                    <td style="padding: 0px;text-align: left;" colspan="3">Less Connect Fee Invoice: </td>
+                    <td style="padding: 0px;text-align: center;"></td>
+                    <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                        <table style="border-right: 8px solid #0B7A4C;">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{0, number, -£###,##0.00}">
+                                        <apex:param value="{!totalFeegross}" />
+                                    </apex:outputText>
+                                </td>
+                               <!-- <td style="width: 6px;background: #7DB467;height: 20px;"></td>-->
+                            </tr>
+                        </table> 
+                    </td>
+                </apex:outputPanel>
+            </tr>
+            <tr style="color: Black;font-size:14px;">
+                <apex:outputPanel layout="none" rendered="{!showFeeRemittanceDataPaid}">
+                    <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                    <td style="padding: 0px;text-align: left;" colspan="3">Fee Paid from Funds Held on Account:</td>
+                    <td style="padding: 0px;text-align: center;"></td>
+                    <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                        <table style="border-right: 8px solid #0B7A4C;">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{0, number, £###,##0.00}">
+                                        <apex:param value="{!totalFeegross}" />
+                                    </apex:outputText>
+                                </td>
+                               <!-- <td style="width: 6px;background: #7DB467;height: 20px;"></td>-->
+                            </tr>
+                        </table> 
+                    </td>
+                </apex:outputPanel>
+                
+            </tr>
+            <tr style="color: Black;font-size:14px;">
+                <!--<apex:outputPanel layout="none" rendered="{!showFeeRemittanceData}">-->
+                    <td style="padding: 0px;text-align: right;" colspan="3"></td>
+                    <td style="padding: 0px;text-align: left;" colspan="3">Net Remittance Amount:</td>
+                    <td style="padding: 0px;text-align: center;"></td>
+                    <td style="padding: 0px;text-align: right;text-decoration: underline;">
+                        <table style="border-right: 8px solid #1DC079;">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{0, number, £###,##0.00}">
+                                        <apex:param value="{!netTotalAmount}" />
+                                    </apex:outputText>
+                                </td>
+                                <!--<td style="width: 6px;background: #FF5A3D;height: 20px;"></td>-->
+                            </tr>
+                        </table> 
+                    </td>
+               <!-- </apex:outputPanel>-->
+            </tr>
+            <tr style="height:10px;">
+                <td style="padding: 6px;" colspan="8"></td>
+            </tr>
+        </table>
+        
+    </div>
+ 
+    <div class="watermark">
+        <img src="{!URLFOR($Resource.draft)}" alt="Watermark Image"/>
+    </div>
+    
+    
+</apex:page>

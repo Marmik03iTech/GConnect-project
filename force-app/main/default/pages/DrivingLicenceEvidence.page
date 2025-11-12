@@ -1,0 +1,177 @@
+<apex:page renderAs="pdf" controller="DrivingLicenceEvidenceController" showHeader="false" applyHtmlTag="false" standardStylesheets="false">
+    <head>
+        <style type="text/css" media="print">
+            @page {
+                size: A4 landscape;
+                margin: 30px;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                color: #2E2E2E;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+                font-weight: bold;
+                text-align: center;
+                margin: 20px 0;
+            }
+
+            .sub-heading {
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .row {
+                display: flex;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .col {
+                flex: 1;
+                padding-right: 10px;
+            }
+
+            .label {
+                font-weight: bold;
+                display: block;
+            }
+
+            .value {
+                margin-top: 4px;
+            }
+
+            .evidence-image {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            img {
+                max-height: 280px;
+                max-width: 100%;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+            }
+
+            /* ✅ Exclude border from logo image */
+            .logo-img {
+                border: none !important;
+                border-radius: 0 !important;
+                max-height: 60px;
+                max-width: 200px;
+            }
+
+            td {
+                line-height: 24px;
+            }
+
+            .footer {
+                text-align: center;
+                font-size: 12px;
+                color: #555;
+                position: fixed;
+                bottom: 20px;
+                width: 100%;
+            }
+
+            table {
+                font-size: 16px;
+            }
+        </style>
+    </head>
+
+    <div class="header">
+        <table style="border: none; margin-bottom: 15px; border-collapse: collapse; width: 100%;">
+            <tr style="border-collapse: collapse; width: 100%; border:none; height: 50px;">
+                <td class="logo" style="width: 50%; text-align: left; border: none;">
+                    <!-- ✅ Border removed from this logo -->
+                    <apex:image styleClass="logo-img" url="{!URLFOR($Resource.GconnectLogo, 'Connect-Wordmark-MainColor.png')}" height="30" width="150" />
+                </td>
+                <td style="width:50%; text-align: right; padding: 4px; color: #455369;">
+                    <b>Evidence captured: </b> {!IF(ISBLANK(capturedDateStr), 'Not Applicable', capturedDateStr)}
+                </td>
+            </tr>
+            <tr>
+                <td class="title" style="width: 50%; font-weight: bolder; font-size: 20px; border-bottom: 3px solid #D8D8D8;">
+                    <div style="padding: 10px 5px; color: #455369;">
+                        Driving Licence Evidence Summary
+                    </div>
+                </td>
+                <td style="border-bottom: 3px solid #D8D8D8;"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="content">
+        <div style="padding-top: 12px;">
+            <div class="record_data">
+                <table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">Name:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(name), 'Not Applicable', name)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">Evidence Document:</td>
+                        <td style="width: 30%;">{!IF(ISBLANK(evidenceDocument), 'Not Applicable', evidenceDocument)}</td>
+                        
+                    </tr>
+                    <tr>
+                        <td style="width: 30%; font-weight: bolder; color: #455369;">Date of Birth:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(birthDateStr), 'Not Applicable', birthDateStr)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 30%; font-weight: bolder; color: #455369;">Driving Licence Number:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(licenceNumber), 'Not Applicable', licenceNumber)}</td>
+                        <td style="width: 10%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">Expiry Date:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(expiryDateStr), 'Not Applicable', expiryDateStr)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 30%; font-weight: bolder; color: #455369;">Document Status:</td>
+                        <td style="width: 30%;">{!IF(ISBLANK(status), 'Not Applicable', status)}</td>
+                        <td style="width: 10%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">Points on Licence:</td>
+                        <td>{!IF(ISBLANK(points), 'Not Applicable', points)}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr style="height: 30px;"></tr>
+                    <tr>
+                        <td colspan="2" style="font-weight: bolder; color: #455369;">Evidence Image:</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </table>
+
+                <table style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <tr>
+                        <td style="width: 47%;">
+                            <apex:image rendered="{!NOT(ISBLANK(dlFrontImageUrl))}" url="{!dlFrontImageUrl}"
+                                        style="border-radius: 8px;  width:auto; height:300px;"/>
+                        </td>
+                        <td style="width: 6%;"></td>
+                        <td style="width: 47%;">
+                            <apex:image rendered="{!NOT(ISBLANK(dlBackImageUrl))}" url="{!dlBackImageUrl}"
+                                        style="border-radius: 8px;  width:auto; height:300px;" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div style="height: 50px;"></div>
+    </div>
+
+    <div class="footer" style="font-style: italic;">
+        Generated on {!generatedDate}
+    </div>
+</apex:page>

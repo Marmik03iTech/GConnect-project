@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VAT_Return_Status__c</fullName>
+    <label>VAT Return Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Started</fullName>
+                <default>true</default>
+                <label>Not Started</label>
+            </value>
+            <value>
+                <fullName>Spend request</fullName>
+                <default>false</default>
+                <label>Spend request</label>
+            </value>
+            <value>
+                <fullName>Spend confirmed</fullName>
+                <default>false</default>
+                <label>Spend confirmed</label>
+            </value>
+            <value>
+                <fullName>Awaiting client confirmation</fullName>
+                <default>false</default>
+                <label>Awaiting client confirmation</label>
+            </value>
+            <value>
+                <fullName>Complete.</fullName>
+                <default>false</default>
+                <label>Complete.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

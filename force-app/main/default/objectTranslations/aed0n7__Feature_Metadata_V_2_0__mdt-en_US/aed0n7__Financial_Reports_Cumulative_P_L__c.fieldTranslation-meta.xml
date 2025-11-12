@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Financial Reports-Cumulative P &amp; L --></label>
+    <name>aed0n7__Financial_Reports_Cumulative_P_L__c</name>
+</CustomFieldTranslation>

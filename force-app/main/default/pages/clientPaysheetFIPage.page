@@ -1,0 +1,28 @@
+<apex:page standardController="Pay_Sheet__c" extensions="clientPaysheetController" action="{!postClientFeeSI}" recordSetVar="paysheetList">
+	<apex:outputPanel rendered="{!!isErrorReturn}">
+        <script>
+            window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Note!",
+                    "message":  "Client Fee Sales Invoice(s) with below minimum threshold and incorrect client account G-Number will not be processed.",
+                    "type": "Success"
+                });
+            }
+           window.history.back();
+        </script>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!isErrorReturn}">
+        <script>
+        	function showToast(){
+            	sforce.one.showToast({
+                	"title": "Error!",
+                    "message":   '{!errorMessageReturn}',
+                   	"type": "Error"
+	            });
+             }
+            //window.history.back();
+        </script>
+        </apex:outputPanel>
+    
+</apex:page>

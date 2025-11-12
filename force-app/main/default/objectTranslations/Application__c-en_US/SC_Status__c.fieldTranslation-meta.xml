@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- SC Status --></label>
+    <name>SC_Status__c</name>
+    <picklistValues>
+        <masterLabel>Contracts Pending</masterLabel>
+        <translation><!-- Contracts Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contracts Sent</masterLabel>
+        <translation><!-- Contracts Sent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Disengaged</masterLabel>
+        <translation><!-- Disengaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Documents Completed</masterLabel>
+        <translation><!-- Documents Completed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dormant</masterLabel>
+        <translation><!-- Dormant --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Engaged</masterLabel>
+        <translation><!-- Engaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Failed Onboarding</masterLabel>
+        <translation><!-- Failed Onboarding --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Onboarding</masterLabel>
+        <translation><!-- Onboarding --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Onboarding Initiated</masterLabel>
+        <translation><!-- Onboarding Initiated --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

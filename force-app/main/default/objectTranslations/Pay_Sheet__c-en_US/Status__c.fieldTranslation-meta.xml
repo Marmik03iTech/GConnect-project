@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>Status__c</name>
+    <picklistValues>
+        <masterLabel>Bank File created</masterLabel>
+        <translation><!-- Bank File created --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Fee Invoice created</masterLabel>
+        <translation><!-- Client Fee Invoice created --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Purchase Invoice created</masterLabel>
+        <translation><!-- Client Purchase Invoice created --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Sales Invoice created</masterLabel>
+        <translation><!-- Client Sales Invoice created --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Draft</masterLabel>
+        <translation><!-- Draft --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Posted</masterLabel>
+        <translation><!-- Posted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Remittance created</masterLabel>
+        <translation><!-- Remittance created --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deca2z3z000003yDelAAE</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Warrior Logistics Amazon Contracts</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>{!URLFOR(IF($Site.prefix == &apos;/s&apos;,&apos;/apex/dfsle__sending&apos;, $Site.Prefix +&apos;/apex/dfsle__sending&apos;), null, [sId = Account.Id, sendingExperience = &apos;null&apos;, isEmbedded = false, templateId = &apos;a2z3z000003yDelAAE&apos;, recordId = Account.Id, title = &apos;Warrior Logistics Amazon Contracts&apos;])}</url>
+</WebLink>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_and_Risk_Needs__c</fullName>
+    <label>Financial and Risk Needs</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Clear VAT pot &amp; tax visibility</fullName>
+                <default>false</default>
+                <label>Clear VAT pot &amp; tax visibility</label>
+            </value>
+            <value>
+                <fullName>Improve subcontractor retention (financially)</fullName>
+                <default>false</default>
+                <label>Improve subcontractor retention (financially)</label>
+            </value>
+            <value>
+                <fullName>Minimise compliance/audit risks</fullName>
+                <default>false</default>
+                <label>Minimise compliance/audit risks</label>
+            </value>
+            <value>
+                <fullName>Reduce payment errors or disputes</fullName>
+                <default>false</default>
+                <label>Reduce payment errors or disputes</label>
+            </value>
+            <value>
+                <fullName>Transparent subcontractor deductions</fullName>
+                <default>false</default>
+                <label>Transparent subcontractor deductions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

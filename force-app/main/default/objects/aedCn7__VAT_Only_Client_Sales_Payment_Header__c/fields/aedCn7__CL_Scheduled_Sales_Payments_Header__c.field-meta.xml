@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_Scheduled_Sales_Payments_Header__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Scheduled Sales Payments Header</label>
+    <referenceTo>aed0n7__Scheduled_Sales_Payments__c</referenceTo>
+    <relationshipLabel>VAT Only Client Sales Payments</relationshipLabel>
+    <relationshipName>VAT_Only_Client_Sales_Payments</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

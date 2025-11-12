@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Van Damages</fullName>
+                <default>false</default>
+                <label>Van Damages</label>
+            </value>
+            <value>
+                <fullName>Speeding Fines</fullName>
+                <default>false</default>
+                <label>Speeding Fines</label>
+            </value>
+            <value>
+                <fullName>Parking Fines</fullName>
+                <default>false</default>
+                <label>Parking Fines</label>
+            </value>
+            <value>
+                <fullName>Car Damage</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Car Damage</label>
+            </value>
+            <value>
+                <fullName>Van Damage</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Van Damage</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

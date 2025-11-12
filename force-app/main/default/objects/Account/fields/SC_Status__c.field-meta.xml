@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SC_Status__c</fullName>
+    <label>SC Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Onboarding</fullName>
+                <default>true</default>
+                <label>Onboarding</label>
+            </value>
+            <value>
+                <fullName>Onboarding Initiated</fullName>
+                <default>false</default>
+                <label>Onboarding Initiated</label>
+            </value>
+            <value>
+                <fullName>Contracts Pending</fullName>
+                <default>false</default>
+                <label>Contracts Pending</label>
+            </value>
+            <value>
+                <fullName>Contracts Sent</fullName>
+                <default>false</default>
+                <label>Contracts Sent</label>
+            </value>
+            <value>
+                <fullName>Documents Completed</fullName>
+                <default>false</default>
+                <label>Documents Completed</label>
+            </value>
+            <value>
+                <fullName>Engaged</fullName>
+                <default>false</default>
+                <label>Engaged</label>
+            </value>
+            <value>
+                <fullName>Dormant</fullName>
+                <default>false</default>
+                <label>Dormant</label>
+            </value>
+            <value>
+                <fullName>Disengaged</fullName>
+                <default>false</default>
+                <label>Disengaged</label>
+            </value>
+            <value>
+                <fullName>Failed Onboarding</fullName>
+                <default>false</default>
+                <label>Failed Onboarding</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

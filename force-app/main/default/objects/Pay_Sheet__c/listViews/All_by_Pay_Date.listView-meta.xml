@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_by_Pay_Date</fullName>
+    <columns>NAME</columns>
+    <columns>G_Number_Client_Account__c</columns>
+    <columns>Generate_Product__c</columns>
+    <columns>Generate_Product_Price__c</columns>
+    <columns>VAT_Registered__c</columns>
+    <columns>Main_Contractor__c</columns>
+    <columns>Depot_Code__c</columns>
+    <columns>Time_Period__c</columns>
+    <columns>Total_Income__c</columns>
+    <columns>Total_Income_VAT__c</columns>
+    <columns>Total_Net_Amount__c</columns>
+    <columns>Total_Deductions__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Pay_Date__c</field>
+        <operation>equals</operation>
+        <value>1/10/2024</value>
+    </filters>
+    <label>All by Pay Date</label>
+</ListView>
