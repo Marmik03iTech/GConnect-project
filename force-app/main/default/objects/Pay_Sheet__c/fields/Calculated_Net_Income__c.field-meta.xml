@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calculated_Net_Income__c</fullName>
+    <externalId>false</externalId>
+    <formula>( Income_1_Price__c  *  Income_1_Quantity__c ) + ( Income_2_Price__c  *  Income_2_Quantity__c ) + ( Income_3_Price__c  *  Income_3_Quantity__c ) + ( Income_4_Price__c  *  Income_4_Quantity__c ) + ( Income_5_Price__c  *  Income_5_Quantity__c ) + ( Income_6_Price__c  *  Income_6_Quantity__c ) + ( Income_7_Price__c  *  Income_7_Quantity__c ) + ( Income_8_Price__c  *  Income_8_Quantity__c ) + ( Income_9_Price__c  *  Income_9_Quantity__c ) + ( Income_10_Price__c  *  Income_10_Quantity__c ) + ( Income_11_Price__c  *  Income_11_Quantity__c ) + ( Income_12_Price__c  *  Income_12_Quantity__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Calculated Net Income</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

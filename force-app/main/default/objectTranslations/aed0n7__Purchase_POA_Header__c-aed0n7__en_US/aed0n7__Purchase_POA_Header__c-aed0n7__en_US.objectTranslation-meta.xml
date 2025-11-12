@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Purchase POA Header</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Purchase POA Headers</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Allocated Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Allocated_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Allocated Credit cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Allocated_Credit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Balance Outstanding cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Balance_Outstanding</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Balance Outstanding In Base Currency cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Balance_Outstanding_In_Base_Currency</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Currency Exchange Rate cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Currency_Exchange_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Gross Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Gross_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Last Refunded Exchange Rate cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Last_Refunded_Exchange_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Net Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Net_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Paid Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Paid_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Reconciled Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Reconciled_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Refund Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Refund_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Total Tax Payable cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Total_Tax_Payable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Total VAT Amount at 0 Percent cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Total_VAT_Amount_at_0_Percent</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Total VAT Amount at 20 Percent cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Total_VAT_Amount_at_20_Percent</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Total VAT Amount at 5 Percent cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Total_VAT_Amount_at_5_Percent</name>
+    </validationRules>
+</CustomObjectTranslation>

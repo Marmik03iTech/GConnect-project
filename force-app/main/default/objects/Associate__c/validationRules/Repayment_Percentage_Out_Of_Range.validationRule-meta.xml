@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Repayment_Percentage_Out_Of_Range</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Repayment_percentage__c &lt;0 ,Repayment_percentage__c &gt; 1)</errorConditionFormula>
+    <errorDisplayField>Repayment_percentage__c</errorDisplayField>
+    <errorMessage>Value must be between 0 and 100.</errorMessage>
+</ValidationRule>

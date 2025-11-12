@@ -1,0 +1,76 @@
+.info-container {
+    display: flex;
+    justify-content: space-between;
+    /* background-color: #f9f9f9; */
+  }
+  
+  .info-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7); */
+    flex: 1;
+    margin: 0 10px;
+  }
+  
+  .info-title {
+    font-size: 15px;
+    color: var(--color-primary-dark);
+    margin-bottom: 10px;
+    font-family: var(--font-secondary);
+  }
+  
+  .info-value {
+    font-size: 46px;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    font-family: var(--font-secondary);
+  }
+  
+  .info-subtext {
+    font-size: 15px;
+    color: var(--color-primary-dark);
+    margin-top: 5px;
+    font-family: var(--font-secondary);
+  }
+
+  /* //tax paymant Details Css \\  */
+
+  .details-container {
+    display: flex;
+    gap: 20px;
+    padding: 19px 10px;
+    /* background-color: #f8f9fa; */
+  }
+  
+  .card {
+    background-color: #fff;
+    border-radius: 8px;
+    /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */
+    padding: 20px;
+    flex: 1;
+  }
+  
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    font-family: var(--color-font-primary);
+  }
+  
+  .card-row {
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+  
+  .label {
+    font-weight: bold;
+    color: var(--color-primary);
+    font-family: var(--color-font-secondary);
+  }
+  
+  .value {
+    font-size: 13px;
+    font-family: var(--color-font-secondary);
+  }

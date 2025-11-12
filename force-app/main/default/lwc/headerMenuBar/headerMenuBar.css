@@ -1,0 +1,377 @@
+.navBar {
+    display: flex;
+    /* background: #2C3F50; */
+    background: linear-gradient(to left, var(--color-nevbar-dark), var(--color-nevbar-light));
+    padding: 10px;
+    justify-content: space-between;
+ }
+ .navbar_left{
+    display: flex;
+    align-items: center;
+ }
+
+ .newContrBtn {
+    /* background: #2C3F50; */
+    background: var(--color-nevbar-light);
+    color: var(--color-nevbar-bg);
+    border-color: var(--color-nevbar-bg);
+    
+ }
+ 
+ .menuTitle{
+    color: var(--color-nevbar-bg);
+    border-color: var(--color-nevbar-bg);
+    /* font-size: 15px; */
+    
+    padding-left: 10px;
+    font-family: var(--color-font-primary);
+     
+
+
+ }
+ .navbar_menu{
+    display: flex;
+    cursor: default;
+ }
+ 
+
+ .navbar_menu li {
+    position: relative; 
+    cursor: pointer;
+    /* width: 20px;  Newly Added */
+}
+.navbar_menu li::before {
+    content: '';
+    position: absolute;
+    /* bottom: -35.5px;  */
+    bottom: -20.6px; 
+    left: 0;
+    width: 100%;
+    height: 5px; 
+    /* background: #E94E41;  */
+    /* background: #C4F0E2;  */
+    background: var(--color-nevbar-underline);
+  
+    /* border-top-left-radius: 10px; 
+    border-top-right-radius: 10px;  */
+    opacity: 0; 
+    transition: opacity 0.3s ease; /* Smooth transition */
+} 
+.navbar_menu li.menuActive::before {
+   opacity: 1;
+   border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+
+.menuList:hover {
+    transition-duration: 0.3s; /* Replace with the desired duration */
+    border-top-left-radius: 5px; /* Replace with actual border radius */
+    border-top-right-radius: 5px; /* Replace with actual border radius */
+}
+.menuList:hover ul {
+    width: 100%;
+    background: #f0f0f0; 
+    visibility: visible;
+    opacity: 1;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.3s; 
+    border-bottom-left-radius: 5px; 
+    border-bottom-right-radius: 5px; 
+}
+
+
+.subMenu{
+    opacity: 1;
+    visibility: hidden;
+    display:block;
+    position: absolute;
+    left: 0;
+    height: 40px;
+    bottom: -40px;
+    line-height: 40px;
+    justify-content: center;
+    background-color:#fff; 
+    li:hover{
+        border-bottom-left-radius:4px;
+        border-bottom-right-radius:4px;
+    }
+}
+
+.subMenuBar {
+    display: flex;
+    background: var(--color-nevbar-bg);
+     padding: 10px 10px 10px 10px;
+    /*justify-content: center; */
+    text-align: center;
+    font-family: var(--color-font-primary);
+ }
+
+ .overview_padding {
+   padding: 10px 15rem;
+}
+
+ .subMenuList{
+    display: flex;
+    padding: 5px;
+    cursor: pointer;
+ }
+
+ .subMenuList li {
+    padding-right: 40px;
+ }
+
+ .subTitle{
+    padding-left: 5px;
+    font-weight: bold;
+    color: var(--color-subtitlt-botton);
+    font-family: var(--color-font-secondary);
+   
+ }
+
+.subItems:hover, .subItems:focus{
+   display: flex;
+   background-color: var(--color-secondary);
+   color: var(--color-Active-button-font);
+   border-radius: 6px;
+}
+
+.hoverSubItems .subItems{
+   display: flex;
+   background-color: var(--color-secondary);
+   color: var(--color-Active-button-font);
+   border-radius: 6px;
+}
+.subItems .subTitle  {
+   color: var(--color-primary);
+}
+.hoverSubItems .subItems .subTitle  {
+   /* color: var(--color-Active-button-font); */
+   /* color: var(--color-body-font); */
+   color:var(--color-nevbar-bg) ;
+}
+
+.subMenuActive {
+   display: flex;
+   background-color: var(--color-subtitlt-botton);
+   border-radius: 6px;
+}
+
+
+
+.rightNavList{
+   padding-left: 10px;
+   padding-right: 10px;
+}
+
+.settings{
+   position: relative; /* Position relative to the parent to position the dropdown absolutely */
+   cursor: pointer;
+   /* width: 50px;
+   height: 50px;
+   padding: 2px;
+   text-align: center; */
+}
+
+.profile {
+   position: relative; /* Position relative to the parent to position the dropdown absolutely */
+   cursor: pointer;
+   width: 50px;
+   height: 50px;
+   padding: 2px;
+   text-align: center;
+}
+
+.dropdownMenu {
+   position: absolute;
+   right: 0;
+   background-color: #fff; 
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+   padding: 10px;
+   z-index: 1000;
+   width: 130px;
+}
+
+.dropdownMenu ul li {
+   padding: 10px;
+   color: var(--color-body-font); 
+   cursor: pointer;
+}
+
+.dropdownMenu ul li:hover {
+   background-color: var(--color-secondary); 
+   color: var(--color-body-font); 
+   border-radius: 6px;
+}
+
+.userdispalyicon{
+   display: flex;
+   align-items: center;
+   margin-right: 10px;
+}
+
+.searchBarMC {
+   position: relative;
+   width: 300px;
+   margin-right: 20px;
+}
+.searchBarMC lightning-button-icon{
+   position: absolute;
+   right: 2px;
+   top: 50%;
+   transform: translateY(-50%);
+}
+
+.search_list {
+   background: white;
+   border-radius: 4px;
+   position: absolute;
+   width: 100%;
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+   z-index: 100;
+    max-height: 280px;
+    overflow-y: auto;
+
+}
+
+.search_error {
+   background: white;
+   border-radius: 4px;
+   position: absolute;
+   width: 100%;
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+   padding: 10px;
+}
+
+.search_items {
+   padding: 10px 15px;
+    cursor: pointer;
+}
+
+.search_items:hover {
+   background-color: #F4F3F3;
+}
+
+.whiteIcon {
+  filter: brightness(0) invert(1) !important; /* black → white */
+}
+
+.custom-modal .slds-modal__container {
+	max-width: 40rem;
+}
+
+.confirmModal .close-button {
+    background: none;
+    border: none;
+    font-size:21px;
+    cursor: pointer;
+    color: #333;
+    position: absolute;
+    top: 10px;
+    right: 1rem;
+}
+
+.confirmModal .custom-header {
+    color: var( --color-secondary); 
+    font-family: var(--color-font-primary);
+    font-weight: bold;
+}
+
+.confirmModal .file-upload-footer{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.confirmModal .custom-modal {
+    max-width: 25rem; /* Adjust the width of the modal */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.confirmModal .custom-modal-body {
+    padding: 1.5rem; /* Adjust padding inside the modal body */
+    text-align: center; /* Center align the text */
+}
+
+.dialogueHeader {
+	border-bottom-style: none !important;
+	border-top-left-radius: 15px !important;
+	border-top-right-radius: 15px !important;
+}
+
+.dialogueFooter {
+	border-top-style: none !important;
+	border-bottom-left-radius: 15px !important;
+	border-bottom-right-radius: 15px !important;
+}
+/* Modal footer */
+
+
+
+.close-button {
+	/* background-color: black; */
+	border: none;
+	font-size: 1.5rem;
+	cursor: pointer;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	position: absolute;
+	/* Position the button relative to the modal container */
+	right: 1rem;
+	/* Keep the button inside the modal box */
+	top: 1rem;
+	/* Vertically align the button with the header */
+}
+.custom-button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.slds-modal__footer {
+    text-align: right;
+}
+.file-upload-footer{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.cancel-button {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+.Save-pass-button {
+    background-color:var(--color-Active-button-bg); /* Red color for 'Yes' button */
+    color:var(--color-Active-button-font);
+    border: none;
+   padding: 5px 17px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    
+}
+.custom-button {
+    padding: 5px 17px;
+    border: 1px solid var(--color-primary);
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.pin-toggle-icon {
+    position: absolute;
+    top: 70%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #444;
+}
+
+.pin-toggle-icon:hover {
+    color: #0176d3; /* Salesforce blue */
+}

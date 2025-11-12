@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Not_Converted_to_Invoice</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Convert_to_Proforma_Invoice__c</columns>
+    <columns>aed0n7__Invoice_Date__c</columns>
+    <columns>aed0n7__Due_On__c</columns>
+    <columns>aed0n7__Account__c</columns>
+    <columns>aed0n7__Customer_Reference__c</columns>
+    <columns>aed0n7__Email_Sent__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Gross_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aed0n7__Convert_to_Proforma_Invoice__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>Not Converted to Invoice</label>
+</ListView>

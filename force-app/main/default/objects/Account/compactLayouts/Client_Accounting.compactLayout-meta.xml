@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Accounting</fullName>
+    <fields>Generate_ID__c</fields>
+    <fields>Name</fields>
+    <fields>SC_Product__c</fields>
+    <fields>aedCn7__VAT_Registered__c</fields>
+    <fields>aedCn7__Client_VAT_Number__c</fields>
+    <label>Client Accounting</label>
+</CompactLayout>

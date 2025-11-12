@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Pay Sheet</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Pay Sheet</value>
+    </caseValues>
+    <layouts>
+        <layout>Pay Sheet Layout</layout>
+        <sections>
+            <label><!-- Client Details --></label>
+            <section>Client Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deduction Details --></label>
+            <section>Deduction Details</section>
+        </sections>
+        <sections>
+            <label><!-- Income Details --></label>
+            <section>Income Details</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Details --></label>
+            <section>Invoice Details</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Parameters --></label>
+            <section>Invoice Parameters</section>
+        </sections>
+        <sections>
+            <label><!-- Overview --></label>
+            <section>Overview</section>
+        </sections>
+        <sections>
+            <label><!-- Summary --></label>
+            <section>Summary</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

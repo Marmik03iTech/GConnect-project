@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Income_VAT__c</fullName>
+    <externalId>false</externalId>
+    <formula>Income_1_VAT__c + Income_2_VAT__c + Income_3_VAT__c + Income_4_VAT__c + Income_5_VAT__c + Income_6_VAT__c + Income_7_VAT__c + Income_8_VAT__c + Income_9_VAT__c + Income_10_VAT__c + Income_11_VAT__c + Income_12_VAT__c + Income_13_VAT__c + Income_14_VAT__c + Income_15_VAT__c + Income_16_VAT__c + Income_17_VAT__c + Income_18_VAT__c + Income_19_VAT__c + Income_20_VAT__c + Income_21_VAT__c + Income_22_VAT__c + Income_23_VAT__c + Income_24_VAT__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Income VAT</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

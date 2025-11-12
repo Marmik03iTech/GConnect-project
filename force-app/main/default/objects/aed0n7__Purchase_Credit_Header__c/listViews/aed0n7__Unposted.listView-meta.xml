@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Unposted</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Posting_Status__c</columns>
+    <columns>aed0n7__Invoice_Date__c</columns>
+    <columns>aed0n7__Due_On__c</columns>
+    <columns>aed0n7__Account__c</columns>
+    <columns>aed0n7__Customer_Reference__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Gross_Amount__c</columns>
+    <columns>aed0n7__Paid_Amount__c</columns>
+    <columns>aed0n7__Allocated_Credit__c</columns>
+    <columns>aed0n7__Balance_Outstanding__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aed0n7__Posting_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft</value>
+    </filters>
+    <label>Unposted</label>
+</ListView>

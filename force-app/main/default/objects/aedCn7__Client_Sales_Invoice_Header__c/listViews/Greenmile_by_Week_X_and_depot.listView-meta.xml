@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Greenmile_by_Week_X_and_depot</fullName>
+    <columns>NAME</columns>
+    <columns>Pay_Sheet__c</columns>
+    <columns>aedCn7__Client_Account_Lookup__c</columns>
+    <columns>G_Number__c</columns>
+    <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>aedCn7__CL_Invoice_Date__c</columns>
+    <columns>aedCn7__CL_Account__c</columns>
+    <columns>aedCn7__CL_Total_Gross__c</columns>
+    <columns>aedCn7__CL_Total_Tax_Payable__c</columns>
+    <columns>aedCn7__CL_Period__c</columns>
+    <columns>aedCn7__CL_Analysis_1__c</columns>
+    <columns>aedCn7__CL_Analysis_2__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>aedCn7__CL_Account__c</field>
+        <operation>contains</operation>
+        <value>Greenmile</value>
+    </filters>
+    <filters>
+        <field>aedCn7__CL_Analysis_2__c</field>
+        <operation>equals</operation>
+        <value>Wk 18</value>
+    </filters>
+    <label>Greenmile by Week X and depot</label>
+</ListView>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YotiIDV__selectedObjectField__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This field displays the Sobject api name for which the value is to be mapped.</description>
+    <externalId>false</externalId>
+    <label>selectedObjectField</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Deduction_VAT__c</fullName>
+    <externalId>false</externalId>
+    <formula>Deduction_1_VAT__c + Deduction_2_VAT__c + Deduction_3_VAT__c + Deduction_4_VAT__c + Deduction_5_VAT__c + Deduction_6_VAT__c + Deduction_7_VAT__c + Deduction_8_VAT__c + Deduction_9_VAT__c + Deduction_10_VAT__c + Deduction_11_VAT__c + Deduction_12_VAT__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Deduction VAT</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Purchase Allocation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Purchase Allocations</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Allocated Amount cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Allocated_Amount</name>
+    </validationRules>
+</CustomObjectTranslation>

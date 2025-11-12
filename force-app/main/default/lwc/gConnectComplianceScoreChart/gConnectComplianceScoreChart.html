@@ -1,0 +1,30 @@
+<template>
+    <div class="main_container">
+        <div class="chart_header">
+            <h2>Contractor Compliance Score</h2>
+            <p>Engaged Contractors</p>
+        </div>
+        <div>
+            <div class="score_summary">
+                <template for:each={scoreDetails} for:item="detail">
+                    <div key={detail.range}>
+                        <div class="bar_line_alignment">
+                            <div class={detail.className}></div>
+                            <div class="score_detail">
+                                <div class="score_text">{detail.range} Score</div>
+                                <div class="contractor_count">{detail.count} Contractors</div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="chart_container summaryChart">
+                
+                <canvas lwc:dom="manual"  ></canvas>
+                <div class="chart-text overrideText"></div>
+
+            </div>
+        </div>
+    </div>
+</template>

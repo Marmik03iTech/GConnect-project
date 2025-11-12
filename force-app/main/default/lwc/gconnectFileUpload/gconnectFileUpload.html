@@ -1,0 +1,51 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open file-upload-modal">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header dialogueHeader">
+                <button class="close-button" onclick={closeModal}>×</button>
+                <h2 class="slds-text-heading_medium custom-header">Upload {sectionTitle}</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <div  class="image_container_left upload_image_left slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                    <div class="fileUpload slds-grid slds-grid_vertical">
+                        <div class="slds-col uploadIcon">
+                            <img src={fileUploadIcon}  class="centered-img" onclick={handleUploadFile}>
+                        </div>
+                        <div class="slds-col" style="text-align: center; font-weight: bold;">
+                            <lightning-file-upload class="fileupload" 
+                                                    name="fileUploader" 
+                                                    record-id={recordId} 
+                                                    onuploadfinished={handleUploadFinished}>
+                                                    <!-- max-file-size="5242880"
+                                                    max-files="1"> -->
+                            </lightning-file-upload>
+                        </div>
+                    </div>
+                </div>
+                <template if:true={showFileUploadError}>
+                    <div style="color: red;">Please ensure that you upload the required file.</div>
+                </template>
+                <template if:true={isPreviewEnabled}>
+                    <div  class="file-preview-container slds-p-top_small">
+                        <template if:true={isImage}>
+                            <img src={filePreviewUrl} alt="Uploaded File Preview" class="file-preview-image" />
+                        </template>
+                        <template if:false={isImage}>
+                            <img src={pdfIcon} alt="Uploaded File Preview" class="file-preview-image" />
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <footer class="slds-modal__footer dialogueFooter">
+                <div class="custom-button-group file-upload-footer">
+                    <button name="reject" class="custom-button cancel-button" data-allow-delete="true"
+                        onclick={closeModal}>Cancel</button>
+                    <button name="validate" class="custom-button validate-button" data-update-type='upload'
+                        onclick={handleUploadClick}>Upload</button>
+                </div>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

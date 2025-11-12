@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Bank Account</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Bank Account</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Base Currency Balance cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Base_Currency_Balance</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter a valid Sort Code --></errorMessage>
+        <name>aed0n7__Business_Bank_Sort_Code_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Foreign Currency Balance cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Foreign_Currency_Balance</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Nominal Balance cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Nominal_Balance</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Overdraft Limit cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Overdraft_Limit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Source Currency Nominal Balance cannot be less than zero. --></errorMessage>
+        <name>aed0n7__Source_Currency_Nominal_Balance</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Source Currency Statement Balance --></errorMessage>
+        <name>aed0n7__Source_Currency_Statement_Balance</name>
+    </validationRules>
+</CustomObjectTranslation>

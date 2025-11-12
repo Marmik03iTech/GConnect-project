@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <types>
+        <members>*</members>
+        <name>ApexClass</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>ApexTestSuite</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>ApexTrigger</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>CompactLayout</name>
+    </types>
+
+    <types>
+
+        <members>Account_Bulk_Email_Template_Name</members>
+
+        <members>ComplianceURL</members>
+
+        <members>GC_Onboarding_SMS</members>
+
+        <members>MC4SF__DAE_BadQuery</members>
+
+        <members>MC4SF__DAE_BadRelationshipName</members>
+
+        <members>MC4SF__DAE_DuplicateRecordForUpsert</members>
+
+        <members>MC4SF__DAE_FieldDoesNotExist</members>
+
+        <members>MC4SF__DAE_FieldNotAccessible</members>
+
+        <members>MC4SF__DAE_InvalidExternalId</members>
+
+        <members>MC4SF__DAE_ObjectNotAccessible</members>
+
+        <members>MC4SF__MAILCHIMP_DELETE_MCLIST_W_MCSUB</members>
+
+        <members>MC_Site_URL</members>
+
+        <members>ORG_URL</members>
+
+        <members>SF_URL</members>
+
+        <members>SubContractorURL</members>
+
+        <members>noReplyOrgWideEmail</members>
+
+        <members>productNameForEmailSend</members>
+
+        <name>CustomLabel</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>CustomLabels</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>CustomMetadata</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>Flow</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>FlowCategory</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>FlowDefinition</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>Layout</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>NamedCredential</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>Profile</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingRules</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>SharingSet</name>
+    </types>
+    <types>
+        <members>*</members>
+        <name>StaticResource</name>
+    </types>
+    <version>64.0</version>
+
+</Package>

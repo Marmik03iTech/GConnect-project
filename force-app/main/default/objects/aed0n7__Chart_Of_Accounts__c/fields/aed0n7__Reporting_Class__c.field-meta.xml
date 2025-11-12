@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Reporting_Class__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>Determines grouping in the Financial Reports</inlineHelpText>
+    <label>Reporting Class</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>COS</fullName>
+                <default>false</default>
+                <label>COS</label>
+            </value>
+            <value>
+                <fullName>Wages</fullName>
+                <default>false</default>
+                <label>Wages</label>
+            </value>
+            <value>
+                <fullName>Sales &amp; Marketing</fullName>
+                <default>false</default>
+                <label>Sales &amp; Marketing</label>
+            </value>
+            <value>
+                <fullName>Building Costs</fullName>
+                <default>false</default>
+                <label>Building Costs</label>
+            </value>
+            <value>
+                <fullName>Professional Fees</fullName>
+                <default>false</default>
+                <label>Professional Fees</label>
+            </value>
+            <value>
+                <fullName>IT  &amp; Telephone</fullName>
+                <default>false</default>
+                <label>IT  &amp; Telephone</label>
+            </value>
+            <value>
+                <fullName>Motor Expenses</fullName>
+                <default>false</default>
+                <label>Motor Expenses</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>General Expenses</fullName>
+                <default>false</default>
+                <label>General Expenses</label>
+            </value>
+            <value>
+                <fullName>Travel</fullName>
+                <default>false</default>
+                <label>Travel</label>
+            </value>
+            <value>
+                <fullName>Other Expenses</fullName>
+                <default>false</default>
+                <label>Other Expenses</label>
+            </value>
+            <value>
+                <fullName>Depreciation</fullName>
+                <default>false</default>
+                <label>Depreciation</label>
+            </value>
+            <value>
+                <fullName>Lease Payments</fullName>
+                <default>false</default>
+                <label>Lease Payments</label>
+            </value>
+            <value>
+                <fullName>Interest Expense</fullName>
+                <default>false</default>
+                <label>Interest Expense</label>
+            </value>
+            <value>
+                <fullName>Interest Income</fullName>
+                <default>false</default>
+                <label>Interest Income</label>
+            </value>
+            <value>
+                <fullName>FX Gains &amp; Losses</fullName>
+                <default>false</default>
+                <label>FX Gains &amp; Losses</label>
+            </value>
+            <value>
+                <fullName>Corporation Tax</fullName>
+                <default>false</default>
+                <label>Corporation Tax</label>
+            </value>
+            <value>
+                <fullName>Fixed Assets</fullName>
+                <default>false</default>
+                <label>Fixed Assets</label>
+            </value>
+            <value>
+                <fullName>Intangibles</fullName>
+                <default>false</default>
+                <label>Intangibles</label>
+            </value>
+            <value>
+                <fullName>Investments</fullName>
+                <default>false</default>
+                <label>Investments</label>
+            </value>
+            <value>
+                <fullName>Stock</fullName>
+                <default>false</default>
+                <label>Stock</label>
+            </value>
+            <value>
+                <fullName>Accounts Receivable</fullName>
+                <default>false</default>
+                <label>Accounts Receivable</label>
+            </value>
+            <value>
+                <fullName>Prepayments</fullName>
+                <default>false</default>
+                <label>Prepayments</label>
+            </value>
+            <value>
+                <fullName>Cash and Bank</fullName>
+                <default>false</default>
+                <label>Cash and Bank</label>
+            </value>
+            <value>
+                <fullName>Overdrafts &amp; Credit Cards</fullName>
+                <default>false</default>
+                <label>Overdrafts &amp; Credit Cards</label>
+            </value>
+            <value>
+                <fullName>Accounts Payable</fullName>
+                <default>false</default>
+                <label>Accounts Payable</label>
+            </value>
+            <value>
+                <fullName>Payroll Liabilities</fullName>
+                <default>false</default>
+                <label>Payroll Liabilities</label>
+            </value>
+            <value>
+                <fullName>VAT</fullName>
+                <default>false</default>
+                <label>VAT</label>
+            </value>
+            <value>
+                <fullName>Directors Loan</fullName>
+                <default>false</default>
+                <label>Directors Loan</label>
+            </value>
+            <value>
+                <fullName>Accruals</fullName>
+                <default>false</default>
+                <label>Accruals</label>
+            </value>
+            <value>
+                <fullName>Loans</fullName>
+                <default>false</default>
+                <label>Loans</label>
+            </value>
+            <value>
+                <fullName>Deferred Tax</fullName>
+                <default>false</default>
+                <label>Deferred Tax</label>
+            </value>
+            <value>
+                <fullName>Share Capital</fullName>
+                <default>false</default>
+                <label>Share Capital</label>
+            </value>
+            <value>
+                <fullName>Retained Earnings</fullName>
+                <default>false</default>
+                <label>Retained Earnings</label>
+            </value>
+            <value>
+                <fullName>Drawings</fullName>
+                <default>false</default>
+                <label>Drawings</label>
+            </value>
+            <value>
+                <fullName>Suspense</fullName>
+                <default>false</default>
+                <label>Suspense</label>
+            </value>
+            <value>
+                <fullName>Trading Income</fullName>
+                <default>false</default>
+                <label>Trading Income</label>
+            </value>
+            <value>
+                <fullName>Other Income</fullName>
+                <default>false</default>
+                <label>Other Income</label>
+            </value>
+            <value>
+                <fullName>Costs of Goods</fullName>
+                <default>false</default>
+                <label>Costs of Goods</label>
+            </value>
+            <value>
+                <fullName>Indirect Wages &amp; Salaries</fullName>
+                <default>false</default>
+                <label>Indirect Wages &amp; Salaries</label>
+            </value>
+            <value>
+                <fullName>Rent, Rates, Utilities &amp; Insurance Costs</fullName>
+                <default>false</default>
+                <label>Rent, Rates, Utilities &amp; Insurance Costs</label>
+            </value>
+            <value>
+                <fullName>Repairs &amp; Maintenance</fullName>
+                <default>false</default>
+                <label>Repairs &amp; Maintenance</label>
+            </value>
+            <value>
+                <fullName>Property Business Expenses</fullName>
+                <default>false</default>
+                <label>Property Business Expenses</label>
+            </value>
+            <value>
+                <fullName>Accountancy, Legal &amp; Other Professional Fees</fullName>
+                <default>false</default>
+                <label>Accountancy, Legal &amp; Other Professional Fees</label>
+            </value>
+            <value>
+                <fullName>Phone, Fax, IT, Stationery &amp; Other Costs</fullName>
+                <default>false</default>
+                <label>Phone, Fax, IT, Stationery &amp; Other Costs</label>
+            </value>
+            <value>
+                <fullName>Business Entertaining Costs</fullName>
+                <default>false</default>
+                <label>Business Entertaining Costs</label>
+            </value>
+            <value>
+                <fullName>Car, Van &amp; Travel Expenses</fullName>
+                <default>false</default>
+                <label>Car, Van &amp; Travel Expenses</label>
+            </value>
+            <value>
+                <fullName>Other Trading Expenses</fullName>
+                <default>false</default>
+                <label>Other Trading Expenses</label>
+            </value>
+            <value>
+                <fullName>Bank Charges</fullName>
+                <default>false</default>
+                <label>Bank Charges</label>
+            </value>
+            <value>
+                <fullName>Finance Charges</fullName>
+                <default>false</default>
+                <label>Finance Charges</label>
+            </value>
+            <value>
+                <fullName>VAT Liability</fullName>
+                <default>false</default>
+                <label>VAT Liability</label>
+            </value>
+            <value>
+                <fullName>Input VAT</fullName>
+                <default>false</default>
+                <label>Input VAT</label>
+            </value>
+            <value>
+                <fullName>Output VAT</fullName>
+                <default>false</default>
+                <label>Output VAT</label>
+            </value>
+            <value>
+                <fullName>Income Relating to Finance</fullName>
+                <default>false</default>
+                <label>Income Relating to Finance</label>
+            </value>
+            <value>
+                <fullName>CIS Sub-Contractors</fullName>
+                <default>false</default>
+                <label>CIS Sub-Contractors</label>
+            </value>
+            <value>
+                <fullName>Direct Wages</fullName>
+                <default>false</default>
+                <label>Direct Wages</label>
+            </value>
+            <value>
+                <fullName>Advertising Costs</fullName>
+                <default>false</default>
+                <label>Advertising Costs</label>
+            </value>
+            <value>
+                <fullName>Investment Management Expenses</fullName>
+                <default>false</default>
+                <label>Investment Management Expenses</label>
+            </value>
+            <value>
+                <fullName>Bad Debt Expense</fullName>
+                <default>false</default>
+                <label>Bad Debt Expense</label>
+            </value>
+            <value>
+                <fullName>Directors Loan Expense</fullName>
+                <default>false</default>
+                <label>Directors Loan Expense</label>
+            </value>
+            <value>
+                <fullName>Intangibles Amortiziation</fullName>
+                <default>false</default>
+                <label>Intangibles Amortiziation</label>
+            </value>
+            <value>
+                <fullName>Gains &amp;amp; Losses  on Disposal of Intangible Assets</fullName>
+                <default>false</default>
+                <label>Gains &amp;amp; Losses  on Disposal of Intangible Assets</label>
+            </value>
+            <value>
+                <fullName>Gains &amp;amp; Losses on the Revaluation of Investments</fullName>
+                <default>false</default>
+                <label>Gains &amp;amp; Losses on the Revaluation of Investments</label>
+            </value>
+            <value>
+                <fullName>Gains &amp;amp; Losses on Disposal of Investments</fullName>
+                <default>false</default>
+                <label>Gains &amp;amp; Losses on Disposal of Investments</label>
+            </value>
+            <value>
+                <fullName>Realised FX Gains &amp;amp; Losses</fullName>
+                <default>false</default>
+                <label>Realised FX Gains &amp;amp; Losses</label>
+            </value>
+            <value>
+                <fullName>Intangible Assets</fullName>
+                <default>false</default>
+                <label>Intangible Assets</label>
+            </value>
+            <value>
+                <fullName>Directors Loan Accounts</fullName>
+                <default>false</default>
+                <label>Directors Loan Accounts</label>
+            </value>
+            <value>
+                <fullName>Other Accruals</fullName>
+                <default>false</default>
+                <label>Other Accruals</label>
+            </value>
+            <value>
+                <fullName>Dividends</fullName>
+                <default>false</default>
+                <label>Dividends</label>
+            </value>
+            <value>
+                <fullName>Buildings</fullName>
+                <default>false</default>
+                <label>Buildings</label>
+            </value>
+            <value>
+                <fullName>Losses on Disposal of Fixed Assets</fullName>
+                <default>false</default>
+                <label>Losses on Disposal of Fixed Assets</label>
+            </value>
+            <value>
+                <fullName>Cash &amp;amp; Bank</fullName>
+                <default>false</default>
+                <label>Cash &amp;amp; Bank</label>
+            </value>
+            <value>
+                <fullName>Gains &amp; Losses on Disposal of Fixed Assets</fullName>
+                <default>false</default>
+                <label>Gains &amp; Losses on Disposal of Fixed Assets</label>
+            </value>
+            <value>
+                <fullName>Gains &amp; Losses  on Disposal of Intangible Assets</fullName>
+                <default>false</default>
+                <label>Gains &amp; Losses  on Disposal of Intangible Assets</label>
+            </value>
+            <value>
+                <fullName>Gains &amp; Losses on the Revaluation of Investments</fullName>
+                <default>false</default>
+                <label>Gains &amp; Losses on the Revaluation of Investments</label>
+            </value>
+            <value>
+                <fullName>Gains &amp; Losses on Disposal of Investments</fullName>
+                <default>false</default>
+                <label>Gains &amp; Losses on Disposal of Investments</label>
+            </value>
+            <value>
+                <fullName>Realised FX Gains &amp; Losses</fullName>
+                <default>false</default>
+                <label>Realised FX Gains &amp; Losses</label>
+            </value>
+            <value>
+                <fullName>Cash &amp; Bank</fullName>
+                <default>false</default>
+                <label>Cash &amp; Bank</label>
+            </value>
+            <value>
+                <fullName>Income from Land &amp; Buildings</fullName>
+                <default>false</default>
+                <label>Income from Land &amp; Buildings</label>
+            </value>
+            <value>
+                <fullName>Deferred Expense</fullName>
+                <default>false</default>
+                <label>Deferred Expense</label>
+            </value>
+            <value>
+                <fullName>Office Ledger</fullName>
+                <default>false</default>
+                <label>Office Ledger</label>
+            </value>
+            <value>
+                <fullName>Other Debtors</fullName>
+                <default>false</default>
+                <label>Other Debtors</label>
+            </value>
+            <value>
+                <fullName>Client Ledger</fullName>
+                <default>false</default>
+                <label>Client Ledger</label>
+            </value>
+            <value>
+                <fullName>Other Liabilities</fullName>
+                <default>false</default>
+                <label>Other Liabilities</label>
+            </value>
+            <value>
+                <fullName>K-Trading Income</fullName>
+                <default>false</default>
+                <label>K-Trading Income</label>
+            </value>
+            <value>
+                <fullName>K-Disallowable Expenses</fullName>
+                <default>false</default>
+                <label>K-Disallowable Expenses</label>
+            </value>
+            <value>
+                <fullName>K-Current Asset</fullName>
+                <default>false</default>
+                <label>K-Current Asset</label>
+            </value>
+            <value>
+                <fullName>K-VAT Liability</fullName>
+                <default>false</default>
+                <label>K-VAT Liability</label>
+            </value>
+            <value>
+                <fullName>Cash Payments</fullName>
+                <default>false</default>
+                <label>Cash Payments</label>
+            </value>
+            <value>
+                <fullName>K-Allowable Expenses</fullName>
+                <default>false</default>
+                <label>K-Allowable Expenses</label>
+            </value>
+            <value>
+                <fullName>Intercompany</fullName>
+                <default>false</default>
+                <label>Intercompany</label>
+            </value>
+            <value>
+                <fullName>Gains &amp;amp; Losses on Disposal of Fixed Assets</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Gains &amp;amp; Losses on Disposal of Fixed Assets</label>
+            </value>
+            <value>
+                <fullName>Income from Land &amp;amp; Buildings</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Income from Land &amp;amp; Buildings</label>
+            </value>
+            <value>
+                <fullName>Losses  on Disposal of Intangible Assets</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Losses  on Disposal of Intangible Assets</label>
+            </value>
+            <value>
+                <fullName>Telephone &amp; Internet</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Telephone &amp; Internet</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

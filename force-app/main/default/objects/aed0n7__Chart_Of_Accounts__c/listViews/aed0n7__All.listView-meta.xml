@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__All</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Nominal_Account__c</columns>
+    <columns>aed0n7__Reverse_Sign_in_Management_Reports__c</columns>
+    <columns>aed0n7__Active__c</columns>
+    <columns>aed0n7__Type__c</columns>
+    <columns>aed0n7__Category__c</columns>
+    <columns>aed0n7__Standard_Grouping__c</columns>
+    <columns>aed0n7__Nominal_Code__c</columns>
+    <columns>aed0n7__Company__c</columns>
+    <columns>aed0n7__Class_Number__c</columns>
+    <columns>aed0n7__Reporting_Class__c</columns>
+    <columns>aed0n7__Accept_Journals__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

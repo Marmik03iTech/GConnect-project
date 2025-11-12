@@ -1,0 +1,28 @@
+<apex:page docType="html-5.0" standardController="Account" extensions="clientCreateVatOnlyInvFromAccController" action="{!bulkCalcFRSI}"  recordSetVar="accList">
+   <apex:outputPanel rendered="{!!isErrorReturn}">
+        <script>
+             window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Success!",
+                    "message":  "VAT Only Sales Invoices created.",
+                    "type": "Success"
+                });
+            }
+            window.history.back();	
+        </script>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!isErrorReturn}">
+        <script>
+           window.onload = showToast();
+            function showToast(){
+                sforce.one.showToast({
+                    "title": "Error!",
+                    "message":   '{!errorMessageReturn}',
+                    "type": "Error"
+                });
+            }
+            window.history.back();		
+        </script>
+    </apex:outputPanel>
+</apex:page>

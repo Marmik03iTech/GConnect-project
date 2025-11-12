@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Account_Bulk_Email_Template_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Client Account Related Email Template Name</shortDescription>
+        <value>Client_Account_Email</value>
+    </labels>
+    <labels>
+        <fullName>ComplianceURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ComplianceURL</shortDescription>
+        <value>https://generateconnect--rebranding.sandbox.my.site.com/mcsite/s/engaged-contractors?</value>
+    </labels>
+    <labels>
+        <fullName>GC_Onboarding_SMS</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>GC Onboarding SMS</shortDescription>
+        <value>Welcome to {{DSPName}}! 
+Set up your payments and finish onboarding now: {{URL}}</value>
+    </labels>
+    <labels>
+        <fullName>MC_Site_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MC Site URL</shortDescription>
+        <value>https://generateconnect--rebranding.sandbox.my.site.com/mcsite/</value>
+    </labels>
+    <labels>
+        <fullName>ORG_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Org URL for File Download</shortDescription>
+        <value>http://mc.generateconnect.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>SF_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>This is the Link of Salesforce  URL</shortDescription>
+        <value>https://generateconnect.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>SubContractorURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SubContractorURL</shortDescription>
+        <value>https://generateconnect--rebranding.sandbox.my.site.com/s/</value>
+    </labels>
+    <labels>
+        <fullName>Van_Rent_Product_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Van Rent Product Name</shortDescription>
+        <value>Van rental</value>
+    </labels>
+    <labels>
+        <fullName>noReplyOrgWideEmail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>noReplyOrgWideEmail</shortDescription>
+        <value>Generate Connect</value>
+    </labels>
+    <labels>
+        <fullName>productNameForEmailSend</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>productNameForEmailSend</shortDescription>
+        <value>GConnect Accountancy</value>
+    </labels>
+</CustomLabels>

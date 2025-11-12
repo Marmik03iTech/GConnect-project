@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__CL_Total_Tax_Payable__c</fullName>
+    <deprecated>false</deprecated>
+    <label>CL Total Tax Payable</label>
+    <summarizedField>aedCn7__Company_Account_Withdrawal_Transactions__c.aedCn7__CL_Tax_Payable__c</summarizedField>
+    <summaryForeignKey>aedCn7__Company_Account_Withdrawal_Transactions__c.aedCn7__Company_Account_Withdrawal__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

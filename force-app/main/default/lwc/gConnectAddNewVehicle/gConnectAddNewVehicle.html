@@ -1,0 +1,89 @@
+<template>
+    <div class="overrideStyle"></div>
+        <div class="confirm_details_sec2">
+            <div class="confirmDetails2">
+                <template if:true={isLoading}>
+                    <div class="slds-align--absolute-center">
+                        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <div class="conDeteiltitle">
+                            <h2 class="title primaryContent">Onboard A New <span class="redText">Vehicle</span></h2>
+                            <div class="subtitle secondaryContent">Onboard a new vehicle by entering details in the section provided below.</div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conDetailBox">
+                    <div class="slds-grid slds-wrap" style="align-items: center !important;">
+                        <div
+                            class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                            <lightning-input label="Vehicle Identification Number" max-length="20" type="text" name="vinNumber"
+                                value={vinNumber} onchange={handleInputChange} required="true" class="vinNumberValid"
+                                message-when-value-missing="Please add VIN"></lightning-input>
+                        </div>
+                        <div
+                            class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                            <lightning-combobox label="Depot" name="depot" value={depot} options={depotOptions}
+                                required="true" class="statusValid" message-when-value-missing="Please Select Depot"
+                                onchange={handleInputChange}></lightning-combobox>
+                        </div>
+                        <!-- <div
+                            class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small ">
+                            <lightning-combobox label="Status" name="status" value={status} options={status_Options}
+                                required="true" class="statusValid" message-when-value-missing="Please Select Status"
+                                onchange={handleInputChange}></lightning-combobox>
+                        </div>
+
+                        <div
+                            class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                            <lightning-input class="slds-m-bottom_medium" type="checkbox" label="Active?"
+                                    name="isActive" checked={isActive}
+                                    onchange={handleInputChange}>
+                            </lightning-input>
+                        </div> -->
+                        <!-- <template if:true={showOffRoadFields}>
+                                <div
+                                    class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small ">
+                                    <lightning-combobox label="Reason Code" name="reasonCode" value={reasonCode} options={reasonCode_Options}
+                                        required={isReasonCodeRequired} class="statusValid" message-when-value-missing="Please Select Reason Code"
+                                        onchange={handleInputChange}></lightning-combobox>
+                                </div>
+                                <div
+                                    class="inputbold slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                                    <lightning-input class="slds-m-bottom_medium" type="date" label="Expected Return Date"
+                                        name="expRetDate" value={expRetDate}
+                                        onchange={handleInputChange}
+                                        message-when-value-missing="Please select the Expected Return Date" required={isExpRetDateRequired}>
+                                    </lightning-input>
+                                </div>
+                                <div
+                                    class="inputbold slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small ">
+                                    <lightning-input label="Off Road Location" type="text" name="offRoadLoc"
+                                        value={offRoadLoc} onchange={handleInputChange} required={isOffRoadLocRequired} 
+                                        message-when-value-missing="Please add Location"></lightning-input>
+                                </div>
+                        </template> -->
+                        
+                        <div
+                            class="inputbold slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small ">
+                            <lightning-textarea class="slds-m-bottom_medium" label="Notes" name="notes"
+                                value={notes} onchange={handleInputChange} rows="3" data-id="notes">
+                            </lightning-textarea>
+                        </div>
+
+                        <div
+                            class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small ">
+                            <div class="confirmbtn2">
+                                <button onclick={handleSaveVehicle} class="confirmButton2">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</template>

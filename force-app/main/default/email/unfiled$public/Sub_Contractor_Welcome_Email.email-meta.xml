@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Sub Contractor Welcome Email</name>
+    <style>none</style>
+    <subject>You&apos;re In! Welcome to Generate Connect</subject>
+    <textOnly>Email Template
+
+Dear {!Account.First_Name__c},
+Welcome to Generate Connect, and thank you for choosing us! You&apos;re now onboarded with our {!Account.SC_Product__c} product.
+For your reference, please make note of your Generate Connect reference number: {!Account.Generate_ID__c}.
+Here&apos;s what we&apos;ll do for you:
+
+Raise your weekly invoices to your Main Contractor.
+Set up and manage your account, ensuring you receive financial statements quarterly.
+
+We look forward to supporting you throughout your self-employed journey.
+Best regards,
+The Generate Connect Team
+support@generateconnect.co.uk
+Powered by</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

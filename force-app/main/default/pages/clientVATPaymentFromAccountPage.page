@@ -1,0 +1,50 @@
+<apex:page docType="html-5.0" standardController="Account" extensions="clientVATPaymentFromAccBulkCreate" recordSetVar="siList">
+    <apex:form >
+	<apex:pageBlock >
+    	<apex:pageBlockTable value="{!selected}" var="trans">
+            <apex:column value="{!trans.Name}"/>
+    	</apex:pageBlockTable>
+        <br/><br/>
+        <div align="center">
+          
+                <table>
+                    <tr>
+                        <td>
+                            <center>From Date: &nbsp; &nbsp; <apex:input type="date" value="{!fromDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                               		To Date: &nbsp; &nbsp; <apex:input type="date" value="{!toDate}" required="true"/> &nbsp; &nbsp; &nbsp; &nbsp;
+                                
+        					<br/>
+                           	<apex:commandButton value="Create" action="{!generateKV}" oncomplete="showSuccessToast()"/>
+                           </center>
+                            <script>
+                                function showSuccessToast(){
+                                    sforce.one.showToast({
+                                        "title": "Success!",
+                                        "message":  "Liabilities created.",
+                                        "type": "Success"
+                                    });
+                                    window.history.back();
+                                }
+                            </script>
+
+                            <!-- Error Handling -->
+                            <apex:outputPanel rendered="{!isErrorReturn}">
+                                <script>
+                                    function showErrorToast(){
+                                        sforce.one.showToast({
+                                            "title": "Error!",
+                                            "message":   'Error',
+                                            "type": "Error"
+                                        });
+                                    }
+                                </script>
+                            </apex:outputPanel>
+                        </td>
+                    </tr>
+                </table>
+           
+        </div>
+	</apex:pageBlock>
+        </apex:form>
+    
+</apex:page>

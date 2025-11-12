@@ -1,0 +1,103 @@
+<template>
+     <div class="overrideStyle"></div>
+
+    <div class="availability-logs" style="position:relative;">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+        <div class="header-section">
+            <div style="width:60%">
+                <div style="font-size: large;">Current Status: {driverStatus}</div>
+                <template if:false={isAvailable}>
+                    <div>Reason : {reason} </div>
+                </template>
+                
+            </div>
+            <div style="justify-content: end; width:40% ; display: flex;">
+                <template if:true={driverDetails.isStatusEngaged}>
+                    <div class="create_btn">
+                        <button onclick={handleApplyUnavaliability} >+ Apply Unavailability</button>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="table-section">
+            <div class="incident-log-data">
+                <div class="incident-log-div" style="overflow-x:auto">
+                    <table class="incident-log-table">
+                        <thead>
+                            <tr>
+                                <th scope="table-col" style="width: 15%;">From Date</th>
+                                <th scope="table-col" style="width: 15%;">To Date</th>
+                                <th scope="table-col" style="width: 20%;">Status</th>
+                                <th scope="table-col" style="width: 40%;">Reason</th>
+                                <th scope="table-col" style="width: 10%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="incident-record-data">
+                            <template if:true={availabilityLogsAvailiable}>
+                                <template for:each={paginatedData} for:item="record" for:index="index">
+                                    <tr key={record.Id}>
+                                        <td>{record.fromDateFrmt}</td>
+                                        <td>{record.toDateFrmt}</td>
+                                        <td>{record.Status__c}</td>
+                                        <td>{record.Reason__c}</td>
+                                        <td>
+                                            <template if:true={record.actionEnabled}>
+                                                <lightning-button  label="Delete" title="Delete" icon-name="utility:delete"
+                                                    variant="destructive" onclick={handleDelete}
+                                                    data-id={record.Id}>
+                                                </lightning-button>
+                                            </template>
+                                            <template if:false={record.actionEnabled}>
+                                                <lightning-button  label="Delete" title="Delete" icon-name="utility:delete"
+                                                    variant="destructive" 
+                                                    data-id={record.Id} disabled>
+                                                </lightning-button>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+                            <template if:false={availabilityLogsAvailiable}>
+                                <tr>
+                                    <td colspan="6"
+                                        style="font-weight: bold;color: var(--color-primary);font-family: sans-serif;">
+                                        No data available.</td>
+                                </tr>
+                            </template>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="Pagination_Contents">
+                    <template if:true={disablePreviousButton}>
+                        <button class="previousButton" onclick={handlePreviousPage} disabled>Previous</button>
+                    </template>
+                    <template if:false={disablePreviousButton}>
+                        <button class="previousButton" onclick={handlePreviousPage}>Previous</button>
+                    </template>
+                    <div style="display: flex;">
+                        <span class="currentPage"> Page </span>
+                        <lightning-input type="number" variant="label-hidden" style="width: 45px; "
+                            onchange={handleOnchangeInput} value={currentPage} min="1" max={totalPages}
+                            onkeydown={handleOnchangeInput}></lightning-input><span class="currentPage">of
+                            {totalPages}</span>
+                    </div>
+                    <template if:true={disableNextButton}>
+                        <button class="nextButton" onclick={handleNextPage} disabled>Next</button>
+                    </template>
+                    <template if:false={disableNextButton}>
+                        <button class="nextButton" onclick={handleNextPage}>Next</button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template if:true={openCreateModal}>
+        <c-g-connect-create-unavailability contractor-id={recordId} driver-id={driverDetails.Id} main-contractor-id={driverDetails.Main_Contractor__c} oncallclosemethod={handleCloseOpenModal}>
+        </c-g-connect-create-unavailability>
+    </template>
+
+</template>

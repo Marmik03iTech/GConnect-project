@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_invoices_by_invoice_date_unposted</fullName>
+    <columns>NAME</columns>
+    <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>aedCn7__CL_Invoice_Date__c</columns>
+    <columns>aedCn7__CL_Account__c</columns>
+    <columns>G_Number__c</columns>
+    <columns>aedCn7__CL_Gross_Amount__c</columns>
+    <columns>aedCn7__CL_Amount_Due__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aedCn7__CL_Posting_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft</value>
+    </filters>
+    <label>Fee invoices by invoice date (unposted)</label>
+</ListView>

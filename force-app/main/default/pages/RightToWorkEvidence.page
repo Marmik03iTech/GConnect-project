@@ -1,0 +1,164 @@
+<apex:page renderAs="pdf" controller="RightToWorkEvidenceController" showHeader="false" applyHtmlTag="false" standardStylesheets="false">
+    <head>
+        <style type="text/css" media="print">
+            @page {
+                size: A4 landscape;
+                margin: 30px;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                color: #2E2E2E;
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+                font-weight: bold;
+                text-align: center;
+                margin: 20px 0;
+            }
+
+            .sub-heading {
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .row {
+                display: flex;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .col {
+                flex: 1;
+                padding-right: 10px;
+            }
+
+            .label {
+                font-weight: bold;
+                display: block;
+            }
+
+            .value {
+                margin-top: 4px;
+            }
+
+            .evidence-image {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            img {
+                max-height: 280px;
+                max-width: 100%;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+            }
+
+            /*  Remove border from logo image only */
+            .logo-img {
+                border: none !important;
+                border-radius: 0 !important;
+            }
+
+            td {
+                line-height: 24px;
+            }
+
+            .footer {
+                text-align: center;
+                font-size: 12px;
+                color: #555;
+                position: fixed;
+                bottom: 20px;
+                width: 100%;
+            }
+
+            table {
+                font-size: 16px;
+            }
+        </style>
+    </head>
+
+    <div class="header">
+        <table style="border: none; margin-bottom: 15px; border-collapse: collapse; width: 100%;">
+            <tr style="border-collapse: collapse; width: 100%; border:none; height: 50px;">
+                <td class="logo" style="width: 50%; text-align: left; border: none">
+                    <!--  Applied class to remove border -->
+                    <!-- <apex:image styleClass="logo-img" url="{!URLFOR($Resource.connectRedandBlacklogo)}" height="60" width="200" />-->
+                    <apex:image styleClass="logo-img" url="{!URLFOR($Resource.GconnectLogo, 'Connect-Wordmark-MainColor.png')}" height="30" width="150" />
+                    
+                </td>
+                <td style="width: 50%; text-align: right; padding: 4px; color: #455369;">
+                    <apex:outputPanel rendered="{!(ISBLANK(AccessCode))}">
+                        <b>Evidence captured:</b> {!IF(ISBLANK(capturedDateStr), 'Not Applicable', capturedDateStr)}
+                    </apex:outputPanel>
+                </td>
+            </tr>
+            <tr>
+                <td class="title" style="width: 50%; font-weight: bolder; font-size: 20px; border-bottom: 3px solid #D8D8D8;">
+                    <div style="padding: 10px 5px; color: #455369;">
+                        Evidence details
+                    </div>
+                </td>
+                <td style="border-bottom: 3px solid #D8D8D8;"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="content">
+        <div style="padding-top: 12px;">
+            <div class="record_data">
+                <table style="table-layout: fixed; width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">Name:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(name), 'Not Applicable', name)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 30%; font-weight: bolder; color: #455369;">Citizenship/Immigration Status:</td>
+                        <td style="width: 30%;">{!IF(ISBLANK(docStatus), 'Not Applicable', docStatus)}</td>
+                        <td style="width: 10%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 30%; font-weight: bolder; color: #455369;">Date of Birth:</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(birthDateStr), 'Not Applicable', birthDateStr)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 70%;"></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%; font-weight: bolder; color: #455369;">{!IF(ISBLANK(AccessCode), 'Expiry Date:', 'Access Code:')}</td>
+                        <td style="width: 20%;">{!IF(ISBLANK(AccessCode), (IF(ISBLANK(expiryDateStr), 'Not Applicable', expiryDateStr)),AccessCode)}</td>
+                        <td style="width: 10%;"></td>
+                        <td style="width: 70%;"></td>
+                    </tr>
+                </table>
+                <apex:outputPanel rendered="{!(ISBLANK(AccessCode))}">
+                    <table style="table-layout: fixed; width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr>
+                            <td colspan="2" style="font-weight: bolder; color: #455369;">Evidence Image:</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td style="width: 47%;">
+                                <div style="margin-top:20px">
+                                    
+                                    <apex:image rendered="{!NOT(ISBLANK(passportFrontImageUrl))}" url="{!passportFrontImageUrl}"
+                                                style="border-radius: 8px;  width:auto; height:300px;" />
+                                    
+                                </div>
+                            </td>
+                            <td style="width: 53%;"></td>
+                        </tr>
+                    </table>
+                </apex:outputPanel>
+            </div>
+        </div>
+
+        <div style="height: 50px;"></div>
+    </div>
+
+    <div class="footer" style="font-style: italic;">
+        Generated on {!generatedDate}
+    </div>
+</apex:page>

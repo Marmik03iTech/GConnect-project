@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YotiIDV__SendEmailNotifications__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Toggle button that enables user to send email notifications to sender of the session.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Send Email Notifications</label>
+    <type>Checkbox</type>
+</CustomField>

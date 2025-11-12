@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__Client_Account_Lookup__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Client Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>VAT Only Client Sales Invoices (Client Account)</relationshipLabel>
+    <relationshipName>VAT_Only_Client_Sales_invoices1</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

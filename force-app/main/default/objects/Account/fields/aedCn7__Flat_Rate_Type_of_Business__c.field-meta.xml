@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__Flat_Rate_Type_of_Business__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Defaulting in Transport</description>
+    <inlineHelpText>HMRC defined list of Types of Business which determine the Flat Rate %.</inlineHelpText>
+    <label>Flat Rate Type of Business</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Transport or storage, including couriers, freight, removals and taxis (10%)</fullName>
+                <default>true</default>
+                <label>Transport or storage, including couriers, freight, removals and taxis (10%)</label>
+            </value>
+            <value>
+                <fullName>Any other activity not listed elsewhere (12%)</fullName>
+                <default>false</default>
+                <label>Any other activity not listed elsewhere (12%)</label>
+            </value>
+            <value>
+                <fullName>Accountancy or book-keeping (14.5%)</fullName>
+                <default>false</default>
+                <label>Accountancy or book-keeping (14.5%)</label>
+            </value>
+            <value>
+                <fullName>Advertising (11%)</fullName>
+                <default>false</default>
+                <label>Advertising (11%)</label>
+            </value>
+            <value>
+                <fullName>Agricultural services (11%)</fullName>
+                <default>false</default>
+                <label>Agricultural services (11%)</label>
+            </value>
+            <value>
+                <fullName>Architect, civil and structural engineer or surveyor (14.5%)</fullName>
+                <default>false</default>
+                <label>Architect, civil and structural engineer or surveyor (14.5%)</label>
+            </value>
+            <value>
+                <fullName>Boarding or care of animals (12%)</fullName>
+                <default>false</default>
+                <label>Boarding or care of animals (12%)</label>
+            </value>
+            <value>
+                <fullName>Business services not listed elsewhere (12%)</fullName>
+                <default>false</default>
+                <label>Business services not listed elsewhere (12%)</label>
+            </value>
+            <value>
+                <fullName>Catering services including restaurants and takeaways from 1 April 2022 (12.5%)</fullName>
+                <default>false</default>
+                <label>Catering services including restaurants and takeaways from 1 April 2022 (12.5%)</label>
+            </value>
+            <value>
+                <fullName>Computer and IT consultancy or data processing (14.5%)</fullName>
+                <default>false</default>
+                <label>Computer and IT consultancy or data processing (14.5%)</label>
+            </value>
+            <value>
+                <fullName>Computer repair services (10.5%)</fullName>
+                <default>false</default>
+                <label>Computer repair services (10.5%)</label>
+            </value>
+            <value>
+                <fullName>Entertainment or journalism (12.5%)</fullName>
+                <default>false</default>
+                <label>Entertainment or journalism (12.5%)</label>
+            </value>
+            <value>
+                <fullName>Estate agency or property management services (12%)</fullName>
+                <default>false</default>
+                <label>Estate agency or property management services (12%)</label>
+            </value>
+            <value>
+                <fullName>Farming or agriculture not listed elsewhere (6.5%)</fullName>
+                <default>false</default>
+                <label>Farming or agriculture not listed elsewhere (6.5%)</label>
+            </value>
+            <value>
+                <fullName>Film, radio, television or video production (13%)</fullName>
+                <default>false</default>
+                <label>Film, radio, television or video production (13%)</label>
+            </value>
+            <value>
+                <fullName>Financial services (13.5%)</fullName>
+                <default>false</default>
+                <label>Financial services (13.5%)</label>
+            </value>
+            <value>
+                <fullName>Forestry or fishing (10.5%)</fullName>
+                <default>false</default>
+                <label>Forestry or fishing (10.5%)</label>
+            </value>
+            <value>
+                <fullName>General building or construction services* (9.5%)</fullName>
+                <default>false</default>
+                <label>General building or construction services* (9.5%)</label>
+            </value>
+            <value>
+                <fullName>Hairdressing or other beauty treatment services (13%)</fullName>
+                <default>false</default>
+                <label>Hairdressing or other beauty treatment services (13%)</label>
+            </value>
+            <value>
+                <fullName>Hiring or renting goods (9.5%)</fullName>
+                <default>false</default>
+                <label>Hiring or renting goods (9.5%)</label>
+            </value>
+            <value>
+                <fullName>Hotel or accommodation from 1 April 2022 (10.5%)</fullName>
+                <default>false</default>
+                <label>Hotel or accommodation from 1 April 2022 (10.5%)</label>
+            </value>
+            <value>
+                <fullName>Investigation or security (12%)</fullName>
+                <default>false</default>
+                <label>Investigation or security (12%)</label>
+            </value>
+            <value>
+                <fullName>Labour-only building or construction services* (14.5%)</fullName>
+                <default>false</default>
+                <label>Labour-only building or construction services* (14.5%)</label>
+            </value>
+            <value>
+                <fullName>Laundry or dry-cleaning services (12%)</fullName>
+                <default>false</default>
+                <label>Laundry or dry-cleaning services (12%)</label>
+            </value>
+            <value>
+                <fullName>Lawyer or legal services (14.5%)</fullName>
+                <default>false</default>
+                <label>Lawyer or legal services (14.5%)</label>
+            </value>
+            <value>
+                <fullName>Library, archive, museum or other cultural activity (9.5%)</fullName>
+                <default>false</default>
+                <label>Library, archive, museum or other cultural activity (9.5%)</label>
+            </value>
+            <value>
+                <fullName>Management consultancy (14%)</fullName>
+                <default>false</default>
+                <label>Management consultancy (14%)</label>
+            </value>
+            <value>
+                <fullName>Manufacturing fabricated metal products (10.5%)</fullName>
+                <default>false</default>
+                <label>Manufacturing fabricated metal products (10.5%)</label>
+            </value>
+            <value>
+                <fullName>Manufacturing food (9%)</fullName>
+                <default>false</default>
+                <label>Manufacturing food (9%)</label>
+            </value>
+            <value>
+                <fullName>Manufacturing not listed elsewhere (9.5%)</fullName>
+                <default>false</default>
+                <label>Manufacturing not listed elsewhere (9.5%)</label>
+            </value>
+            <value>
+                <fullName>Manufacturing yarn, textiles or clothing (9%)</fullName>
+                <default>false</default>
+                <label>Manufacturing yarn, textiles or clothing (9%)</label>
+            </value>
+            <value>
+                <fullName>Membership organisation (8%)</fullName>
+                <default>false</default>
+                <label>Membership organisation (8%)</label>
+            </value>
+            <value>
+                <fullName>Mining or quarrying (10%)</fullName>
+                <default>false</default>
+                <label>Mining or quarrying (10%)</label>
+            </value>
+            <value>
+                <fullName>Packaging (9%)</fullName>
+                <default>false</default>
+                <label>Packaging (9%)</label>
+            </value>
+            <value>
+                <fullName>Photography (11%)</fullName>
+                <default>false</default>
+                <label>Photography (11%)</label>
+            </value>
+            <value>
+                <fullName>Post offices (5%)</fullName>
+                <default>false</default>
+                <label>Post offices (5%)</label>
+            </value>
+            <value>
+                <fullName>Printing (8.5%)</fullName>
+                <default>false</default>
+                <label>Printing (8.5%)</label>
+            </value>
+            <value>
+                <fullName>Publishing (11%)</fullName>
+                <default>false</default>
+                <label>Publishing (11%)</label>
+            </value>
+            <value>
+                <fullName>Pubs from 1 April 2022 (6.5%)</fullName>
+                <default>false</default>
+                <label>Pubs from 1 April 2022 (6.5%)</label>
+            </value>
+            <value>
+                <fullName>Real estate activity not listed elsewhere (14%)</fullName>
+                <default>false</default>
+                <label>Real estate activity not listed elsewhere (14%)</label>
+            </value>
+            <value>
+                <fullName>Repairing personal or household goods (10%)</fullName>
+                <default>false</default>
+                <label>Repairing personal or household goods (10%)</label>
+            </value>
+            <value>
+                <fullName>Repairing vehicles (8.5%)</fullName>
+                <default>false</default>
+                <label>Repairing vehicles (8.5%)</label>
+            </value>
+            <value>
+                <fullName>Retailing food, confectionery, tobacco, newspapers or children’s clothing (4%)</fullName>
+                <default>false</default>
+                <label>Retailing food, confectionery, tobacco, newspapers or children’s clothing (4%)</label>
+            </value>
+            <value>
+                <fullName>Retailing pharmaceuticals, medical goods, cosmetics or toiletries (8%)</fullName>
+                <default>false</default>
+                <label>Retailing pharmaceuticals, medical goods, cosmetics or toiletries (8%)</label>
+            </value>
+            <value>
+                <fullName>Retailing not listed elsewhere (7.5%)</fullName>
+                <default>false</default>
+                <label>Retailing not listed elsewhere (7.5%)</label>
+            </value>
+            <value>
+                <fullName>Retailing vehicles or fuel (6.5%)</fullName>
+                <default>false</default>
+                <label>Retailing vehicles or fuel (6.5%)</label>
+            </value>
+            <value>
+                <fullName>Secretarial services (13%)</fullName>
+                <default>false</default>
+                <label>Secretarial services (13%)</label>
+            </value>
+            <value>
+                <fullName>Social work (11%)</fullName>
+                <default>false</default>
+                <label>Social work (11%)</label>
+            </value>
+            <value>
+                <fullName>Sport or recreation (8.5%)</fullName>
+                <default>false</default>
+                <label>Sport or recreation (8.5%)</label>
+            </value>
+            <value>
+                <fullName>Travel agency (10.5%)</fullName>
+                <default>false</default>
+                <label>Travel agency (10.5%)</label>
+            </value>
+            <value>
+                <fullName>Veterinary medicine (11%)</fullName>
+                <default>false</default>
+                <label>Veterinary medicine (11%)</label>
+            </value>
+            <value>
+                <fullName>Wholesaling agricultural products (8%)</fullName>
+                <default>false</default>
+                <label>Wholesaling agricultural products (8%)</label>
+            </value>
+            <value>
+                <fullName>Wholesaling food (7.5%)</fullName>
+                <default>false</default>
+                <label>Wholesaling food (7.5%)</label>
+            </value>
+            <value>
+                <fullName>Wholesaling not listed elsewhere (8.5%)</fullName>
+                <default>false</default>
+                <label>Wholesaling not listed elsewhere (8.5%)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,68 @@
+<template>
+    <div class="overrideStyle"></div>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-edit-modal">
+        <div class="slds-modal__container">
+
+            <!-- Modal Header -->
+            <header class="slds-modal__header dialogueHeader">
+                <h2 class="slds-text-heading_medium custom-header">Vehicle Status History</h2>
+                <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                    onclick={handleCloseModal}>
+                    <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                </button>
+            </header>
+
+            <!-- Spinner for loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                </lightning-spinner>
+            </template>
+
+            <!-- Modal Content -->
+            <div class="slds-modal__content slds-p-around_medium inputbold">
+                <div class="table-section">
+                    <div class="incident-log-data">
+                        <div class="incident-log-div" style="overflow-x:auto">
+                            <table class="incident-log-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Vehicle</th>
+                                        <th scope="col">Reason Code</th>
+                                        <th scope="col">Start Date</th>
+                                        <th scope="col">End Date</th>
+                                        <!-- <th scope="col">Notes</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody class="incident-record-data">
+                                    <template if:true={historyDataAvailable}>
+                                        <template for:each={historyDataList} for:item="record">
+                                            <tr key={record.Id}>
+                                                <td>{record.Name}</td>
+                                                <td>{record.Vehicle__r.VIN__c}</td>
+                                                <td>{record.Reason_Code__c}</td>
+                                                <td>{record.startDate}</td>
+                                                <td>{record.endDate}</td>
+                                                <!-- <td>{record.Notes__c}</td> -->
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    <template if:false={historyDataAvailable}>
+                                        <tr>
+                                            <td colspan="7"
+                                                style="font-weight: bold;color: var(--color-primary);font-family: sans-serif;">
+                                                No vehicle history available.</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer centered-footer dialogueFooter"></footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

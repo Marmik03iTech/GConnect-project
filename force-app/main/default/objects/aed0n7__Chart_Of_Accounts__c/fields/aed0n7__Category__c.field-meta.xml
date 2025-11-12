@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Category__c</fullName>
+    <defaultValue>&apos;Sales&apos;</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>Category defines where the Nominal Code can be used. Sales can be used for all Sales Transactions and Bank Receipts; Purchases can be used for all Purchases Transactions and Bank Payments; VAT is reserved for Input and Output VAT (Do not use); Bank is for used for those Nominal Codes which will accept Receipts and Payments; General can be used anywhere.</inlineHelpText>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>Purchases</fullName>
+                <default>false</default>
+                <label>Purchases</label>
+            </value>
+            <value>
+                <fullName>VAT</fullName>
+                <default>false</default>
+                <label>VAT</label>
+            </value>
+            <value>
+                <fullName>Bank</fullName>
+                <default>false</default>
+                <label>Bank</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>Fixed End</fullName>
+                <default>false</default>
+                <label>Fixed End</label>
+            </value>
+            <value>
+                <fullName>Client</fullName>
+                <default>false</default>
+                <label>Client</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

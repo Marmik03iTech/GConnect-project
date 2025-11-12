@@ -1,0 +1,284 @@
+<template>
+    <div class="overrideStyle"></div>
+    <template if:true={isViewDeduction}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-edit-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">Deduction Report of</h2>
+                    <h3 class="slds-text-heading_medium custom-header">{deductionData.Name}</h3>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={handleCloseModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+                <!-- Spinner for loading -->
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                    </lightning-spinner>
+                </template>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium inputbold">
+                    <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col">
+                            <p><strong>End User:</strong></p>
+                            <p>{deductionData.End_User__r.Name}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Depot:</strong></p>
+                            <p>{deductionData.Depot__r.Name}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Type of Deduction:</strong></p>
+                            <p>{deductionData.Deduction_Type__c}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Link to Incident:</strong></p>
+                            <p>{deductionData.IncidentName}</p>
+                        </div>
+                        <!-- <div class="slds-col">
+                            <p><strong>Date of Deduction:</strong></p>
+                            <p>{deductionData.DateofDeduction}</p>
+                        </div> -->
+                        <div class="slds-col">
+                            <p><strong>Notes:</strong></p>
+                            <p><lightning-formatted-rich-text
+                                    value={deductionData.Notes__c}></lightning-formatted-rich-text></p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Net Amount:</strong></p>
+                            <p>£ {deductionData.frmtDedAmount}</p>
+                        </div>
+                        <div class="slds-grid slds-gutters ">
+                            <div class="slds-col slds-size_5-of-12">
+                                <p><strong>Is VAT Applicable?</strong></p>
+                                <p>{deductionData.isVatApply}</p>
+                            </div>
+
+                            <div class="slds-col slds-size_7-of-12">
+                                <p><strong>VAT on Net</strong></p>
+                                <p>{deductionData.VAT__c} %</p>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Total Deduction Amount</strong></p>
+                            <p>£ {deductionData.frmtTotalAmount}</p>
+                        </div>
+                        <div class="slds-grid slds-gutters ">
+                            <div class="slds-col slds-size_6-of-12">
+                                <p><strong>% of Net Pay to recover</strong></p>
+                                <p>{deductionData.Repayment_Percentage__c} %</p>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12">
+                                <p><strong>£ Cap (Minimum Collected)</strong></p>
+                                <p>£ {deductionData.Minimum_Amount_to_Recover__c}</p>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Balance Remaining:</strong></p>
+                            <p>{deductionData.frmtBalanceAmount}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Status:</strong></p>
+                            <p>{deductionData.Status__c}</p>
+                        </div>
+                        <div class="slds-col">
+                            <!-- <div class="preview_div">
+                                <div class="image_container_right">
+                                    <div class="image_container_right_data"
+                                        style="display: flex;flex-wrap: wrap;width: 100%;">
+                                        <template for:each={evidenceList} for:item="evidence" for:index="index">
+                                            <template if:false={evidence.isDelete}>
+                                                <div key={evidence.index} class="items">
+                                                    <template if:true={evidence.isImage}>
+                                                        <img src={evidence.fileLink} class="preview_image"
+                                                            alt="Evidence Image" />
+                                                    </template>
+                                                    <template if:false={evidence.isImage}>
+                                                        <img src={pdfIcon} class="preview_image" alt="Evidence Image" />
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <c-g-connect-preview-gallery evidence-list={evidenceList}  ></c-g-connect-preview-gallery>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                </footer>
+            </div>
+        </section>
+    </template>
+    <template if:true={isEditDeduction}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal view-edit-modal">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <h2 class="slds-text-heading_medium custom-header">Deduction Report of</h2>
+                    <h3 class="slds-text-heading_medium custom-header">{deductionData.Name}</h3>
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={handleCloseModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+                <!-- Spinner for loading -->
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="medium" variant="brand" class="custom-spinner">
+                    </lightning-spinner>
+                </template>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium inputbold">
+                    <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col">
+                            <p><strong>End User:</strong></p>
+                            <p>{deductionData.End_User__r.Name}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Depot:</strong></p>
+                            <p>{deductionData.Depot__r.Name}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Type of Deduction:</strong></p>
+                            <p>{deductionData.Deduction_Type__c}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Link to Incident:</strong></p>
+                            <p>{deductionData.IncidentName}</p>
+                        </div>
+                        <!-- <div class="slds-col">
+                            <p><strong>Date of Deduction:</strong></p>
+                            <p>{deductionData.DateofDeduction}</p>
+                        </div> -->
+                        <div class="slds-col">
+                            <p><strong>Notes:</strong></p>
+                            <p><lightning-formatted-rich-text
+                                    value={deductionData.Notes__c}></lightning-formatted-rich-text></p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Net Amount:</strong></p>
+                            <p>£ {deductionData.frmtDedAmount}</p>
+                        </div>
+                        <div class="slds-grid slds-gutters ">
+                            <div class="slds-col slds-size_5-of-12">
+                                <p><strong>Is VAT Applicable?</strong></p>
+                                <p>{deductionData.isVatApply}</p>
+                            </div>
+
+                            <div class="slds-col slds-size_7-of-12">
+                                <p><strong>VAT on Net</strong></p>
+                                <p>{deductionData.VAT__c} %</p>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Total Deduction Amount</strong></p>
+                            <p>£ {deductionData.frmtTotalAmount}</p>
+                        </div>
+                        <div class="slds-grid slds-gutters ">
+                            <div class="slds-col slds-size_6-of-12">
+                                <p><strong>% of Net Pay to recover</strong></p>
+                                <p>{deductionData.Repayment_Percentage__c} %</p>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12">
+                                <p><strong>£ Cap (Minimum Collected)</strong></p>
+                                <p>£ {deductionData.Minimum_Amount_to_Recover__c}</p>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Balance Remaining:</strong></p>
+                            <p>{deductionData.frmtBalanceAmount}</p>
+                        </div>
+                        <div class="slds-col">
+                            <p><strong>Status:</strong></p>
+                            <p>{deductionData.Status__c}</p>
+                        </div>
+                        <div class="slds-col">
+                            <c-g-connect-evidence-upload section-name="Deduction" existing-evidence={uploadedImages}>
+                            </c-g-connect-evidence-upload>
+                            <!-- <div class="preview_div">
+                                <div class="image_container_right">
+                                    <div class="image_container_right_data"
+                                        style="display: flex;flex-wrap: wrap;width: 100%;">
+                                        <template for:each={evidenceList} for:item="evidence" for:index="index">
+                                            <template if:false={evidence.isDelete}>
+                                                <div key={evidence.index} class="items">
+                                                    <template if:true={evidence.isImage}>
+                                                        <img src={evidence.fileLink} class="preview_image"
+                                                            alt="Evidence Image" />
+                                                    </template>
+                                                    <template if:false={evidence.isImage}>
+                                                        <img src={pdfIcon} class="preview_image" alt="Evidence Image" />
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="preview_div">
+                                <c-g-connect-preview-gallery evidence-list={evidenceList}  ondeletefile={handleDeleteFile} 
+                                                            is-edit ={isEditDeduction}>
+                                </c-g-connect-preview-gallery>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-vertical_x-small"
+                            style="display: flex;justify-content: center;">
+                            <button class="slds-button  cancel-button" data-btn-type="WithDeduction"
+                                onclick={handleCloseModal} disabled={isFooterDisable}>Cancel</button>
+                            <button class="slds-button slds-button_brand continue-button" data-btn-type="WoDeduction"
+                                onclick={handleUpdateDeduction} disabled={isFooterDisable}>Submit</button>
+                        </div>
+                    </div>
+                </footer> -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-vertical_x-small"
+                            style="display: flex;justify-content: center;">
+                            <button class="slds-button  cancel-button" data-btn-type="WithDeduction"
+                                onclick={handleCloseModal} disabled={isFooterDisable}>Cancel</button>
+                            <button class="slds-button slds-button_brand continue-button" data-btn-type="WoDeduction"
+                                onclick={handleUpdateDeduction} disabled={isFooterDisable}>Save</button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </template>
+    <template if:true={isSuccessModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal success-modal">
+            <div class="slds-modal__container" style="width: 500px; height: 500px;">
+                <!-- Modal Header -->
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="slds-button slds-button_icon slds-modal__close close-button" title="Close"
+                        onclick={handleCloseModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-text-align_center"
+                    style="padding-top: 77px; width: 500px; height: 394px;">
+                    <img src={successArrow} alt="Success" class="success-icon" />
+                    <h2 class="slds-text-heading_medium custom-header" style="color: black;">SUCCESS</h2>
+                    <p style="font-weight: 500; font-size: 18px; padding: 10px;">The deduction <strong
+                            style="color:#D5493E">{insertedDedName}</strong> has been logged. </p>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer centered-footer dialogueFooter">
+
+                </footer>
+            </div>
+        </section>
+    </template>
+
+    <div class="slds-backdrop slds-backdrop_open" lwc-6s4a14fm8fm=""></div>
+</template>

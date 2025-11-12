@@ -1,0 +1,67 @@
+<template>
+     <div class="overrideStyle"></div>
+    <lightning-card>
+        <!-- heading count bar -->
+
+
+
+        <!-- Performance chart -->
+        <div style="padding: 1rem;">
+            <div class="slds-grid slds-wrap headerStyle">
+                <div class="slds-col slds-size_1-of-2">
+                    <h1 class="heading">Performance</h1>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- <lightning-tabset class="tabset" active-tab-value={activeTab} onactive={handleTabChange}>
+                    <lightning-tab label="Routes Fulfilled" value="routes"></lightning-tab>
+                    <lightning-tab label="Contractor Payments" value="payments"></lightning-tab>
+                    <lightning-tab label="Contractors Onboarded" value="onboarded"></lightning-tab>
+                </lightning-tabset> -->
+
+                    <div class="tabData">
+                        <div class="tab-section">
+                            <div class="tabSectionInline">
+                                <ul class="tabs">
+                                    <template for:each={tabs} for:item="tabItem">
+                                        <li key={tabItem.id} class="tab" data-tab={tabItem.label}
+                                            onclick={handleTabChange}>
+                                            {tabItem.label}</li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-grid slds-wrap middleContainerStyle">
+                <div class="slds-col slds-size_1-of-2 TotalRouteContainer">
+                    <p class="total-routeslabel">Total Routes:</p>
+                    <h1 class="total-routesvalue">2,280</h1>
+                </div>
+                <div class="slds-col slds-size_1-of-2 FQcontainer">
+                   
+                        <div class="current-fq-container FqButton">
+                            <!-- <lightning-button-menu alternative-text="Timeframe" label="Current FQ" class="current-fq-button"> -->
+                                <!-- <lightning-menu-item label="Current FQ"></lightning-menu-item> -->
+                            <!-- </lightning-button-menu> -->
+                            <img src={eventIcon} alt="View Icon" class="menu-icon" />
+                            <label >Current FQ</label>
+                            <img src={dropdownIcon} alt="View Icon" class="menu-icon" />
+                        </div>
+                  
+
+                </div>
+            </div>
+
+            <div class="tab-indicator">
+                <!-- <template if:true={showRoutesFulfilled}> -->
+                    <div class="chart-container">
+                        <canvas lwc:dom="manual" class="chart"></canvas>
+                    </div>
+                <!-- </template> -->
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

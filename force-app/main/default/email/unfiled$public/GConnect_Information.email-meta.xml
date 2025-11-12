@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>GConnect Information</name>
+    <style>none</style>
+    <subject>Discover a Smarter Way to Manage Drivers</subject>
+    <textOnly>Discover a Smarter Way to Manage Drivers and Finances
+
+Hi {!Lead.FirstName},
+
+I hope this message finds you well.
+
+Managing contractors is complex. What if you could streamline these processes while enhancing financial transparency for your weekly driver payments and business finances, including VAT?
+
+At Generate Connect, we offer a platform that ensures seamless onboarding, compliance, and comprehensive financial management. Here’s how we can help:
+
+- Financial Oversight: Gain clear insights into your weekly subcontractor payments and VAT. No more wondering where your money is going.
+- Subcontractor Support: Provide your drivers with accountancy support, ensuring compliance and top-notch tax advice.
+- Efficient Onboarding: Save time and reduce administrative burdens.
+Easy Contract Management: Powered by DocuSign, save up to 60% of your onboarding time.
+
+With my extensive experience in contractor management, I’ve witnessed the transformative impact of integrating these systems into businesses with a contingent workforce. Tracking weekly payments, deductions, and tax can be challenging, but Generate Connect provides the solutions you need to stay ahead in 2024.
+
+Could we schedule a brief meeting next week to discuss how Generate Connect can benefit your operations? Please book a time that suits you best here.
+
+Thank you for considering this opportunity. I appreciate your time and look forward to discussing further.
+
+Best regards,
+
+Shaun Weeks
+
+Shaun Weeks | Commercial Director
+
+M: 07825 368 082
+
+W: generateconnect.co.uk
+
+
+This communication, and the information it contains, is intended for the addressee named above and for no other person or organisation, and may be confidential, legally privileged and/or protected in law. Access to this communication by anyone other than the addressee is unauthorised. Unauthorised use, copying or disclosure of all or part of this communication is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender immediately by return e-mail and destroy all copies of this communication. This communication may contain personal data. If so, you are required to observe the provisions of any relevant data protection legislation in any processing of such data.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

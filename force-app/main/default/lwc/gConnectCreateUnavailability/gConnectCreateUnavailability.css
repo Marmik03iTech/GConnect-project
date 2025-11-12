@@ -1,0 +1,90 @@
+.custom-header {
+	color: var(--color-secondary);
+	font-size: 1.5rem;
+	font-weight: bold;
+	margin: 0;
+	font-family: var(--color-font-primary);
+}
+
+.file-upload-footer {
+	display: flex;
+	justify-content: center;
+}
+
+.custom-modal .slds-modal__container {
+	max-width: 40rem;
+}
+
+.dialogueHeader {
+	border-bottom-style: none !important;
+	border-top-left-radius: 15px !important;
+	border-top-right-radius: 15px !important;
+}
+
+.dialogueFooter {
+	border-top-style: none !important;
+	border-bottom-left-radius: 15px !important;
+	border-bottom-right-radius: 15px !important;
+}
+
+.file-upload-modal .slds-modal__container {
+	max-width: 28rem !important;
+}
+
+.evidencepart label {
+	font-weight: bold !important;
+	color: #fff;
+	;
+}
+
+.close-button {
+	/* background-color: black; */
+	border: none;
+	font-size: 1.5rem;
+	cursor: pointer;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	position: absolute;
+	/* Position the button relative to the modal container */
+	right: 1rem;
+	/* Keep the button inside the modal box */
+	top: 1rem;
+	/* Vertically align the button with the header */
+}
+
+.cancel-button {
+	border: 2px solid #2C3F50 !important;
+	color: #2C3F50;
+	border: none;
+	padding: 10px 20px;
+	font-size: 1rem;
+	border-radius: 0.25rem;
+	line-height: 20px;
+}
+
+.continue-button {
+	background-color: var(--color-secondary);
+    color: var( --color-score-bg);
+	border: none;
+	padding: 10px 20px;
+	font-size: 1rem;
+	border-radius: 0.25rem;
+	line-height: 20px;
+}
+
+.slds-modal__header {
+	display: flex;
+	justify-content: flex-start;
+	padding: 0.75rem 1.5rem;
+	border-bottom: none;
+	position: relative;
+}
+
+.centered-footer {
+	text-align: center;
+}
+
+.toggleSubLabel {
+	text-align: center;
+}

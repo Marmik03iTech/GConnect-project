@@ -1,0 +1,185 @@
+.custom-container{
+	color : black;
+}
+/* driverTotalsBreakdown.css */
+.right {
+    text-align: right;
+}
+.paysheet_model {
+    min-width:65rem !important;
+}
+.password_model {
+    border-radius: 20px;
+    box-shadow: 0 19px 38px rgba(0, 0, 0, 0.30), 0 -3px 12px rgba(0, 0, 0, 0.22);
+}
+
+
+.slds-modal__PassWord{
+    margin: 0 auto;
+    top: 50%;
+    left: 50%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -50%);
+    position: fixed;
+    max-width: 30rem;
+    z-index: 10000;
+    width: 40%;
+}
+.custom-header{
+    color: var(--color-secondary);
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+    font-family: var(--color-font-primary);
+}
+.cancel_button {
+    border: 2px solid #2C3F50 !important;
+    color: #2C3F50;
+    border: none;
+    padding: 8px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+.SubmitPayment_button
+ {
+    background-color: var(--color-secondary);
+    color: var(--color-score-bg);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+.table {
+    color: var(--color-primary);
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th, .table td,.table tr {
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: left;
+    font-size: 13px;
+    text-wrap: auto;
+}
+.table th {
+    background-color: var(--border);
+    color: var(--color-primary);
+}
+/* td {
+    display: table-cell;
+    vertical-align: inherit;
+    unicode-bidi: isolate;
+} */
+.create_rota_paymentmodal_header {
+    display: flex;
+    justify-content: space-between; /* heading on left, close button on right */
+    align-items: center;
+}
+.driver-totals-header {
+    color: var(--color-secondary);
+    padding-bottom: 8px;
+    font-size: 18px;
+}
+.blur-background {
+    filter: blur(3px);
+    pointer-events: none; 
+    
+}
+.slds-modal__header {
+    
+    color: #fff;
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+.Passwordconfirm_button{   
+    background-color: var(--color-secondary);
+    color: var(--color-score-bg);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+.custom-modal {
+    max-width: 30rem; /* Adjust the width of the modal */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.custom-modal-body {
+    padding: 1.5rem; /* Adjust padding inside the modal body */
+    text-align: center; /* Center align the text */
+}
+.slds-modal__headerpass h2 {
+    font-size: 1.75rem;
+    background-color: white;
+    text-align: center;
+}
+.close-button {
+    background: none;
+    border: none;
+    font-size:21px;
+    cursor: pointer;
+    color: #333;
+    position: absolute;
+    top: 10px;
+    right: 1rem;
+}
+.cancel-button {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+.slds-modal__footerpass {
+    text-align: right;
+}
+.custom-button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    background-color: white;
+}
+.custom-button {
+    padding: 5px 17px;
+    border: 1px solid var(--color-primary);
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.backdroppass{
+    background: transparent !important;
+}
+.slds-backdrop_openpass{
+     background: rgba(255, 255, 255, 0.6) !important;
+}
+.dialogueHeader{
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+}
+.dialogueFooter{
+    border-bottom-left-radius: 15px !important;
+    border-bottom-right-radius: 15px !important;
+}
+.Header_row{
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1000;
+}
+.table_scroll{
+    max-height: 200px !important;
+    overflow: auto;
+}
+.no-data-message {
+    color: red;
+    font-weight: bold;
+    text-align: center; /* optional: center text */
+}

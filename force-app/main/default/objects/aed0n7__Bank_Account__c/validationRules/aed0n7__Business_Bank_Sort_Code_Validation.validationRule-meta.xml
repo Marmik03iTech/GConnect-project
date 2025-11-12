@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Business_Bank_Sort_Code_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>NOT(
+ OR(
+  ISBLANK(aed0n7__Sort_Code__c),
+  REGEX(aed0n7__Sort_Code__c, &quot;[0-9]{2}-[0-9]{2}-[0-9]{2}&quot;),
+  REGEX(aed0n7__Sort_Code__c, &quot;[0-9]{6}&quot;)
+ )
+)</errorConditionFormula>
+    <errorDisplayField>aed0n7__Sort_Code__c</errorDisplayField>
+    <errorMessage>Please enter a valid Sort Code</errorMessage>
+</ValidationRule>

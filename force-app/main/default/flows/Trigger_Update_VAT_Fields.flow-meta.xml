@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Client_Record</name>
+        <label>Is Client Record</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Client_Record</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_VAT_Fields</targetReference>
+            </connector>
+            <label>Client Record</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_VAT_Period</name>
+        <dataType>String</dataType>
+        <expression>IF(
+   TEXT({!$Record.VAT_Period__c}) = &apos;January&apos;, 
+   &apos;Jan/Apr/Jul/Oct&apos;, 
+   IF(
+      TEXT({!$Record.VAT_Period__c}) = &apos;February&apos;, 
+      &apos;Feb/May/Aug/Nov&apos;, 
+      &apos;Mar/Jun/Sep/Dec&apos;
+   )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Formula_VAT_Registered</name>
+        <dataType>String</dataType>
+        <expression>IF(
+   TEXT({!$Record.Do_You_Have_VAT_Number__c}) = &apos;Yes&apos;, 
+   &apos;VAT Registered&apos;, 
+   IF(
+      TEXT({!$Record.Do_You_Have_VAT_Number__c})  = &apos;No&apos;, 
+      &apos;Not Registered&apos;, 
+      &apos;Registration Pending&apos;
+   )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Formula_VAT_Registered_Status</name>
+        <dataType>String</dataType>
+        <expression>IF(
+   TEXT({!$Record.Do_You_Have_VAT_Number__c}) = &apos;Yes&apos;, 
+   &apos;Registered&apos;, 
+   IF(
+      TEXT({!$Record.Do_You_Have_VAT_Number__c}) = &apos;No&apos;, 
+      &apos;Not Registered&apos;, 
+      &apos;Pending&apos;
+   )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>VAT_Status_Mapping_Formula</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+   TEXT({!$Record.VAT_Registration__c}),
+   &apos;Registered&apos;, &apos;VAT Registered&apos;,
+   &apos;Pending&apos;, &apos;Registration Pending&apos;,
+   &apos;Not Registered&apos;, &apos;Not Registered&apos;,
+   &apos;HMRC Info&apos;, &apos;HMRC Info&apos;,
+   &apos;De-registered&apos;, &apos;De-Registered&apos;,
+   &apos;Not Registered&apos;
+)</expression>
+    </formulas>
+    <interviewLabel>Trigger Update VAT Fields {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Trigger Update VAT Fields</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_VAT_Fields</name>
+        <label>Update VAT Fields</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>aedCn7__Client_UTR_Number__c</field>
+            <value>
+                <elementReference>$Record.URT_Number_Entry__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>aedCn7__Client_VAT_Number__c</field>
+            <value>
+                <elementReference>$Record.aed0n7__VAT_Registration_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>aedCn7__VAT_Effective_Date__c</field>
+            <value>
+                <elementReference>$Record.Effective_Date_of_VAT_Registration__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>aedCn7__VAT_Flat_Rate__c</field>
+            <value>
+                <elementReference>$Record.Flat_Rate_VAT_Percentage__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>aedCn7__VAT_Quarter__c</field>
+            <value>
+                <elementReference>Formula_VAT_Period</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>aedCn7__VAT_Registered__c</field>
+            <value>
+                <elementReference>VAT_Status_Mapping_Formula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Client_Record</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Do_You_Have_VAT_Number__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>VAT_Number_Entry__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Flat_Rate_VAT_Percentage__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>URT_Number_Entry__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Effective_Date_of_VAT_Registration__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

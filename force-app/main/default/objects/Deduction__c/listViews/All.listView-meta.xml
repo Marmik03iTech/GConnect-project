@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>DSP__c</columns>
+    <columns>Driver__c</columns>
+    <columns>Deduction_Type__c</columns>
+    <columns>Total_Payment_Plan_Amount__c</columns>
+    <columns>VAT__c</columns>
+    <columns>Status__c</columns>
+    <columns>Balance_After_Payment__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

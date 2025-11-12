@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Deduction Type VAT Setting</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Deduction Type VAT Settings</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Value must be between 0 and 100. --></errorMessage>
+        <name>VAT_Percentage_Out_Of_Range</name>
+    </validationRules>
+</CustomObjectTranslation>

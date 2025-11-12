@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__All</fullName>
+    <columns>PRICEBOOK2.NAME</columns>
+    <columns>PRICEBOOK2.IS_ACTIVE</columns>
+    <columns>PRICEBOOK2.DESCRIPTION</columns>
+    <columns>PRICEBOOK2.LAST_UPDATE</columns>
+    <columns>aed0n7__Company__c</columns>
+    <columns>aed0n7__Price_Book_Type__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

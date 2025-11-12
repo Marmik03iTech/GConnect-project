@@ -1,0 +1,60 @@
+html{
+  --color-nevbar-underline:#FFFFFF;
+  --color-nevbar-dark:#1DC079;
+  --color-nevbar-light:#083D2B;
+   --color-nevbar-bg:#FFFFFF;
+  
+   
+
+  --color-page-bg:#f4f3f3;
+  --color-primary:#083D2B;
+  --color-secondary:#1DC079;
+ 
+  --color-Active-button-bg:#1DC079;
+  --color-Active-button-font:#FCFCFC;
+  /*- HeaderMenuBar -*/
+  --color-nevbar-underline:#FFFFFF;
+  --color-nevbar-dark:#1DC079;
+  --color-nevbar-light:#083D2B;
+  --color-nevbar-bg:#FFFFFF;
+  
+  /*-Pages-*/
+  --color-page-subtitle-font:#00D47F;
+  
+  /*-Data Table-*/
+ 
+  --color-page-deactive-tab-font:#9C9EAD;
+  --color-tabel-colum-heder-font:#0C101F;
+  --color-table-heder-line:#196B24;
+  --color-table-row-line:#DCDFE3;
+  --color-page-active-tab-font:#2C3F50;
+
+  /*-font-*/
+  --color-font-secondary:sans-serif;
+  --color-font-primary:sans-serif;
+  --color-body-font:#083D2B;
+
+  /*-dashboadcontractorscores-*/
+  --color-score-text:#1DC079;
+  --color-score-bg:#ffffff;
+  
+  --color-score-text-font-title:#083D2B;
+  /*-Task List-*/
+  --color-task-bg:#ffffff;
+  --color-task-title:#083D2B;
+  --color-task-subtitle:#959FA7;
+  --color-task-table-header:#083D2B;
+  
+  /*-score chart-*/
+  --color-chart-bg:#ffffff;
+  --color-chart-title:#083D2B;
+  --color-chart-subtitle:#959FA7;
+  --color-chart-danger:#F44336;
+ 
+  /*--*/
+  --color-button-verify-pending-bg:#F3C34A;
+  --color-button-disabled-bg:#808080;
+--color-button-verified-bg:#1DC079;
+--color-page-previous-button-bg:#1DC079;
+--color-page-next-button-bg:#0B7A4C;
+}

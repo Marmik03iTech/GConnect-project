@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Manual_Journals_by_Date_posted</fullName>
+    <columns>NAME</columns>
+    <columns>aedCn7__CL_Date__c</columns>
+    <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>G_Number__c</columns>
+    <columns>aedCn7__Journal_Description__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>aedCn7__Debit__c</columns>
+    <columns>aedCn7__Credit__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aedCn7__CL_Date__c</field>
+        <operation>equals</operation>
+        <value>5/29/2025</value>
+    </filters>
+    <filters>
+        <field>aedCn7__Journal_Description__c</field>
+        <operation>contains</operation>
+        <value>RAA Wk20</value>
+    </filters>
+    <label>Copy of Manual Journals by Date (posted)</label>
+</ListView>

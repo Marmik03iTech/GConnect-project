@@ -1,0 +1,8 @@
+Dear {{clientName}} ,
+<br><br><br>
+{{MainContractorName}} has logged a {{Type}} incident under your name which occurred when
+providing services for {{EndUserName}} on  {{Today}}<br>
+<br>
+Please review incident details and acknowledge.<br>
+If you believe you were not involved, please contact your On Site Manager (OSM) as soon as
+you can. If acknowledgement is not received after 48 hours, it will automatically apply.

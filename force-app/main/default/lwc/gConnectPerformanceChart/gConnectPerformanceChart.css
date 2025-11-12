@@ -1,0 +1,255 @@
+.header-section {
+    padding: 10px;
+    border-bottom: 2px solid #e6e6e6;
+}
+
+.heading {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 34.13px;
+    text-align: left;
+    font-family: proxima nova;
+    color: #083D2B;
+}
+
+.total-routes {
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.total-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* .tabset {
+    margin-right: 10px;
+    float: right;
+} */
+
+.timeframe-selector {
+    display: inline-block;
+    float: right;
+    margin-top: 10px;
+}
+
+.chart-section {
+    padding: 20px;
+}
+
+.chart {
+    width: 100%;
+    height: 400px;
+}
+
+.headerStyle{
+	border-bottom: 1px solid #dcdfe3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.tabData{
+    background-color: #fff;
+    /* padding: 5px; */
+    border-radius: 10px;
+}
+
+.tab-section {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 4px;
+	text-align: right;
+}
+
+.tabSectionInline{
+    display: inline-block;
+    background-color: #fff;
+    border-top-left-radius: 5px; 
+    border-top-right-radius: 5px; 
+    padding: 0px 4px;
+}
+
+.tab-indicator{
+    background: white;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.tabs {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tabs li {
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.tab{
+    margin-right: 2px;
+    font-family: Montserrat;
+}
+
+.tab:hover{
+    
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+/* 
+.tabs li::before{
+    content: '';
+    position: absolute;
+    bottom: 0px; 
+    left: 0;
+    width: 100%;
+    height: 4px; 
+    background: #E94E41; 
+    /* border-top-left-radius: 10px; 
+    border-top-right-radius: 10px;  *
+    opacity: 0; 
+    /* transition: opacity 0.3s ease;  *
+} */
+
+
+.tabs li {
+    position: relative; 
+    cursor: pointer;
+    font-family: proxima nova;
+    color: #083D2B;
+    font-size: medium;
+
+    /* width: 20px;  Newly Added */
+}
+.tabs li::before {
+    content: '';
+    position: absolute;
+    /* bottom: -35.5px;  */
+    bottom: 0px; 
+    left: 0;
+    width: 100%;
+    height: 5px; 
+    background:#0B7A4C;
+    /* border-top-left-radius: 10px; 
+    border-top-right-radius: 10px;  */
+    opacity: 0; 
+    transition: opacity 0.3s ease; /* Smooth transition */
+} 
+.tabs li.menuActive::before {
+   opacity: 1;
+}
+
+
+.tabs li.selectedTab {
+    position: relative;
+    color: #083D2B;
+    font-weight: bold;
+    font-family: calibri;
+ }
+
+ .tabs li:hover {
+    position: relative;
+   
+ }
+
+ .tabs li:hover::before{
+    opacity: 1 !important;
+ }
+
+.tabs li.selectedTab::before {
+    opacity: 1;
+ }
+
+.tabs li.selectedTab {
+    position: relative;
+    color: black;
+    font-weight: bold;
+ }
+
+ .tabs li:hover {
+    position: relative;
+   
+ }
+
+ .tabs li:hover::before{
+    opacity: 1 !important;
+ }
+
+.tabs li.selectedTab::before {
+    opacity: 1;
+ }
+
+ .middleContainerStyle{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ }
+
+ .total-routeslabel{
+    font-family: calibri;
+    font-size: 18px;
+    font-weight: 500;
+    /* line-height: 31.69px; */
+    text-align: left;
+}
+.total-routesvalue{
+    font-family: calibri;
+    font-size: 40px;
+    font-weight: 700;
+    /* line-height: 73.14px; */
+    text-align: left;
+}
+
+.current-fq-container {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.current-fq-button {
+    border-radius: 20px;
+    background-color: #f4f4f4;
+    padding: 0.5rem 1rem;
+
+}
+
+.TotalRouteContainer{
+    line-height: 30px;
+}
+
+.FQcontainer{
+    display: flex;
+    justify-content: right;
+    padding: 50px;
+}
+.FqButton {
+    border-radius: 20px;
+    background-color: #C4F0E2;
+    color: #0B7A4C;;
+    font-weight: 400;
+    padding: 0.5rem 1.5rem;
+    /* font-size: 14px; */
+}
+
+/* .lightning-button-menu .slds-icon_container {
+    margin-right: 5px;
+    border: 0px;
+    background: #F4F3F3;
+}
+.current-fq-button input {
+    border: 0px;
+    background: #F4F3F3;
+} */
+
+.menu-icon{
+    width: 16px;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.headingLabelContainer{
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+}

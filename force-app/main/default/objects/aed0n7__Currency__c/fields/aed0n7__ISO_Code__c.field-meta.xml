@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__ISO_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Currency ISO Code</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Currency ISO Code should be standard 3 character alphabets in upper case.</inlineHelpText>
+    <label>ISO Code</label>
+    <length>3</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

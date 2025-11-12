@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calculated_Net_Deduction__c</fullName>
+    <externalId>false</externalId>
+    <formula>( Deduction_1_Price__c  *  Deduction_1_Quantity__c ) + ( Deduction_2_Price__c  *  Deduction_2_Quantity__c )+ ( Deduction_3_Price__c  *  Deduction_3_Quantity__c ) + ( Deduction_4_Price__c  *  Deduction_4_Quantity__c ) + ( Deduction_5_Price__c  *  Deduction_5_Quantity__c ) + ( Deduction_6_Price__c  *  Deduction_6_Quantity__c ) + ( Deduction_7_Price__c  *  Deduction_7_Quantity__c ) + ( Deduction_8_Price__c  *  Deduction_8_Quantity__c ) + ( Deduction_9_Price__c  *  Deduction_9_Quantity__c ) + ( Deduction_10_Price__c  *  Deduction_10_Quantity__c ) + ( Deduction_11_Price__c  *  Deduction_11_Quantity__c ) + ( Deduction_12_Price__c  *  Deduction_12_Quantity__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Calculated Net Deduction</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,115 @@
+.custom-modal .slds-modal__container {
+   
+}
+
+.main-header{
+    text-align: left;
+}
+
+.view-edit-modal .slds-modal__container{
+    max-width: 28rem !important; 
+}
+
+.dialogueHeader {
+    border-bottom-style: none !important;
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+}
+
+.custom-header {
+    color:  var(--color-secondary); 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    margin: 0;
+}
+
+.close-button {
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    position: absolute; 
+    right: 1rem; 
+    top: 1rem;
+}
+
+.incidentViewSpace{
+    margin-bottom: 15px;
+}
+
+.preview_div{
+    margin-top: 12px;
+}
+
+.image_container_right {
+    padding: 0px 20px;
+}
+
+.image_container_right_data {
+/* justify-content: center; */
+    width: 100%;
+}
+
+.preview-image {
+    height: 250px;
+    margin-bottom: 10px;
+    /* object-fit: cover;  */
+    border: 1px solid var(--color-button-disabled-bg);
+    border-radius: 6px;
+}
+
+.items {
+    position: relative;
+    padding-right: 12px;
+    margin-bottom: 10px;
+    width: 50%;
+}
+
+.items img{
+    border: 1px solid var(--color-button-disabled-bg);
+    border-radius: 5px;
+}
+
+
+.dialogueFooter {
+    text-align: center;
+    border-top-style: none !important;
+    border-bottom-left-radius: 15px !important;
+    border-bottom-right-radius: 15px !important;
+}
+
+.cancel-button {
+    color: var(--color-chart-subtitle);
+    border: 1px solid var(--color-chart-subtitle);
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+
+.submit-button {
+    background-color:  var(--color-secondary);
+    color:var(--color-nevbar-bg);
+    border: 1px solid var(--color-secondary);
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    line-height: 20px;
+}
+
+.close_icon {
+  position: absolute;
+  top: 5px;
+  right: 17px;
+  cursor: pointer;
+  z-index: 1000;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  background-color: var(--color-nevbar-light) !important;
+  border-radius: 4px !important;
+}

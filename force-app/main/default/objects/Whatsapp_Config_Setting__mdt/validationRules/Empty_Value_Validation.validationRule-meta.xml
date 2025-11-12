@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Empty_Value_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        DeveloperName = &apos;Sender_Number&apos;,
+        DeveloperName = &apos;Template_Name&apos;,
+        DeveloperName = &apos;Language&apos;
+    ),
+    ISBLANK(Value__c)
+)</errorConditionFormula>
+    <errorDisplayField>Value__c</errorDisplayField>
+    <errorMessage>Cannot be blank, Please provide a valid value.</errorMessage>
+</ValidationRule>

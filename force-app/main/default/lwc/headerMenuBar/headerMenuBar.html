@@ -1,0 +1,294 @@
+<template>
+    <div class="overrideStyle"></div>
+    <div class="navBar" style="padding-left: 28px;">
+        <div class="navbar_left">
+            <img class="navBarLogo" src={GConnectWhileLogo} alt="logo" style="width:132px"  />
+            <!-- <div class=" slds-m-left_medium">
+                <button onclick={handleAddContractor} class="slds-button slds-button_outline-brand newContrBtn"> + New
+                    Contractor</button>
+            </div> -->
+            <ul class="navbar_menu slds-m-left_medium " style="padding-left: 31px;">
+                <template for:each={menuSubMenuItems} for:item="menuItem">
+                    <template if:true={menuItem.enabled}>
+                        <li class="slds-m-left_medium menuList" key={menuItem.id} onclick={handleNavItemClick}
+                        data-id={menuItem.id}>
+                            <div style="display: flex;">
+                                <div class="navIcon"><img src={menuItem.iconName} class="icon-image-menu"
+                                        style="height: 15px;" /></div>
+                                <template if:true={menuItem.selected}>
+                                    <div class="menuTitle">{menuItem.label}</div>
+                                </template>
+                            </div>
+                        </li>
+                    </template>
+                </template>
+            </ul>
+        </div>
+        <div class="navbar_right">
+            <ul style="display: flex; align-items: center;">
+                <li class="rightNavList slds-form-element">
+                    <div class="searchBarMC">
+                        <div style="position: relative;">
+                            <lightning-input variant="label-hidden"  placeholder="Search" value={searchValue}
+                                name="searchValue" onchange={handleSearchTermChange} >
+                            </lightning-input>
+                            <lightning-button-icon onclick={handleSearchKeyword} class="searchbtn" size="large"
+                                icon-name="utility:search"></lightning-button-icon>
+                        </div>
+
+                        <template if:true={accounts.length}>
+                            <ul class="search_list">
+                                <template for:each={accounts} for:item="account">
+                                    <li key={account.Id} data-status={account.SC_Status__c} data-name={account.Client_Name__c} class="search_items"
+                                        onclick={handleAccountClick}>
+                                        {account.Client_Name__c}
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template if:true={noResultsFound}>
+                            <p class="search_error">No results found!!</p>
+                        </template>
+
+                        <template if:true={searchError}>
+                            <p class="search_error">{searchError}</p>
+                        </template>
+
+                    </div>
+                </li>
+                <!-- <li class="rightNavList">
+                    <div class="notification">
+                        <img src={notificaationIcon} class="notifi" alt="logo" style="height:24px;" />
+                    </div>
+                </li> -->
+                <li class="rightNavList">
+                    <!-- <div class="settings">
+                        <img src={settingsIcon} class="setting" alt="logo" style="height:34px;" onclick={handleSettingIconClick}/>
+                        <template if:true={visibleSettingDropdown}>
+                            <div class="dropdownMenu">
+                                <ul class="dropdownMenuList">
+                                    <li class="dropdownMenuItem" onclick={handleSettings}>
+                                        <div style="display: flex; align-items:center; justify-content: space-around;">
+                                            <img src={profileSettingIcon} class="icon-image-smenu"
+                                                style="height: 15px;" />
+                                            <div class=" slds-m-around_xxx-small">Settings</div>
+                                        </div>
+                                    </li>
+                                    <li class="dropdownMenuItem" onclick={handleLogout}>
+                                        <div style="display: flex; align-items:center; justify-content: space-around;">
+                                            <img src={logoutIcon} class="icon-image-smenu" style="height: 15px;" />
+                                            <div class=" slds-m-around_xxx-small" onclick={handleLogout}>Logout</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </template>
+                    </div> -->
+                </li>
+                <li class="rightNavList">
+                    <div class="profile">
+                        <img class="profilePic" src={profilePic} alt="logo"
+                            style="width:40px; height:40px; border-radius:25px" onclick={handleProfileClick} />
+                        <template if:true={visibleProfileDropdown}>
+                            <div class="dropdownMenu">
+                                <ul class="dropdownMenuList">
+                                    <template if:false={isDspPasswordDisabled}>
+                                        <li class="dropdownMenuItem" onclick={handleSettings}>
+                                            <div style="display: flex; align-items:center; justify-content: space-around;">
+                                                <img src={profileSettingIcon} class="icon-image-smenu"
+                                                    style="height: 15px;" />
+                                                <div class=" slds-m-around_xxx-small">Set PIN</div>
+                                            </div>
+                                        </li>
+                                    </template>
+                                    <li class="dropdownMenuItem" onclick={handleLogout}>
+                                        <div style="display: flex; align-items:center; justify-content: space-around;">
+                                            <img src={logoutIcon} class="icon-image-smenu" style="height: 15px;" />
+                                            <div class=" slds-m-around_xxx-small" onclick={handleLogout}>Logout</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+
+
+    <template if:true={subMenuAvaliable}>
+        <div class='subMenuBar'>
+            <ul class="subMenuList">
+                <template for:each={subMenuList} for:item="sMenuItem">
+                    <li key={sMenuItem.id} data-selectedmenu={sMenuItem.label} class="sub-menu-item"
+                        onclick={handleSubMenuClick} data-id={sMenuItem.id}>
+                        <div class="subItems" style="display: flex; padding: 4px 10px;">
+                            <div class="subIcon"><img src={sMenuItem.iconName} class="icon-image-smenu"
+                                    style="height: 15px;" /></div>
+                            <div class="subTitle slds-m-around_xxx-small">{sMenuItem.label}</div>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </template>
+
+    <template if:true={visibleNewContractorModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width:100%">
+
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                <div class="slds-modal__content">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12">
+                            <c-new-contractor-modal recordid={currentContactId}
+                                onfinished={handleFinished}></c-new-contractor-modal>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!-- <template if:true={visibleSettingModal}>
+        <section role="dialog" tabindex="-1"
+            class="slds-modal slds-fade-in-open custom-modal confirmModal" >
+            <div class="slds-modal__container" style="max-width: 40rem;">
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="close-button" onclick={handleCloseSettings}>×</button>
+                    <h2 class="slds-text-heading_medium custom-header">Password Setting</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <div class="slds-m-bottom_medium" style="position: relative;">
+                        <lightning-input type={passwordFieldType}
+                                        label="Enter 4-Digit PIN"
+                                        value={newPassword}
+                                        maxlength="4"
+                                        oninput={handleNewPasswordChange}
+                                        required>
+                        </lightning-input>
+
+                        <lightning-icon icon-name={eyeIcon}
+                                        alternative-text="Toggle PIN Visibility11"
+                                        size="small"
+                                        onclick={togglePinVisibility1}
+                                        class="eyes pin-toggle-icon">
+                        </lightning-icon>
+                    </div>
+
+                    <div class="slds-m-bottom_medium" style="position: relative;">
+                        <lightning-input type={pinFieldType2}
+                                        label="Confirm 4-Digit PIN"
+                                        value={confirmPassword}
+                                        maxlength="4"
+                                        oninput={handleConfirmPasswordChange}
+                                        required>
+                        </lightning-input>
+
+                        <lightning-icon icon-name={eyeIcon2}
+                                        alternative-text="Toggle PIN Visibility"
+                                        size="small"
+                                        onclick={togglePinVisibility2}
+                                        class="eyes pin-toggle-icon">
+                        </lightning-icon>
+                    </div>
+
+                    <template if:true={errorMessage}>
+                        <p class="slds-text-color_error">{errorMessage}</p>
+                    </template>
+                </div>
+
+
+                <footer class="slds-modal__footer dialogueFooter">
+                        <div class="custom-button-group file-upload-footer">
+                            <button name="cancelDelete" class="custom-button cancel-button"
+                                onclick={handleCloseSettings}>Cancel</button>
+                            <button name="confirmDelete" class=" Save-pass-button"
+                                onclick={handleSavePass}>Save</button>
+                        </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>  -->
+    <template if:true={visibleSettingModal}>
+        <section role="dialog" tabindex="-1"
+            class="slds-modal slds-fade-in-open custom-modal confirmModal" >
+            <div class="slds-modal__container" style="max-width: 40rem;">
+                <header class="slds-modal__header dialogueHeader">
+                    <button class="close-button" onclick={handleCloseSettings}>×</button>
+                    <h2 class="slds-text-heading_medium custom-header">Set PIN</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <div class="slds-m-bottom_medium" style="position: relative;">
+                        <lightning-input type={pinFieldType1}
+                                    label="Enter 4-Digit PIN"
+                                    value={newPassword}
+                                    maxlength="4"
+                                    onchange={handleNewPasswordChange}
+                                    onkeypress={allowOnlyNumbers}
+                                    onpaste={allowOnlyNumbersOnPaste}
+                                    autocomplete="off"
+                                    >
+                    </lightning-input>
+                    <lightning-icon icon-name={eyeIcon1}
+                                    alternative-text="Toggle PIN Visibility"
+                                    size="small"
+                                    onclick={togglePinVisibility1}
+                                    class="pin-toggle-icon">
+                    </lightning-icon>
+                                        </div>
+
+                                        <div class="slds-m-bottom_medium" style="position: relative;">
+                                            <lightning-input type={pinFieldType2}
+                                    label="Confirm 4-Digit PIN"
+                                    value={confirmPassword}
+                                    maxlength="4"
+                                    onchange={handleConfirmPasswordChange}
+                                    onkeypress={allowOnlyNumbers}
+                                    onpaste={allowOnlyNumbersOnPaste}
+                                    autocomplete="off"
+                                    >
+                    </lightning-input>
+                    <lightning-icon icon-name={eyeIcon2}
+                                    alternative-text="Toggle PIN Visibility"
+                                    size="small"
+                                    onclick={togglePinVisibility2}
+                                    class="pin-toggle-icon">
+                    </lightning-icon>
+                    </div>
+
+                    <template if:true={errorMessage}>
+                        <p class="slds-text-color_error">{errorMessage}</p>
+                    </template>
+                </div>
+
+
+                <footer class="slds-modal__footer dialogueFooter">
+                        <div class="custom-button-group file-upload-footer">
+                            <button name="cancelDelete" class="custom-button cancel-button"
+                                onclick={handleCloseSettings}>Cancel</button>
+                            <button name="confirmDelete" class=" Save-pass-button"
+                                onclick={handleSavePassword}>Save</button>
+                        </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+
+
+</template>

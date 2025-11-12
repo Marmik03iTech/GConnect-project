@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__CEX_for_One_half_year</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__From_Date__c</columns>
+    <columns>aed0n7__From_Currency__c</columns>
+    <columns>aed0n7__To_Currency__c</columns>
+    <columns>aed0n7__Company__c</columns>
+    <columns>aed0n7__Exchange_Rate__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>aed0n7__Company__c</field>
+        <operation>equals</operation>
+        <value>Konsulting4Skools</value>
+    </filters>
+    <filters>
+        <field>aed0n7__To_Currency__c</field>
+        <operation>equals</operation>
+        <value>US Dollar</value>
+    </filters>
+    <label>CEX for One &amp; half year</label>
+</ListView>

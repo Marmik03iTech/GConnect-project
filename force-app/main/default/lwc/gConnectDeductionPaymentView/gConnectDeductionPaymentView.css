@@ -1,0 +1,96 @@
+.custom-modal .slds-modal__container {
+	max-width: 40rem;
+}
+
+.slds-col {
+	color: var(--color-primary) !important;
+}
+
+.main-header {
+	text-align: left;
+}
+
+.view-edit-modal .slds-modal__container {
+	max-width: 50rem !important;
+}
+
+.dialogueHeader {
+	border-bottom-style: none !important;
+	border-top-left-radius: 15px !important;
+	border-top-right-radius: 15px !important;
+}
+
+.custom-header {
+	color: var(--color-secondary);
+	font-size: 1.5rem;
+	font-weight: bold;
+	margin: 0;
+}
+
+.close-button {
+	border: none;
+	font-size: 1.5rem;
+	cursor: pointer;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	position: absolute;
+	right: 1rem;
+	top: 1rem;
+}
+
+.dialogueFooter {
+	text-align: center;
+	border-top-style: none !important;
+	border-bottom-left-radius: 15px !important;
+	border-bottom-right-radius: 15px !important;
+}
+
+.incident-log-data {
+	margin: 10px 0px;
+	background-color: #FFFFFF;
+	border-radius: 10px;
+}
+
+.incident-log-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.incident-log-table th {
+	padding: 1rem 10px;
+	border-bottom: 2px solid var(--color-secondary);
+	text-align: left;
+	color: var(--color-primary) !important;
+}
+
+.incident-log-table td {
+	padding: 10px;
+}
+
+.incident-log-table tr {
+	border-bottom: 1px solid #DCDFE3;
+}
+
+.incident-record-data {
+	border-bottom: unset !important;
+	color: var(--color-primary) !important;
+}
+
+.incident-record-data tr:last-child {
+	border-bottom: unset !important;
+	color: var(--color-primary) !important;
+}
+
+.table-col {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.record-menu {
+	max-width: 100%;
+	height: 15px;
+	cursor: pointer;
+	padding: 0px 10px;
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aedCn7__VAT_Quarter__c</fullName>
+    <deprecated>false</deprecated>
+    <description>VAT Filing Quarter</description>
+    <inlineHelpText>VAT Filing Quarter</inlineHelpText>
+    <label>VAT Quarter</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Jan/Apr/Jul/Oct</fullName>
+                <default>true</default>
+                <label>Jan/Apr/Jul/Oct</label>
+            </value>
+            <value>
+                <fullName>Feb/May/Aug/Nov</fullName>
+                <default>false</default>
+                <label>Feb/May/Aug/Nov</label>
+            </value>
+            <value>
+                <fullName>Mar/Jun/Sep/Dec</fullName>
+                <default>false</default>
+                <label>Mar/Jun/Sep/Dec</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

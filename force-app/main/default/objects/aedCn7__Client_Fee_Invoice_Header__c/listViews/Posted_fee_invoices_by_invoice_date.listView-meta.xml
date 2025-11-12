@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Posted_fee_invoices_by_invoice_date</fullName>
+    <columns>NAME</columns>
+    <columns>Pay_Sheet__c</columns>
+    <columns>aedCn7__CL_Posting_Status__c</columns>
+    <columns>aedCn7__CL_Invoice_Date__c</columns>
+    <columns>aedCn7__CL_Account__c</columns>
+    <columns>G_Number__c</columns>
+    <columns>aedCn7__CL_Gross_Amount__c</columns>
+    <columns>aedCn7__CL_Amount_Due__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Posted fee invoices by invoice date</label>
+</ListView>

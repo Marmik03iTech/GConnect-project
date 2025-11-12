@@ -1,0 +1,172 @@
+<template>
+    <div class="overrideStyle"></div>
+    <template if:true={informationPage}>
+        <div class="confirm_details_sec2">
+            <div class="confirmDetails2">
+                <template if:true={spinner}>
+                    <div class="slds-align--absolute-center">
+                        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <div class="slds-grid slds-wrap">
+                    <div
+                        class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                        <div class="conDeteiltitle">
+                            <h2 class="title primaryContent">Onboard A New <span class="redText">Contractor</span></h2>
+                            <div class="subtitle secondaryContent">Send an invitation to your contractor, inviting them
+                                to onboard by entering their details in the section provided below.</div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conDetailBox">
+                    <div class="slds-grid slds-wrap" style="align-items: center !important;">
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                            <lightning-input label="First Name" max-length="255" type="text" name="firstName"
+                                value={firstName} onchange={onchangeSCDetails} required="true" class="firstNameValid"
+                                message-when-value-missing="Please Confirm First Name"></lightning-input>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                            <lightning-input label="Last Name" max-length="255" type="text" name="lastName"
+                                value={lastName} onchange={onchangeSCDetails} required="true" class="lastNameValid"
+                                message-when-value-missing="Please Confirm Last Name"></lightning-input>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div style="position: relative;">
+                                <!-- <span class="slds-form-element__addon" style="position: absolute;top: 55%;opacity: 100;z-index: 10;">+44</span> -->
+                                <label style="font-size: 12px;">
+                                    <span style="color: red;padding-right: 3px;">*</span>
+                                    Phone
+                                </label>
+                                <div style="position: relative;">
+                                    <span 
+                                    style="position: absolute;z-index: 10;top: 0px;left: 0%;background: #b2b4c3d6;padding: 6px;border-top-left-radius: 5px;border-bottom-left-radius: 5px;">
+                                    +44</span>
+                                    
+                                    <lightning-input label="Phone" message-when-value-missing="Please Confirm Phone Number" variant="label-hidden"
+                                        required="true" max-length="15" type="text" class="phoneValid" name="phone" value={phone}
+                                        onchange={onchangeSCDetails} disabled={editMode}>
+                                    </lightning-input>
+                                </div>
+    
+                            </div>
+                            
+                            <!-- <lightning-input label="Phone" max-length="255" type="text" name="phone" value={phone}
+                                onchange={onchangeSCDetails} required="true" class="phoneValid"
+                                message-when-value-missing="Please Confirm Phone Number"></lightning-input> -->
+                        </div>
+
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-input label="Email" max-length="255" type="email" name="email" value={email}
+                                onchange={onchangeSCDetails} required="true" class="emailValid"
+                                message-when-value-missing="Please Confirm Email"></lightning-input>
+                        </div>
+
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-combobox label="Role" name="role" value={selectedRole} options={roleOptions}
+                                required="true" class="roleValid" message-when-value-missing="Please Select Role"
+                                onchange={onchangeSCDetails}></lightning-combobox>
+                        </div>
+
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-combobox label="Select End User" name="SelectEndUser" value={SelectEndUser}
+                                options={depotOptions} class="SelectEndUserValid"
+                                message-when-value-missing="Please Select End User" required="true"
+                                onchange={onchangeSCDetails}> </lightning-combobox>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-combobox label="Select Depot" name="selectedDepot" value={selectedDepot}
+                                options={relatedDepotOptions} required="true" class="depotValid"
+                                message-when-value-missing="Please Select Depot" onchange={onchangeSCDetails}>
+                            </lightning-combobox>
+                        </div>
+                        <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <lightning-combobox label="Preferred Language" name="preferredLanguage"
+                                value={preferredLanguage} options={prefferLanguageList} required="true" class="plValid"
+                                message-when-value-missing="Please Confirm Language" onchange={onchangeSCDetails}>
+                            </lightning-combobox>
+                        </div>
+                        <template if:true={showCortexNumber}>
+                            <div
+                                class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                                <lightning-input label="Cortex Number?" max-length="255" type="text" name="cortexNumber"
+                                    value={cortexNumber} onchange={onchangeSCDetails} class="cortexNoValid"></lightning-input>
+                            </div>
+                        </template>
+                        
+                        <!-- <div
+                            class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" name="existingDriver" id="checkbox-unique-id-81"
+                                            value={existingDriver} checked={existingDriver}
+                                            onchange={onchangeSCDetails} />
+                                        <label class="slds-checkbox__label" for="checkbox-unique-id-81">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-form-element__label">Is Existing Driver?</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div
+                            class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                            <div class="confirmbtn2">
+                                <button onclick={submitSubContractor} class="confirmButton2">Send Invite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:false={informationPage}>
+        <div class="slds-grid slds-wrap">
+            <div
+                class="slds-col slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small slds-m-top_medium">
+                <template if:true={duplicationResult}>
+                    <template if:true={isEngagedDriver}>
+                        <div align="center" style="font-weight: bold;font-size: 18px;">
+                            You can go to the application <a href={duplicationDriverId} class="driver-name">{duplicationDriverName}</a> and add depot.
+                        </div>
+                    </template>
+                    <template if:true={isOnboardingDriver}>
+                        <div align="center" style="font-weight: bold;font-size: 18px;">
+                            Application already in progress <a href={duplicationDriverId} class="driver-name">{duplicationDriverName}</a>. Once engaged, you can add multiple depots.
+                        </div>
+                    </template>
+                </template>
+                <template if:true={successResult}>
+                    <div align="center" style="color:#22bb33;font-weight: bold;font-size: 18px;">Contractor successfully invited and added to system.
+                    </div>
+                </template>
+                <template if:true={errorResult}>
+                    <div align="center" style="color: #DB4237;font-weight: bold;font-size: 18px;">Opps! something went wrong</div>
+                </template>
+            </div>
+            <div
+                class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                <div class="confirmbtn2">
+                    <button onclick={inviteContractor} class="confirmButton2">Invite Another Contractor</button>
+                </div>
+            </div>
+            <div
+                class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-size_12-of-12 slds-p-horizontal_medium slds-p-vertical_x-small">
+                <div class="confirmbtn2">
+                    <button onclick={handleFinish} class="confirmButton2">Finish</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

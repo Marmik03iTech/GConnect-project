@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type of Incident</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Vehicle Damage</fullName>
+                <default>false</default>
+                <label>Vehicle Damage</label>
+            </value>
+            <value>
+                <fullName>Parking Ticket</fullName>
+                <default>false</default>
+                <label>Parking Ticket</label>
+            </value>
+            <value>
+                <fullName>Signal Jump Ticket</fullName>
+                <default>false</default>
+                <label>Signal Jump Ticket</label>
+            </value>
+            <value>
+                <fullName>Car Damage</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Car Damage</label>
+            </value>
+            <value>
+                <fullName>Parking Fines</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Parking Fines</label>
+            </value>
+            <value>
+                <fullName>Speeding Fines</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Speeding Fines</label>
+            </value>
+            <value>
+                <fullName>Van Damage</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Van Damage</label>
+            </value>
+            <value>
+                <fullName>Van Damages</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Van Damages</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

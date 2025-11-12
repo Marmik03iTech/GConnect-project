@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Greenmile_This_Week_WkX_by_Depot</fullName>
+    <columns>NAME</columns>
+    <columns>G_Number__c</columns>
+    <columns>Pay_Date__c</columns>
+    <columns>Client_Account__c</columns>
+    <columns>Depot_Code__c</columns>
+    <columns>Time_Period__c</columns>
+    <columns>Sales_Invoice_created__c</columns>
+    <columns>Fee_Invoice_created__c</columns>
+    <columns>Remittance_created__c</columns>
+    <columns>Net_Remittance_Amount__c</columns>
+    <columns>Total_Net_Amount__c</columns>
+    <columns>Total_Income_VAT__c</columns>
+    <columns>Total_Income_Gross__c</columns>
+    <columns>Total_Deduction_Gross__c</columns>
+    <columns>Total_Gross_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Main_Contractor__c</field>
+        <operation>contains</operation>
+        <value>Greenmile</value>
+    </filters>
+    <filters>
+        <field>Time_Period__c</field>
+        <operation>equals</operation>
+        <value>Wk 18</value>
+    </filters>
+    <label>Greenmile - This Week - WkX - by Depot</label>
+</ListView>

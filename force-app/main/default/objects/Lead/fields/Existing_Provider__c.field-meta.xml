@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Existing_Provider__c</fullName>
+    <label>Existing Provider</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Octopus Accounting</fullName>
+                <default>false</default>
+                <label>Octopus Accounting</label>
+            </value>
+            <value>
+                <fullName>Ratnam</fullName>
+                <default>false</default>
+                <label>Ratnam</label>
+            </value>
+            <value>
+                <fullName>Uniqore</fullName>
+                <default>false</default>
+                <label>Uniqore</label>
+            </value>
+            <value>
+                <fullName>Wise</fullName>
+                <default>false</default>
+                <label>Wise</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

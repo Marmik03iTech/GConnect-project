@@ -1,0 +1,156 @@
+<template>
+     <div style="display: flex;
+    justify-content: space-around;
+    font-size: xxx-large;">
+        <!-- <span>Coming Soon...</span> -->
+        <img src={comingSoon}>
+    </div>
+    <!-- <div class="overrideStyle"></div>
+    <div class="header_section">
+        <div>
+            <img src={connectRedandBlacklogo} width="200" class="slds-border_right slds-p-right_medium">
+            <img src={amazonFLEXBlacklogo} class="slds-p-top_medium slds-p-left_medium slds-p-right_medium">
+        </div>
+        
+        <div class="search_part slds-form-element">
+            <div class="searchinput">
+                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                    <input type="search" id="search-input" placeholder="Search" class="slds-input"/>
+                    <lightning-icon size="x-small" class="slds-icon slds-input__icon slds-input__icon_right slds-icon-text-default" icon-name="utility:search"></lightning-icon>
+                </div>
+            </div>
+            <div class="notification_icon">
+                <lightning-icon icon-name="utility:notification" alternative-text="Notification" title="Notification" size="small"></lightning-icon>
+            </div>
+            <div>
+                <lightning-icon icon-name="action:user" alternative-text="User" title="User" size="small"></lightning-icon>
+            </div>
+        </div>
+        
+    </div>
+    <div class="contractor_details">
+        <div class="contractor_count">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="count_box">
+                        <div class="title">Total Engaged Contractors</div>
+                        <div class="count">178</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="count_box">
+                        <div class="title">Active Contractors</div>
+                        <div class="count">178</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="onboarding_box count_box">
+                        <div class="title">Onboarding Contractors</div>
+                        <div class="count">178</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="dropdown_part">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="status_box">
+                        <lightning-combobox
+                            name="status"
+                            label="Status"
+                            value={value}
+                            placeholder="Status"
+                            options={options}
+                            onchange={handleChange} >
+                        </lightning-combobox>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="depot_box">
+                        <lightning-combobox
+                            name="depot"
+                            label="Depot"
+                            value={value}
+                            placeholder="Depot"
+                            options={options}
+                            onchange={handleChange} >
+                        </lightning-combobox>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_4-of-12">
+                    <div class="customer_box">
+                        <lightning-combobox
+                            name="customer"
+                            label="Customer"
+                            value={value}
+                            placeholder="Customer"
+                            options={options}
+                            onchange={handleChange} >
+                        </lightning-combobox>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="filter_search_part">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_11-of-12 slds-large-size_11-of-12">
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                        <input type="search" id="search-input1" placeholder="Search" class="slds-input"/>
+                        <lightning-icon size="x-small" class="slds-icon slds-input__icon slds-input__icon_right slds-icon-text-default" icon-name="utility:search"></lightning-icon>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-12 slds-large-size_1-of-12">
+                    <button class="filter_btn">Filter</button>
+                </div>
+            </div>
+        </div>
+        <div class="tab_part">
+            <div class="slds-tabs_default slds-tabs_medium pagination">
+                <ul class="slds-tabs_default__nav" role="tablist">
+                    <li class={tab1Class} title="General Details" role="presentation">
+                        <a class="slds-tabs_default__link" role="tab" tabindex="0" aria-controls="tab-default-1" id="tab-default-1__item" onclick={handleTabClick} aria-selected={tab1Selected}>Payments</a>
+                    </li>
+                    <li class={tab2Class} title="Onboarding" role="presentation">
+                        <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-controls="tab-default-2" id="tab-default-2__item" onclick={handleTabClick} aria-selected={tab2Selected}>Plus</a>
+                    </li>
+                    <li class={tab3Class} title="Compliance" role="presentation">
+                        <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-controls="tab-default-3" id="tab-default-3__item" onclick={handleTabClick} aria-selected={tab3Selected}>Essential</a>
+                    </li>
+                    <li class={tab4Class} title="Finance" role="presentation">
+                        <a class="slds-tabs_default__link" role="tab" tabindex="0" aria-controls="tab-default-4" id="tab-default-4__item" onclick={handleTabClick} aria-selected={tab1Selected}>Payments</a>
+                    </li>
+                    <li class={tab5Class} title="Offboarded Contractors" role="presentation">
+                        <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-controls="tab-default-5" id="tab-default-5__item" onclick={handleTabClick} aria-selected={tab2Selected}>Plus</a>
+                    </li>
+                </ul>
+                <div id="tab-default-1" class={tab1ContentClass} role="tabpanel" aria-labelledby="tab-default-1__item" if:true={tab1Selected}>
+                    <div>
+                        <lightning-datatable
+                            key-field="id"
+                            data={data}
+                            columns={columns}
+                            onrowaction={handleRowAction}
+                            onrowselection={handleRowSelection}
+                            sorted-by={sortBy}
+                            sorted-direction={sortDirection}
+                            onsort={doSorting}>
+                        </lightning-datatable>
+                    </div>
+                </div>
+                <div id="tab-default-2" class={tab2ContentClass} role="tabpanel" aria-labelledby="tab-default-2__item" if:true={tab2Selected}>
+                    <div>2</div>
+                </div>
+                <div id="tab-default-3" class={tab3ContentClass} role="tabpanel" aria-labelledby="tab-default-3__item" if:true={tab3Selected}>
+                    <div>3</div>
+                </div>
+                <div id="tab-default-4" class={tab4ContentClass} role="tabpanel" aria-labelledby="tab-default-4__item" if:true={tab4Selected}>
+                    <div>4</div>
+                </div>
+                <div id="tab-default-5" class={tab5ContentClass} role="tabpanel" aria-labelledby="tab-default-5__item" if:true={tab5Selected}>
+                    <div>5</div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+</template>

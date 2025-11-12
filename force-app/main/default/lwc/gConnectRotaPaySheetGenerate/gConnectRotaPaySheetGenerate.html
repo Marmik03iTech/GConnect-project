@@ -1,0 +1,217 @@
+<template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open create_rota_modal">
+        <div class="slds-modal__container paysheet_model">
+            <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading rota data..." size="medium" style="background: transparent;"></lightning-spinner>
+            </template>
+            <div class={mainModalClass}> 
+            <!-- Header -->
+            <header class="slds-modal__header dialogueHeader">
+                <div class="create_rota_paymentmodal_header">
+                    <h2 class="slds-text-heading_medium custom-header">{headerTitle}</h2>
+                    <button class="slds-button slds-button_icon   close-button" title="Close"
+                        onclick={cancelModal}>
+                        <img src={crossIcon} alt="Close" class="success-arrow-icon" />
+                    </button>
+                </div>
+            </header>
+
+            <!-- Body -->
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <template if:true={noDataMessage}>
+                    <div class="slds-illustration slds-illustration_small" style="padding:1rem; text-align:center;">
+                        <svg class="slds-illustration__svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="30" fill="#f3f2f2"></circle>
+                            <text x="32" y="38" text-anchor="middle" font-size="20" fill="#706e6b">ℹ️</text>
+                        </svg>
+                        <div class="slds-text-body_regular slds-m-top_small no-data-message">
+                            {noDataMessage}
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Totals -->
+                <!-- <template if:true={hasRotaData}>
+                    <h3 class="slds-text-heading_small driver-totals-header">Driver Totals</h3>
+                    <div class="table_scroll">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered table" style="table-layout: fixed;">
+                            <thead class= "Header_row">
+                                <tr>
+                                    <th>Driver</th>
+                                    <th class="right">Net Total £</th>
+                                    <th class="right">Additional Payment £</th>
+                                    <th class="right">Additional Deduction £</th>
+                                    <th class="right">Net £</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={totalsArray} for:item="t">
+                                    <tr key={t.driver}>
+                                        <td>{t.driver}</td>
+                                        <td class="right">{t.gross}</td>
+                                        <td class="right">{t.additionalPayment}</td>
+                                        <td class="right">{t.additionalDeduction}</td>
+                                        <td class="right">{t.net}</td>
+                                        
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template> -->
+
+                <!-- Totals -->
+                <template if:true={showTotalsTable}>
+                    <h3 class="slds-text-heading_small driver-totals-header">Driver Totals</h3>
+                    <div class="table_scroll">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered table" style="table-layout: auto;">
+                            <thead class= "Header_row">
+                                <tr>
+                                    <th>Driver</th>
+                                    <th class="right">Net Total £</th>
+                                    <th class="right">Additional Payment £</th>
+                                    <th class="right">Additional Deduction £</th>
+									<th class="right">Total VAT</th>
+                                    <th class="right">Van Rate £</th>
+                                    <th class="right">Net £</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={totalsArray} for:item="t">
+                                    <tr key={t.driver}>
+                                        <td>{t.driver}</td>
+                                        <td class="right">{t.gross}</td>
+                                        <td class="right">{t.additionalPayment}</td>
+                                        <td class="right">{t.additionalDeduction}</td>
+										<td class="right">{t.totalVat}</td>
+                                        <td class="right">{t.vanRate}</td>
+                                        <td class="right">{t.net}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+
+                <!-- Breakdown -->
+                <template if:true={hasRotaData}>
+                    <h3 class="slds-text-heading_small driver-totals-header " style="margin-top:6px;">Breakdown by Shift</h3>
+                    <div class="table_scroll">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered table" style="table-layout: fixed;" >
+                            <thead class= "Header_row">
+                                <tr>
+                                    <th style="width: 22%;">Driver</th>
+                                    <th style="width: 11%">Date</th>
+                                    <th style="width: 11%">Vehicle</th>
+                                    <th style="width: 11%">Fuel Card</th>
+                                    <th style="width: 11%">Device Number</th>
+                                    <th style="width: 11%">Product</th>
+                                    <th class="width: 13%">Rate £</th>
+                                    <th class="slds-text-align_right">Gross £</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={hasRotaData} for:item="row">
+                                    <tr key={index}>
+                                        <td>{row.driverName}</td>
+                                        <td>{row.assignmentDate}</td>
+                                        <td>{row.vehicle}</td>
+                                        <td>{row.fuelCard}</td>
+                                        <td>{row.deviceNumber}</td>
+                                        <td>{row.routeHours}</td>
+                                        <td>{row.rate}</td>
+                                        <td class="slds-text-align_right">{row.gross}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template if:true={error}>
+                    <p class="slds-text-color_error">Error loading rota data: {error.body.message}</p>
+                </template>
+                
+            </div>
+
+            <!-- Footer -->
+            <footer class="slds-modal__footer centered-footer dialogueFooter">
+                <div class="slds-grid slds-wrap" style="justify-content:center;">
+                    <button class="slds-button slds-button_neutral cancel_button" onclick={cancelModal}>
+                        Close
+                    </button>
+                    <template if:false={noDataMessage}>
+                        <button class="slds-button slds-button_brand SubmitPayment_button" onclick={openConfirmModal}>
+                            Mark Week as Paid & Lock
+                        </button>
+                    </template>
+                </div>
+            </footer>
+            
+            </div>
+            
+        </div>
+        
+    </section>    
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    
+    <template if:true={isConfirmModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open  ">
+            <div class="slds-modal__container password-modal-container">
+                <div class="password_model">
+                    <!-- Header -->
+                    <header class="slds-modal__header dialogueHeader">
+                        <button class="close-button" onclick={closeConfirmModal}>×</button>
+                        <h2 class="slds-text-heading_medium custom-header">Enter Password</h2>
+                    </header>
+                    
+                    <!-- Body -->
+                    <div class="slds-modal__content modal-content slds-p-around_medium">
+                        <div style="display: flex;justify-content: center;">
+                            <div style="width:50%">
+                                <lightning-input 
+                                    type="password"
+                                    label="Enter 4-digit PIN"
+                                    maxlength="4"
+                                    value={pinCode}
+                                    onchange={handlePinChange}
+                                    onkeypress={allowOnlyNumbers}
+                                    onpaste={allowOnlyNumbersOnPaste}>
+                                    <!-- pattern="[0-9]{4}"
+                                    message-when-pattern-mismatch="PIN must be 4 digits"> -->
+                                </lightning-input>
+                                <template if:true={pinError}>
+                                    <p class="slds-text-color_error slds-m-top_small">{pinError}</p>
+                                </template>
+                            </div>
+                        </div>
+                       
+                        
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer dialogueFooter">
+                        <div class="custom-button-group file-upload-footer">
+                            <button class="custom-button cancel-button" onclick={closeConfirmModal}>
+                                Cancel
+                            </button>
+                            <button class="Passwordconfirm_button" onclick={handleConfirmSave}>
+                                Confirm
+                            </button>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" ></div>
+    </template>
+
+    <!-- <template if:true={noDataMessage}>
+        <p class="slds-text-color_weak slds-p-top_small">{noDataMessage}</p>
+    </template> -->
+    
+
+</template>

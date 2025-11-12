@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Discount_Cannot_be_less_than_zero</fullName>
+    <active>true</active>
+    <description>Discount(%) field does not allow negative numbers.</description>
+    <errorConditionFormula>aed0n7__Discount__c &lt;0</errorConditionFormula>
+    <errorDisplayField>aed0n7__Discount__c</errorDisplayField>
+    <errorMessage>Discount(%) cannot be less than zero.</errorMessage>
+</ValidationRule>

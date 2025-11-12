@@ -1,0 +1,100 @@
+.main_container{
+    padding: 10px 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background-color: var(--color-chart-bg);
+    height: 100%;
+}
+.chart_header {
+   
+    margin-bottom: 10px;
+}
+
+.chart_header h2 {
+    font-size: 18px;
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+    font-family: var(--color-font-primary);
+}
+
+.chart_header p {
+    font-size: 14px;
+    color: var(--color-body-font);
+    margin: 0 0 10px 0;
+    font-family: var(--color-font-secondary);
+}
+
+.score_summary {
+    display: flex;
+    justify-content: flex-start;
+    gap: 6vw; 
+    flex-wrap: nowrap;
+}
+
+.score_detail {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.score_text {
+    font-size: 14px;
+    color: var(--color-body-font);
+    font-weight: bold;
+    font-family: var(--color-font-secondary);
+}
+.bar_line_alignment{
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+}
+
+.contractor_count {
+    font-size: 12px;
+   color: var(--color-body-font);
+   font-family: var(--color-font-secondary);
+}
+
+.indicator_red, .indicator_yellow, .indicator_green {
+    width: 4px;
+    height: 35px;
+}
+
+.indicator_red {
+    background-color: var(--color-chart-danger);
+}
+
+.indicator_yellow {
+    background-color: var(--color-button-verify-pending-bg);
+}
+
+.indicator_green {
+    background-color: var(--color-button-verified-bg);
+}
+
+.chart_container{
+    position: relative;
+    height: 250px; 
+    padding-top: 20px;
+}
+.chart_container canvas{
+    display: block;
+    width: 440px;
+    height: 230px;
+    margin-top: 28px;
+}
+
+
+.chart-text.overrideText {
+		display:none
+}
+@media (min-width: 1550px) {
+
+    .score_summary {
+
+        gap: 5vw;
+        
+    }
+}

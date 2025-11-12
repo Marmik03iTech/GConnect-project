@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Draft</fullName>
+    <columns>NAME</columns>
+    <columns>aed0n7__Address__c</columns>
+    <columns>aed0n7__Currency__c</columns>
+    <columns>aed0n7__Currency_Exchange_Rate__c</columns>
+    <columns>aed0n7__Customer_Notes__c</columns>
+    <columns>aed0n7__Email_Sent__c</columns>
+    <columns>aed0n7__Editing_Status__c</columns>
+    <columns>aed0n7__Due_On__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>aed0n7__Posting_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft</value>
+    </filters>
+    <label>Draft</label>
+</ListView>

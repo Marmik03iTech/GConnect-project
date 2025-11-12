@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>aed0n7__Total_VAT_Amount_at_20_Percent__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Total VAT Amount at 20 Percent</label>
+    <summarizedField>aed0n7__Purchase_Order_Transaction__c.aed0n7__VAT_Amount_at_20__c</summarizedField>
+    <summaryForeignKey>aed0n7__Purchase_Order_Transaction__c.aed0n7__Purchase_Order_Header__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
